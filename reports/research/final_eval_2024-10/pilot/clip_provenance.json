@@ -1,0 +1,47 @@
+[
+  {
+    "source_file": "ais-2024-10-15.parquet",
+    "source_bytes": 259987269,
+    "source_md5_b64": "lSNn9KurIcfrr4aJh2Y34Q==",
+    "source_layout": "marinecadastre_geoparquet_wkb",
+    "rows_in": 8290061,
+    "rows_kept": 267563,
+    "bbox": {
+      "min_lon": -74.35,
+      "max_lon": -73.55,
+      "min_lat": 40.3,
+      "max_lat": 40.8
+    },
+    "output": "data/raw/ais/clipped_final/ais-2024-10-15.csv"
+  },
+  {
+    "source_file": "ais-2024-10-16.parquet",
+    "source_bytes": 259634243,
+    "source_md5_b64": "UGL7illameYBKMoeYveOrQ==",
+    "source_layout": "marinecadastre_geoparquet_wkb",
+    "rows_in": 8333527,
+    "rows_kept": 255179,
+    "bbox": {
+      "min_lon": -74.35,
+      "max_lon": -73.55,
+      "min_lat": 40.3,
+      "max_lat": 40.8
+    },
+    "output": "data/raw/ais/clipped_final/ais-2024-10-16.csv"
+  },
+  {
+    "source_file": "ais-2024-10-17.parquet",
+    "source_bytes": 256905757,
+    "source_md5_b64": "wuERMIUzt/OAPY2cyjqUbQ==",
+    "source_layout": "marinecadastre_geoparquet_wkb",
+    "rows_in": 8262031,
+    "rows_kept": 275104,
+    "bbox": {
+      "min_lon": -74.35,
+      "max_lon": -73.55,
+      "min_lat": 40.3,
+      "max_lat": 40.8
+    },
+    "output": "data/raw/ais/clipped_final/ais-2024-10-17.csv"
+  }
+]

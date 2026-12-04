@@ -1,0 +1,13 @@
+check_number,flag,policy,meaning,rows_flagged,rate,rows_total,data_label
+1,invalid_coordinates,exclude,Latitude/longitude missing or outside valid range,0,0.0,797846,REAL
+2,bad_timestamp,exclude,Timestamp missing or unparseable,0,0.0,797846,REAL
+3,duplicate,exclude,Exact repeat of an earlier record (first copy kept),90,0.00011280372402694254,797846,REAL
+4,out_of_order,flag_only,Delivered after a later-timestamped record of the same MMSI,0,0.0,797846,REAL
+5,implied_speed,flag_only,Speed implied from the previous kept position exceeds the limit,30,3.7601241342314183e-05,797846,REAL
+6,gap_before,flag_only,Time since the previous kept position exceeds the gap threshold,994,0.0012458544631420098,797846,REAL
+7,identifier_inconsistent,flag_only,Broadcast IMO fails its check digit or disagrees with the MMSI's usual IMO,43067,0.05397908869631483,797846,REAL
+8,position_spike,exclude,Isolated position far from both neighbours,2,2.5067494228209456e-06,797846,REAL
+9,conflicting_position,exclude,Same MMSI and timestamp at materially different positions,0,0.0,797846,REAL
+10,invalid_sog,value_nulled,SOG is the 'not available' sentinel or out of range,2019,0.0025305635423377446,797846,REAL
+10,invalid_heading,value_nulled,Heading/COG is the 'not available' sentinel or out of range,342742,0.42958415533824823,797846,REAL
+-,excluded_total,exclude,Rows excluded from event reconstruction (any excluding flag),92,0.00011531047344976349,797846,REAL

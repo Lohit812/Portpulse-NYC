@@ -1,0 +1,11 @@
+stage,vessels,observations,note
+1_all_ais_records,791,806717,as delivered; vessels = distinct MMSI
+2_usable_after_quality_exclusions,791,806670,excluding rows unusable for kinematics
+3_linked_to_registry,0,0,MMSI valid in registry at timestamp
+4_status_verified_container,0,0,classification status
+4_status_probable_container,0,0,classification status
+4_status_ambiguous,0,0,classification status
+4_status_verified_non_container,0,0,classification status
+4_status_unknown,791,806670,classification status
+5_primary_cohort,0,0,verified_container
+5_sensitivity_cohort,0,0,probable_container (analysed separately)

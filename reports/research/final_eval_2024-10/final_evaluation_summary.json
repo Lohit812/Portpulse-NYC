@@ -1,0 +1,90 @@
+{
+  "protocol": "docs/final_evaluation_protocol.md",
+  "window_utc": [
+    "2024-10-15T00:00:00Z",
+    "2024-10-18T00:00:00Z"
+  ],
+  "code_commit": "6b96822",
+  "detector_sha256": "6a15733184091492518700e46bb05e7fceb00beace5283b40d12268b2cd12155",
+  "geofence_version": "v0.4.0-enc",
+  "geofence_sha256": "e51aad09da3b322fb3b01133fe42b87f27d89a07007e88c1c25b7c4e8f473a37",
+  "ais": {
+    "source_files": [
+      "ais-2024-10-15.parquet",
+      "ais-2024-10-16.parquet",
+      "ais-2024-10-17.parquet"
+    ],
+    "source_md5_b64": [
+      "lSNn9KurIcfrr4aJh2Y34Q==",
+      "UGL7illameYBKMoeYveOrQ==",
+      "wuERMIUzt/OAPY2cyjqUbQ=="
+    ],
+    "national_rows_before_clip": 24885619,
+    "rows_ingested": 797846,
+    "distinct_mmsi": 721
+  },
+  "ais_quality": {
+    "rows_excluded": 92,
+    "out_of_order_check": "not applicable: archive source whose row order is not reception order",
+    "rows_with_gap_before": 994,
+    "median_reporting_interval_minutes": 1.1666666666666667
+  },
+  "1_verified_container_eligibility": {
+    "verified_container_vessels": 0,
+    "registry": "absent",
+    "primary_eligible_visits": 0,
+    "unverified_candidate_visits": 35,
+    "unverified_candidates_with_seaward_entry_and_arrival": 16,
+    "unverified_candidate_arrivals_by_terminal": {
+      "newark_elizabeth": 17,
+      "howland_hook": 3,
+      "bayonne": 2,
+      "red_hook": 1
+    }
+  },
+  "2_event_review_agreement": {
+    "visits_in_protocol": 20,
+    "rows_with_reviewer": 0,
+    "valid_reviewed_rows": 0,
+    "rows_with_problems": 0,
+    "distinct_reviewers": 0,
+    "double_reviewed_visits": 0,
+    "entry_judgement": {},
+    "arrival_judgement": {},
+    "terminal_judgement": {},
+    "note": "review agreement only: reviewers see the same AIS as the detector; this is not accuracy",
+    "status": "not available"
+  },
+  "3_independent_timestamp_errors": {
+    "independent_reference_rows": 0,
+    "status": "not_computed",
+    "reason": "no independent reference labels (operational records); visual review alone is not a reference"
+  },
+  "4_exclusions": {
+    "candidate_visits_by_reason": {
+      "vessel_status_unknown": 35
+    },
+    "candidate_entry_crossing_class": {
+      "seaward": 21,
+      "no_entry_observed": 14
+    },
+    "conditional_reason_if_vessel_were_verified": {
+      "would_be_eligible": 16,
+      "entry_not_observed": 14,
+      "arrival_censored_at_data_end": 4,
+      "no_terminal_arrival_detected": 1
+    },
+    "conditional_note": "same frozen detector with vessel status overridden; describes AIS completeness only, not vessel type",
+    "ais_rows_excluded": 92,
+    "table": "candidate_visit_exclusions.csv"
+  },
+  "5_predictive_model_performance": "real-data predictive performance NOT reported",
+  "modelling_gate_reasons": [
+    "0 evidence-verified container vessels < 30",
+    "event validation status 'pending' with 0 independently validated visits < 100"
+  ],
+  "deviations": [
+    "Weather inputs absent, so the features step was not run; it is not needed because the modelling gate is closed.",
+    "The main pipeline's validate-events step also wrote an all-vessel review pack under review/; the human-review sample for this evaluation is pilot/review (candidate population)."
+  ]
+}

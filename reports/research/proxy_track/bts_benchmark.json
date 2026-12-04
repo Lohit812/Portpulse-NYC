@@ -1,0 +1,201 @@
+{
+  "ours": {
+    "dwell_2024_dev": {
+      "metric": "AIS-inferred terminal dwell (polygon detector), probable_container_terminal_caller tier, complete stays only, 4\u2013120 h filter as BTS",
+      "n": 8,
+      "mean_h": 25.2,
+      "median_h": 21.1,
+      "tier_visits": 22,
+      "stays_with_departure_observed": 8
+    },
+    "dwell_2024_stab": {
+      "metric": "AIS-inferred terminal dwell (polygon detector), probable_container_terminal_caller tier, complete stays only, 4\u2013120 h filter as BTS",
+      "n": 10,
+      "mean_h": 29.3,
+      "median_h": 27.9,
+      "tier_visits": 25,
+      "stays_with_departure_observed": 12
+    },
+    "dwell_2023_government_container": {
+      "metric": "AIS-inferred terminal dwell (polygon detector), government_supported_container (2023 pilot), complete stays only, 4\u2013120 h filter as BTS",
+      "n": 12,
+      "mean_h": 22.2,
+      "median_h": 19.4,
+      "tier_visits": 29,
+      "stays_with_departure_observed": 14
+    },
+    "dwell_2023_probable_tier": {
+      "metric": "AIS-inferred terminal dwell (polygon detector), probable_container_terminal_caller (2023 pilot), complete stays only, 4\u2013120 h filter as BTS",
+      "n": 13,
+      "mean_h": 21.8,
+      "median_h": 19.2,
+      "tier_visits": 26,
+      "stays_with_departure_observed": 15
+    },
+    "ais_arrivals_2023": {
+      "metric": "AIS terminal visits with an arrival on 2023-06-13..15",
+      "probable_tier": 26,
+      "government_supported_container": 27,
+      "both": 23,
+      "ec_entrances_icst310_same_days": 19,
+      "ec_entrances_icst338_same_days": 1
+    },
+    "ec_calls_2023": {
+      "entrances_310": 2199,
+      "entrances_338": 52,
+      "clearances_310": 2204,
+      "clearances_338": 52,
+      "calls": 2253.5,
+      "ec_sha256": "1605e49d6730245e8f525e58f92c4f88afe4a302902568c3572b4b3db6bee2cc"
+    }
+  },
+  "benchmarks": [
+    {
+      "id": "bts_top25_container_dwell_2019",
+      "source": "BTS, Port Performance Freight Statistics 2020 Annual Report (rosap.ntl.bts.gov/view/dot/54022)",
+      "url": "https://rosap.ntl.bts.gov/view/dot/54022/dot_54022_DS1.pdf",
+      "metric": "average container-vessel dwell time at terminal berths (AIS; calls <4 h or >120 h excluded)",
+      "value": 28.2,
+      "unit": "hours (mean)",
+      "population": "container ships, top 25 U.S. container ports",
+      "geography": "national (top 25 ports)",
+      "period": "2019",
+      "ours": "dwell_2024_dev",
+      "compatibility": {
+        "definition": "partial: both are first-to-last stationary time in a terminal zone, but our zones are 250 m charted-berth buffers and our sampling is ~1 min (BTS: own polygons, 5 min)",
+        "population": "no: our tier is AIS-declared cargo \u2265150 m, not ICST-verified container ships",
+        "geography": "no: national top-25 average",
+        "period": "no: 2019 vs June 2024 three-day windows"
+      },
+      "comparison": "context_only",
+      "ours_value": {
+        "metric": "AIS-inferred terminal dwell (polygon detector), probable_container_terminal_caller tier, complete stays only, 4\u2013120 h filter as BTS",
+        "n": 8,
+        "mean_h": 25.2,
+        "median_h": 21.1,
+        "tier_visits": 22,
+        "stays_with_departure_observed": 8
+      }
+    },
+    {
+      "id": "bts_top25_container_dwell_2023_06",
+      "source": "BTS dataset nfsh-p62e, Monthly Average Container Vessel Dwell Times at the Top 25 U.S. Container Ports, January 2019 to June 2023 (downloaded 2026-11-12)",
+      "url": "https://data.bts.gov/d/nfsh-p62e",
+      "metric": "monthly average container-vessel dwell time (AIS, stationary at a terminal berth)",
+      "value": 27.0,
+      "unit": "hours (monthly mean, rounded to the hour)",
+      "population": "container ships, top 25 U.S. container ports",
+      "geography": "national (top 25 ports)",
+      "period": "June 2023",
+      "ours": "dwell_2023_government_container",
+      "compatibility": {
+        "definition": "partial: both are stationary time in a terminal zone; zones and sampling differ",
+        "population": "yes: ICST-310 container ships matched to the USACE inventory by IMO, as BTS",
+        "geography": "no: national top-25 mean, not NY/NJ",
+        "period": "partial: three days (13\u201315 June) of the same month"
+      },
+      "comparison": "context_only",
+      "ours_value": {
+        "metric": "AIS-inferred terminal dwell (polygon detector), government_supported_container (2023 pilot), complete stays only, 4\u2013120 h filter as BTS",
+        "n": 12,
+        "mean_h": 22.2,
+        "median_h": 19.4,
+        "tier_visits": 29,
+        "stays_with_departure_observed": 14
+      }
+    },
+    {
+      "id": "bts_nynj_container_vessel_calls_2023_reproduced_from_ec",
+      "source": "BTS dataset 5rpz-kgm9, Port Data: VESSEL CALLS, Container, port 398 New York, NY & NJ, 2023 (downloaded 2026-11-12)",
+      "url": "https://data.bts.gov/d/5rpz-kgm9",
+      "metric": "container vessel calls per year",
+      "unit": "calls",
+      "value": 2253.5,
+      "population": "ICST 310 + 338 vessels in USACE Entrances & Clearances",
+      "geography": "port 398 (NY/NJ)",
+      "period": "2023",
+      "ours": "ec_calls_2023",
+      "compatibility": {
+        "definition": "yes: (entrances + clearances) / 2 from the same E&C file",
+        "population": "yes: ICST 310 + 338",
+        "geography": "yes: port 398",
+        "period": "yes: 2023"
+      },
+      "what_it_checks": "that this repository reads the USACE file the way BTS does; it says nothing about AIS events",
+      "comparison": "compatible",
+      "ours_value": {
+        "entrances_310": 2199,
+        "entrances_338": 52,
+        "clearances_310": 2204,
+        "clearances_338": 52,
+        "calls": 2253.5,
+        "ec_sha256": "1605e49d6730245e8f525e58f92c4f88afe4a302902568c3572b4b3db6bee2cc"
+      },
+      "agreement": "exact"
+    },
+    {
+      "id": "bts_nynj_container_calls_vs_ais_pilot_arrivals",
+      "source": "as above (BTS 5rpz-kgm9), scaled to three days",
+      "url": "https://data.bts.gov/d/5rpz-kgm9",
+      "metric": "container vessel calls per three days (annual / 365 x 3)",
+      "unit": "calls",
+      "value": 18.5,
+      "population": "ICST 310 + 338",
+      "geography": "port 398 (NY/NJ)",
+      "period": "2023 average",
+      "ours": "ais_arrivals_2023",
+      "compatibility": {
+        "definition": "no: a CBP entrance/clearance filing is not an AIS terminal arrival; a call can visit several terminals and coastwise legs have no entrance",
+        "population": "partial: government_supported_container (ICST 310) visits only",
+        "geography": "yes",
+        "period": "no: three June days vs the 2023 daily average"
+      },
+      "comparison": "context_only",
+      "ours_value": {
+        "metric": "AIS terminal visits with an arrival on 2023-06-13..15",
+        "probable_tier": 26,
+        "government_supported_container": 27,
+        "both": 23,
+        "ec_entrances_icst310_same_days": 19,
+        "ec_entrances_icst338_same_days": 1
+      }
+    },
+    {
+      "id": "bts_berthing_time_by_port_2024",
+      "source": "BTS Vessel Berthing Times (data.bts.gov 4kd6-2t87, reached via data.transportation.gov)",
+      "url": "https://data.bts.gov/stories/s/4kd6-2t87",
+      "metric": "average/median containership berthing time by port",
+      "value": null,
+      "unit": "hours",
+      "population": "containerships",
+      "geography": "Port of New York and New Jersey",
+      "period": "Jan\u2013Oct 2024",
+      "ours": "dwell_2024_dev",
+      "note": "reachable on 2026-11-12, but 4kd6-2t87 is a non-tabular 'story' page: the API refuses row requests and the embedded per-port views (jev3-3j56, s4xm-twen) return no public metadata, so no per-port value could be read without transcribing a chart",
+      "compatibility": {
+        "definition": "partial: both are first-to-last stationary time in a terminal zone, but our zones are 250 m charted-berth buffers and our sampling is ~1 min (BTS: own polygons, 5 min)",
+        "population": "no: our tier is AIS-declared cargo \u2265150 m, not ICST-verified container ships",
+        "geography": "yes",
+        "period": "yes"
+      },
+      "comparison": "not_available",
+      "ours_value": {
+        "metric": "AIS-inferred terminal dwell (polygon detector), probable_container_terminal_caller tier, complete stays only, 4\u2013120 h filter as BTS",
+        "n": 8,
+        "mean_h": 25.2,
+        "median_h": 21.1,
+        "tier_visits": 22,
+        "stays_with_departure_observed": 8
+      }
+    }
+  ],
+  "reasons_for_disagreement_if_any": [
+    "three-day windows truncate long stays: stays longer than the remaining window are excluded, which biases our dwell downwards",
+    "small samples (n of complete stays per window is in the teens)",
+    "the 2024 proxy population includes non-container cargo ships that declare AIS type 70\u201379",
+    "terminal zones are 250 m buffers that can merge adjacent berths; BTS polygons differ",
+    "national top-25 averages mix ports with very different dwell",
+    "BTS reports a mean; a mean of a few right-truncated stays is unstable"
+  ],
+  "conclusion": "One compatible comparison exists and it agrees exactly: BTS's 2023 NY/NJ container-vessel call count equals (entrances + clearances)/2 of ICST 310 and 338 in the USACE file read here. That confirms the government-inventory reading, not AIS events. The per-port NY/NJ berthing time is published only as a non-tabular story and could not be read. All dwell comparisons are national or period-mismatched and are context only; similar orders of magnitude are NOT validation of individual events or of the elapsed-time target."
+}

@@ -1,0 +1,108 @@
+{
+  "protocol": "docs/public_proxy_protocol.md",
+  "windows": {
+    "development_2024-06-25_27": "configs/research_eval.yaml",
+    "stability_2024-06-11_13": "configs/research.yaml"
+  },
+  "october_2024_used": false,
+  "primary_params": {
+    "speed_kn": 0.5,
+    "min_dwell_min": 60.0,
+    "max_gap_min": 30.0,
+    "radius_m": 150.0,
+    "implied_speed_margin_kn": 1.0,
+    "eps_m": 250.0,
+    "min_samples": 2
+  },
+  "frozen_clusters": {
+    "n": 178,
+    "by_label": {
+      "unassigned": 76,
+      "other_berth": 68,
+      "container_terminal": 17,
+      "anchorage": 17
+    },
+    "sha256": "14df501e277da8816269f1759d6385e974aedf0ef09e42abb2b37b0ea1c4ae5d"
+  },
+  "stability": {
+    "stability_clusters": 166,
+    "dev_clusters_frozen": 178,
+    "stability_clusters_within_250m_of_a_dev_cluster": 0.8072289156626506,
+    "label_agreement_of_nearest_dev_cluster": 0.9457831325301205,
+    "stability_episodes_assigned_to_frozen_cluster": 0.8813247470101196,
+    "container_terminal_episodes_assigned_to_frozen_container_cluster": 0.9042145593869731
+  },
+  "agreement_polygon_vs_cluster": {
+    "dev": {
+      "proxy_tier": {
+        "polygon_arrivals": 22,
+        "matched": 22,
+        "polygon_only": 0,
+        "cluster_only_episodes": 3,
+        "start_diff_median_min": 0.0,
+        "start_diff_iqr_min": [
+          -0.5979166666666667,
+          0.58125
+        ],
+        "abs_start_diff_p90_min": 2.6483333333333356
+      },
+      "all_cargo_150m": {
+        "polygon_arrivals": 23,
+        "matched": 23,
+        "polygon_only": 0,
+        "cluster_only_episodes": 6,
+        "start_diff_median_min": 0.0,
+        "start_diff_iqr_min": [
+          -0.5958333333333333,
+          0.5791666666666666
+        ],
+        "abs_start_diff_p90_min": 2.5466666666666673
+      }
+    },
+    "stab": {
+      "proxy_tier": {
+        "polygon_arrivals": 28,
+        "matched": 28,
+        "polygon_only": 0,
+        "cluster_only_episodes": 2,
+        "start_diff_median_min": -0.575,
+        "start_diff_iqr_min": [
+          -1.7395833333333335,
+          0.575
+        ],
+        "abs_start_diff_p90_min": 2.815000000000002
+      },
+      "all_cargo_150m": {
+        "polygon_arrivals": 29,
+        "matched": 29,
+        "polygon_only": 0,
+        "cluster_only_episodes": 4,
+        "start_diff_median_min": -0.575,
+        "start_diff_iqr_min": [
+          -1.7333333333333334,
+          0.575
+        ],
+        "abs_start_diff_p90_min": 2.4683333333333306
+      }
+    }
+  },
+  "proxy_tier": {
+    "dev": {
+      "vessels": 22,
+      "visits": 22
+    },
+    "stab": {
+      "vessels": 25,
+      "visits": 25
+    }
+  },
+  "evidence_categories_present": [
+    "ais_method_agreement_checked"
+  ],
+  "evidence_categories_absent": [
+    "government_supported_container (USACE E&C not reachable)",
+    "ais_manually_reviewed",
+    "externally_aggregate_benchmarked",
+    "independently_event_time_corroborated"
+  ]
+}

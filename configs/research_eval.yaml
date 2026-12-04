@@ -1,0 +1,115 @@
+# Evaluation configuration for geofence v0.4.0-enc on a FRESH window (2024-06-25..27).
+# Generated from configs/research.yaml; differs only in paths and the pilot block.
+mode: real
+seed: 20310101
+paths:
+  raw_ais: data/raw/ais/clipped_eval/*.csv
+  registry: data/raw/vessel_registry.csv
+  vessel_evidence: data/raw/vessel_evidence.csv
+  vessel_evidence_dir: data/raw/vessel_evidence
+  event_review_labels: reports/research/event_review/event_review_labels*.csv   # filled human review files (portpulse.reporting.event_review)
+  weather: data/raw/weather.parquet
+  ground_truth_dir: null
+  interim: data/interim/research_eval
+  processed: data/processed/research_eval
+  reports: reports/research
+  geofences: geofences/versions/v0.4.0-enc.geojson
+ingestion:
+  adapter: marinecadastre
+quality:
+  max_implied_speed_knots: 40.0
+  gap_minutes: 30.0
+  spike_min_km: 5.0
+  spike_neighbour_ratio: 5.0
+  conflict_min_m: 200.0
+  sog_not_available: 102.3
+  heading_not_available: 511
+cohort:
+  primary_statuses:
+  - verified_container
+  sensitivity_statuses:
+  - probable_container
+events:
+  detector_version: 0.1.0
+  entry_definition: seaward_entry_line
+  entry_vertex_tolerance_m: 500.0
+  long_gap_minutes: 360.0
+  entry_max_interval_minutes: 30.0
+  min_inside_minutes: 10.0
+  anchorage_max_sog_knots: 1.0
+  anchorage_min_minutes: 30.0
+  anchorage_min_points: 4
+  anchorage_max_dispersion_m: 600.0
+  anchorage_release_sog_knots: 2.0
+  berth_max_sog_knots: 0.5
+  berth_min_minutes: 60.0
+  berth_min_points: 5
+  berth_max_dispersion_m: 150.0
+  berth_release_sog_knots: 1.0
+  release_consecutive_points: 2
+  confidence_minutes:
+    high: 10.0
+    medium: 30.0
+    low: 120.0
+  primary_max_interval_minutes: 30.0
+validation:
+  match_tolerance_minutes: 60.0
+  review_sample_size: 20
+features:
+  local_timezone: America/New_York
+  arrival_windows_hours:
+  - 3
+  - 6
+  - 12
+  - 24
+  weather_max_staleness_hours: 3.0
+modeling:
+  split_fractions:
+    train: 0.55
+    validation: 0.15
+    calibration: 0.12
+    test: 0.18
+  n_cv_folds: 3
+  search_trials: 20
+  interval_alpha: 0.1
+  bootstrap_replicates: 1000
+  bootstrap_block: week
+simulation:
+  berths_by_terminal: observed_peak_concurrent_occupancy
+  berth_capacity_basis: null
+  terminal_day_smoothing:
+    alphas:
+    - 0.0
+    - 0.25
+    - 0.5
+    - 0.75
+    - 1.0
+  smoothing_alpha_grid:
+  - 0.0
+  - 0.25
+  - 0.5
+  - 0.75
+  - 1.0
+  replications: 30
+  warmup_hours: 72.0
+  smoothing_alpha: 0.5
+  capacity_delta: 1
+  disruption:
+    start_hour: 720.0
+    duration_hours: 72.0
+    berths_removed: 1
+  service_sigma_alternatives:
+  - 0.2
+  - 0.6
+  utilisation_sensitivity:
+  - 0.8
+  - 0.9
+  - 1.0
+  - 1.1
+pilot:
+  output_dir: pilot_r3_eval
+  evaluation_window_utc:
+  - '2024-06-25T00:00:00Z'
+  - '2024-06-28T00:00:00Z'
+  note: fresh, non-reserved window for evaluating geofence v0.4.0-enc; draws its own
+    review sample

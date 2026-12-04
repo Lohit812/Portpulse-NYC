@@ -1,0 +1,64 @@
+{
+  "label_files_read": [],
+  "vessels_independently_verified": 0,
+  "candidate_visits": 131,
+  "human_reviewed_visits": 0,
+  "eligible_validated_visits": 0,
+  "excluded_visits": 131,
+  "exclusion_reasons": {
+    "vessel_not_verified": 131
+  },
+  "validated_visits_file": "not written: no visit passed every gate",
+  "per_window": {
+    "2024-06-11..13 (reserved review window)": {
+      "vessels_independently_verified": 0,
+      "candidate_visits": 46,
+      "human_reviewed_visits": 0,
+      "eligible_validated_visits": 0,
+      "excluded_visits": 46,
+      "exclusion_reasons": {
+        "vessel_not_verified": 46
+      },
+      "elapsed_hours_distribution": "not reported: 0 eligible validated visits",
+      "event_uncertainty_minutes": "not reported: 0 eligible validated visits",
+      "unresolved_cases": [],
+      "independent_record_confirmed_visits": 0,
+      "distinct_verified_vessels_in_dataset": 0,
+      "predictive_modelling": "not justified: too few eligible validated visits for a chronological evaluation"
+    },
+    "2024-06-25..27 (geofence diagnosis window)": {
+      "vessels_independently_verified": 0,
+      "candidate_visits": 45,
+      "human_reviewed_visits": 0,
+      "eligible_validated_visits": 0,
+      "excluded_visits": 45,
+      "exclusion_reasons": {
+        "vessel_not_verified": 45
+      },
+      "elapsed_hours_distribution": "not reported: 0 eligible validated visits",
+      "event_uncertainty_minutes": "not reported: 0 eligible validated visits",
+      "unresolved_cases": [],
+      "independent_record_confirmed_visits": 0,
+      "distinct_verified_vessels_in_dataset": 0,
+      "predictive_modelling": "not justified: too few eligible validated visits for a chronological evaluation"
+    },
+    "2024-10-15..17 (final evaluation window)": {
+      "vessels_independently_verified": 0,
+      "candidate_visits": 40,
+      "human_reviewed_visits": 0,
+      "eligible_validated_visits": 0,
+      "excluded_visits": 40,
+      "exclusion_reasons": {
+        "vessel_not_verified": 40
+      },
+      "elapsed_hours_distribution": "not reported: 0 eligible validated visits",
+      "event_uncertainty_minutes": "not reported: 0 eligible validated visits",
+      "unresolved_cases": [],
+      "independent_record_confirmed_visits": 0,
+      "distinct_verified_vessels_in_dataset": 0,
+      "predictive_modelling": "not justified: too few eligible validated visits for a chronological evaluation"
+    }
+  },
+  "predictive_modelling": "not justified: 0 eligible validated visits",
+  "candidate_definition": "visits of the 118 look-up-packet MMSIs (AIS-declared cargo type 70-79 and >=150 m, or stationary in a terminal zone) plus any verified vessel"
+}

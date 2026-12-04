@@ -1,0 +1,4 @@
+terminal_id,modelled_berths,capacity_basis,data_label
+bayonne,1,observed_peak_concurrent_occupancy,SYNTHETIC
+howland_hook,1,observed_peak_concurrent_occupancy,SYNTHETIC
+newark_elizabeth,3,observed_peak_concurrent_occupancy,SYNTHETIC

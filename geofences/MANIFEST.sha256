@@ -1,0 +1,7 @@
+# Frozen geofence versions. Any change to a listed file fails tests/unit/test_frozen_artifacts.py.
+# Frozen 2026-11-12. New boundaries must be a NEW version file; never edit these.
+9906d46b37fd5ab411d88a321b6fd4ff68575542335327e9af2415c81ffaf786  versions/v0.1.0-provisional.geojson
+5499d8a7b6b34e4250d68fd64e436ba713f8d74a917036c4d3530564fc1b1607  versions/v0.2.0-cfr.geojson
+47d2991c5ae1573410df3059c92ba9ae79cd39c5616e1f1736ab9edace1fedf1  versions/v0.3.0-usace.geojson
+e51aad09da3b322fb3b01133fe42b87f27d89a07007e88c1c25b7c4e8f473a37  versions/v0.4.0-enc.geojson
+9d7cc8ee23311ee8017635dd7808330d9b1de1a4dcbb56af182b2c14705ce6d2  v0.4.0-enc_construction_log.csv

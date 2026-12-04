@@ -1,0 +1,430 @@
+{
+ "type": "FeatureCollection",
+ "name": "v0.1.0-provisional",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "harbor_area",
+    "zone_type": "harbor",
+    "terminal_id": null,
+    "purpose": "Harbour interior. Its seaward edge (Sandy Hook - Rockaway Point line, approximate) is the harbour-entry boundary.",
+    "source": "Hand-drawn provisional polygon (scripts/build_provisional_geofences.py); not from an authoritative reference",
+    "crs": "EPSG:4326",
+    "version": "v0.1.0-provisional",
+    "review_status": "provisional_unreviewed",
+    "created": "2026-11-11",
+    "modified": "2026-11-11"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -74.01,
+       40.478
+      ],
+      [
+       -73.94,
+       40.545
+      ],
+      [
+       -73.94,
+       40.76
+      ],
+      [
+       -74.28,
+       40.76
+      ],
+      [
+       -74.28,
+       40.478
+      ],
+      [
+       -74.01,
+       40.478
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "anchorage_gravesend",
+    "zone_type": "anchorage",
+    "terminal_id": null,
+    "purpose": "Candidate anchorage occupancy, Gravesend Bay area (approximate).",
+    "source": "Hand-drawn provisional polygon (scripts/build_provisional_geofences.py); not from an authoritative reference",
+    "crs": "EPSG:4326",
+    "version": "v0.1.0-provisional",
+    "review_status": "provisional_unreviewed",
+    "created": "2026-11-11",
+    "modified": "2026-11-11"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -74.03,
+       40.58
+      ],
+      [
+       -74.005,
+       40.58
+      ],
+      [
+       -74.005,
+       40.6
+      ],
+      [
+       -74.03,
+       40.6
+      ],
+      [
+       -74.03,
+       40.58
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "anchorage_stapleton",
+    "zone_type": "anchorage",
+    "terminal_id": null,
+    "purpose": "Candidate anchorage occupancy off Staten Island (approximate).",
+    "source": "Hand-drawn provisional polygon (scripts/build_provisional_geofences.py); not from an authoritative reference",
+    "crs": "EPSG:4326",
+    "version": "v0.1.0-provisional",
+    "review_status": "provisional_unreviewed",
+    "created": "2026-11-11",
+    "modified": "2026-11-11"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -74.072,
+       40.612
+      ],
+      [
+       -74.052,
+       40.612
+      ],
+      [
+       -74.052,
+       40.635
+      ],
+      [
+       -74.072,
+       40.635
+      ],
+      [
+       -74.072,
+       40.612
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "anchorage_bay_ridge",
+    "zone_type": "anchorage",
+    "terminal_id": null,
+    "purpose": "Candidate anchorage occupancy, Bay Ridge flats (approximate).",
+    "source": "Hand-drawn provisional polygon (scripts/build_provisional_geofences.py); not from an authoritative reference",
+    "crs": "EPSG:4326",
+    "version": "v0.1.0-provisional",
+    "review_status": "provisional_unreviewed",
+    "created": "2026-11-11",
+    "modified": "2026-11-11"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -74.04,
+       40.64
+      ],
+      [
+       -74.022,
+       40.64
+      ],
+      [
+       -74.022,
+       40.665
+      ],
+      [
+       -74.04,
+       40.665
+      ],
+      [
+       -74.04,
+       40.64
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "approach_newark_elizabeth",
+    "zone_type": "terminal_approach",
+    "terminal_id": "newark_elizabeth",
+    "purpose": "Newark Bay approach to the Port Newark-Elizabeth container terminals (approximate).",
+    "source": "Hand-drawn provisional polygon (scripts/build_provisional_geofences.py); not from an authoritative reference",
+    "crs": "EPSG:4326",
+    "version": "v0.1.0-provisional",
+    "review_status": "provisional_unreviewed",
+    "created": "2026-11-11",
+    "modified": "2026-11-11"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -74.17,
+       40.652
+      ],
+      [
+       -74.11,
+       40.652
+      ],
+      [
+       -74.11,
+       40.705
+      ],
+      [
+       -74.17,
+       40.705
+      ],
+      [
+       -74.17,
+       40.652
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "berth_newark_elizabeth",
+    "zone_type": "terminal_berth",
+    "terminal_id": "newark_elizabeth",
+    "purpose": "Waterfront zone, Port Newark-Elizabeth container terminals, treated as ONE zone (approximate).",
+    "source": "Hand-drawn provisional polygon (scripts/build_provisional_geofences.py); not from an authoritative reference",
+    "crs": "EPSG:4326",
+    "version": "v0.1.0-provisional",
+    "review_status": "provisional_unreviewed",
+    "created": "2026-11-11",
+    "modified": "2026-11-11"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -74.165,
+       40.66
+      ],
+      [
+       -74.14,
+       40.66
+      ],
+      [
+       -74.14,
+       40.7
+      ],
+      [
+       -74.165,
+       40.7
+      ],
+      [
+       -74.165,
+       40.66
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "approach_bayonne",
+    "zone_type": "terminal_approach",
+    "terminal_id": "bayonne",
+    "purpose": "Approach to the Bayonne container terminal (approximate).",
+    "source": "Hand-drawn provisional polygon (scripts/build_provisional_geofences.py); not from an authoritative reference",
+    "crs": "EPSG:4326",
+    "version": "v0.1.0-provisional",
+    "review_status": "provisional_unreviewed",
+    "created": "2026-11-11",
+    "modified": "2026-11-11"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -74.1,
+       40.65
+      ],
+      [
+       -74.055,
+       40.65
+      ],
+      [
+       -74.055,
+       40.68
+      ],
+      [
+       -74.1,
+       40.68
+      ],
+      [
+       -74.1,
+       40.65
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "berth_bayonne",
+    "zone_type": "terminal_berth",
+    "terminal_id": "bayonne",
+    "purpose": "Waterfront zone, Bayonne container terminal (approximate).",
+    "source": "Hand-drawn provisional polygon (scripts/build_provisional_geofences.py); not from an authoritative reference",
+    "crs": "EPSG:4326",
+    "version": "v0.1.0-provisional",
+    "review_status": "provisional_unreviewed",
+    "created": "2026-11-11",
+    "modified": "2026-11-11"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -74.095,
+       40.658
+      ],
+      [
+       -74.07,
+       40.658
+      ],
+      [
+       -74.07,
+       40.675
+      ],
+      [
+       -74.095,
+       40.675
+      ],
+      [
+       -74.095,
+       40.658
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "approach_howland_hook",
+    "zone_type": "terminal_approach",
+    "terminal_id": "howland_hook",
+    "purpose": "Arthur Kill approach to the Staten Island (Howland Hook) container terminal (approximate).",
+    "source": "Hand-drawn provisional polygon (scripts/build_provisional_geofences.py); not from an authoritative reference",
+    "crs": "EPSG:4326",
+    "version": "v0.1.0-provisional",
+    "review_status": "provisional_unreviewed",
+    "created": "2026-11-11",
+    "modified": "2026-11-11"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -74.2,
+       40.63
+      ],
+      [
+       -74.15,
+       40.63
+      ],
+      [
+       -74.15,
+       40.65
+      ],
+      [
+       -74.2,
+       40.65
+      ],
+      [
+       -74.2,
+       40.63
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "berth_howland_hook",
+    "zone_type": "terminal_berth",
+    "terminal_id": "howland_hook",
+    "purpose": "Waterfront zone, Staten Island (Howland Hook) container terminal (approximate).",
+    "source": "Hand-drawn provisional polygon (scripts/build_provisional_geofences.py); not from an authoritative reference",
+    "crs": "EPSG:4326",
+    "version": "v0.1.0-provisional",
+    "review_status": "provisional_unreviewed",
+    "created": "2026-11-11",
+    "modified": "2026-11-11"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -74.195,
+       40.634
+      ],
+      [
+       -74.176,
+       40.634
+      ],
+      [
+       -74.176,
+       40.648
+      ],
+      [
+       -74.195,
+       40.648
+      ],
+      [
+       -74.195,
+       40.634
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+classification_status,primary_eligible,exclusion_reason,visits,data_label
+ambiguous,False,vessel_status_ambiguous,28,SYNTHETIC
+probable_container,False,vessel_status_probable_container,46,SYNTHETIC
+unknown,False,vessel_status_unknown,10,SYNTHETIC
+verified_container,False,arrival_interval_too_wide,52,SYNTHETIC
+verified_container,False,entry_interval_too_wide,14,SYNTHETIC
+verified_container,False,entry_not_observed,1,SYNTHETIC
+verified_container,True,,426,SYNTHETIC
+verified_non_container,False,vessel_status_verified_non_container,75,SYNTHETIC

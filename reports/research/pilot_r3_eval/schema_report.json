@@ -1,0 +1,80 @@
+[
+  {
+    "layout": "marinecadastre_2025_snake_case",
+    "column_mapping": {
+      "mmsi": "MMSI",
+      "base_date_time": "BaseDateTime",
+      "latitude": "LAT",
+      "longitude": "LON",
+      "sog": "SOG",
+      "cog": "COG",
+      "heading": "Heading",
+      "vessel_name": "VesselName",
+      "imo": "IMO",
+      "call_sign": "CallSign",
+      "vessel_type": "VesselType",
+      "status": "Status",
+      "length": "Length",
+      "width": "Width",
+      "draft": "Draft",
+      "cargo": "Cargo",
+      "transceiver": "TransceiverClass"
+    },
+    "missing_required": [],
+    "unused_source_columns": [],
+    "file": "ais-2024-06-25.csv",
+    "rows": 268164
+  },
+  {
+    "layout": "marinecadastre_2025_snake_case",
+    "column_mapping": {
+      "mmsi": "MMSI",
+      "base_date_time": "BaseDateTime",
+      "latitude": "LAT",
+      "longitude": "LON",
+      "sog": "SOG",
+      "cog": "COG",
+      "heading": "Heading",
+      "vessel_name": "VesselName",
+      "imo": "IMO",
+      "call_sign": "CallSign",
+      "vessel_type": "VesselType",
+      "status": "Status",
+      "length": "Length",
+      "width": "Width",
+      "draft": "Draft",
+      "cargo": "Cargo",
+      "transceiver": "TransceiverClass"
+    },
+    "missing_required": [],
+    "unused_source_columns": [],
+    "file": "ais-2024-06-26.csv",
+    "rows": 278109
+  },
+  {
+    "layout": "marinecadastre_2025_snake_case",
+    "column_mapping": {
+      "mmsi": "MMSI",
+      "base_date_time": "BaseDateTime",
+      "latitude": "LAT",
+      "longitude": "LON",
+      "sog": "SOG",
+      "cog": "COG",
+      "heading": "Heading",
+      "vessel_name": "VesselName",
+      "imo": "IMO",
+      "call_sign": "CallSign",
+      "vessel_type": "VesselType",
+      "status": "Status",
+      "length": "Length",
+      "width": "Width",
+      "draft": "Draft",
+      "cargo": "Cargo",
+      "transceiver": "TransceiverClass"
+    },
+    "missing_required": [],
+    "unused_source_columns": [],
+    "file": "ais-2024-06-27.csv",
+    "rows": 285598
+  }
+]

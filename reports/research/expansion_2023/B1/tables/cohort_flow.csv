@@ -1,0 +1,11 @@
+stage,vessels,observations,note,data_label
+1_all_ais_records,545,1518024,as delivered; vessels = distinct MMSI,REAL
+2_usable_after_quality_exclusions,545,1517876,excluding rows unusable for kinematics,REAL
+3_linked_to_registry,0,0,MMSI valid in registry at timestamp,REAL
+4_status_verified_container,0,0,classification status,REAL
+4_status_probable_container,0,0,classification status,REAL
+4_status_ambiguous,0,0,classification status,REAL
+4_status_verified_non_container,0,0,classification status,REAL
+4_status_unknown,545,1517876,classification status,REAL
+5_primary_cohort,0,0,verified_container,REAL
+5_sensitivity_cohort,0,0,probable_container (analysed separately),REAL

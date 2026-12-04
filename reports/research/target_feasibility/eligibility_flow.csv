@@ -1,0 +1,6 @@
+proxy_exclusion_reason,pilot,B1,B2,B3,B4,B5,total,share_of_government_visits
+eligible,19,36,33,31,36,33,188,0.7315
+entry_not_observed,9,3,6,10,9,7,44,0.1712
+entry_interval_too_wide,1,0,3,0,0,0,4,0.0156
+no_terminal_arrival_detected,0,6,2,4,4,3,19,0.0739
+arrival_interval_too_wide,0,0,2,0,0,0,2,0.0078

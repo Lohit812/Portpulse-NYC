@@ -1,0 +1,6 @@
+gov_status,not_in_proxy_tier,probable_container_terminal_caller,All
+imo_not_in_inventory,65,1,66
+inventory_type_only,5,0,5
+matched_imo_port_date,1,40,41
+no_reliable_identifier,27,0,27
+All,98,41,139

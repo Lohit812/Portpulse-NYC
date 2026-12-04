@@ -1,0 +1,52 @@
+vessel_identifier,ais_declared_name,start_utc,end_utc,minutes,lon,lat,nearest_container_dock_m,v0.2.0-cfr_class,v0.2.0-cfr_terminal,v0.3.0-usace_class,v0.3.0-usace_terminal,v0.4.0-enc_class,v0.4.0-enc_terminal
+MMSI212715000,NOWOWIEJSKI,2024-06-11 00:01:04+00:00,2024-06-13 23:47:19+00:00,4306,-74.14796,40.69668,113.0,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth
+MMSI215558000,APL QINGDAO,2024-06-11 20:58:58+00:00,2024-06-11 23:49:07+00:00,170,-74.18754,40.643,370.0,in_berth_zone,howland_hook,in_berth_zone,howland_hook,in_berth_zone,howland_hook
+MMSI215558000,APL QINGDAO,2024-06-11 23:51:28+00:00,2024-06-13 23:56:12+00:00,2885,-74.18754,40.64301,371.0,in_berth_zone,howland_hook,in_berth_zone,howland_hook,in_berth_zone,howland_hook
+MMSI220379000,GUDRUN MAERSK,2024-06-13 19:07:01+00:00,2024-06-13 23:58:47+00:00,292,-74.14764,40.6608,177.0,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth
+MMSI228451700,MARIUS,2024-06-11 01:31:46+00:00,2024-06-11 16:11:48+00:00,880,-74.18779,40.64274,334.0,in_berth_zone,howland_hook,in_berth_zone,howland_hook,in_berth_zone,howland_hook
+MMSI229215000,ORHAN,2024-06-11 00:01:15+00:00,2024-06-11 14:24:36+00:00,863,-74.13938,40.68464,962.0,near_container_dock_uncovered,,near_container_dock_uncovered,,near_container_dock_uncovered,
+MMSI247065500,GRANDE PORTOGALLO,2024-06-12 17:43:08+00:00,2024-06-13 17:57:24+00:00,1454,-74.06402,40.639695,3951.0,elsewhere,,elsewhere,,elsewhere,
+MMSI247310400,GRANDE SIERRA LEONE,2024-06-11 10:30:16+00:00,2024-06-11 22:00:00+00:00,690,-74.13547,40.69134,1319.0,near_container_dock_uncovered,,near_container_dock_uncovered,,near_container_dock_uncovered,
+MMSI247320400,EUROCARGO BARI,2024-06-11 16:42:05+00:00,2024-06-11 22:15:09+00:00,333,-74.061125,40.626595,5396.0,elsewhere,,elsewhere,,elsewhere,
+MMSI249390000,NEFELI,2024-06-13 06:15:22+00:00,2024-06-13 13:12:54+00:00,418,-73.61075,40.48189,40431.0,elsewhere,,elsewhere,,elsewhere,
+MMSI249390000,NEFELI,2024-06-13 18:33:22+00:00,2024-06-13 23:58:45+00:00,325,-74.13875,40.68561,1082.0,near_container_dock_uncovered,,near_container_dock_uncovered,,near_container_dock_uncovered,
+MMSI255806362,MSC BUSAN,2024-06-13 20:43:26+00:00,2024-06-13 23:58:53+00:00,195,-74.14502,40.66441,476.0,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth
+MMSI255806430,MSC BRITTANY,2024-06-12 22:59:29+00:00,2024-06-13 15:45:13+00:00,1006,-74.14673,40.68137,273.0,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth
+MMSI256573000,MSC BARCELONA,2024-06-11 00:02:46+00:00,2024-06-12 00:42:20+00:00,1480,-74.15018,40.68358,204.0,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth
+MMSI311001247,CHANNEL PEARL,2024-06-13 01:28:02+00:00,2024-06-13 08:04:02+00:00,396,-74.048775,40.64157,4447.0,elsewhere,,elsewhere,,elsewhere,
+MMSI352366000,TEXAS TRIUMPH,2024-06-11 10:10:34+00:00,2024-06-13 12:30:17+00:00,3020,-74.14584,40.67862,255.0,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth
+MMSI356093000,MSC JUDITH,2024-06-11 00:02:53+00:00,2024-06-11 07:51:52+00:00,469,-74.14643,40.68123,292.0,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth,near_container_dock_uncovered,
+MMSI367832000,GILLILAND,2024-06-11 00:01:50+00:00,2024-06-12 18:46:43+00:00,2565,-74.07204,40.66286,1371.0,in_berth_zone,bayonne,near_container_dock_uncovered,,near_container_dock_uncovered,
+MMSI367832000,GILLILAND,2024-06-12 19:18:32+00:00,2024-06-13 23:58:54+00:00,1720,-74.07335,40.66158,1422.0,in_berth_zone,bayonne,near_container_dock_uncovered,,near_container_dock_uncovered,
+MMSI372491000,MSC DONATA,2024-06-13 20:42:51+00:00,2024-06-13 23:54:20+00:00,191,-74.14711,40.68156,253.0,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth
+MMSI431058000,MARVELOUS ACE,2024-06-13 02:22:57+00:00,2024-06-13 23:59:42+00:00,1297,-74.1457,40.69752,311.0,in_berth_zone,newark_elizabeth,near_container_dock_uncovered,,in_berth_zone,newark_elizabeth
+MMSI431792000,ONE FALCON,2024-06-11 15:44:05+00:00,2024-06-12 15:38:42+00:00,1435,-73.66617,40.47998,36798.0,elsewhere,,elsewhere,,elsewhere,
+MMSI431792000,ONE FALCON,2024-06-12 20:17:31+00:00,2024-06-13 23:58:58+00:00,1661,-74.08009,40.67111,236.0,in_berth_zone,bayonne,in_berth_zone,bayonne,in_berth_zone,bayonne
+MMSI477108100,COSCO FAITH,2024-06-13 07:53:53+00:00,2024-06-13 23:59:59+00:00,966,-74.15014,40.68109,80.0,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth
+MMSI477207300,CSCL CALLAO,2024-06-12 11:29:49+00:00,2024-06-13 06:27:50+00:00,1138,-74.15314,40.661,355.0,in_berth_zone,newark_elizabeth,near_container_dock_uncovered,,in_berth_zone,newark_elizabeth
+MMSI477207300,CSCL CALLAO,2024-06-13 06:37:10+00:00,2024-06-13 23:59:51+00:00,1043,-74.156,40.66215,628.0,in_berth_zone,newark_elizabeth,near_container_dock_uncovered,,in_berth_zone,newark_elizabeth
+MMSI477648100,NELE MAERSK,2024-06-12 09:59:30+00:00,2024-06-13 03:17:51+00:00,1038,-74.15385,40.68571,191.0,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth
+MMSI477648100,NELE MAERSK,2024-06-13 05:10:31+00:00,2024-06-13 23:59:18+00:00,1129,-74.08343,40.6724,100.0,in_berth_zone,bayonne,in_berth_zone,bayonne,in_berth_zone,bayonne
+MMSI477767900,BARROW ISLAND,2024-06-11 00:01:26+00:00,2024-06-12 04:24:54+00:00,1703,-74.12332,40.64525,2724.0,elsewhere,,elsewhere,,elsewhere,
+MMSI477929700,ZIM OPAL,2024-06-12 10:15:11+00:00,2024-06-13 04:06:03+00:00,1071,-74.13972,40.67234,514.0,near_container_dock_uncovered,,near_container_dock_uncovered,,in_berth_zone,newark_elizabeth
+MMSI477929700,ZIM OPAL,2024-06-13 04:12:03+00:00,2024-06-13 20:29:43+00:00,978,-74.13973,40.67235,514.0,near_container_dock_uncovered,,near_container_dock_uncovered,,in_berth_zone,newark_elizabeth
+MMSI477931700,ZIM RUBY,2024-06-11 10:42:03+00:00,2024-06-12 23:02:20+00:00,2180,-74.14148,40.66982,198.0,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth
+MMSI477948800,YM WARMTH,2024-06-11 00:02:51+00:00,2024-06-12 13:04:42+00:00,2222,-74.08018,40.67089,246.0,in_berth_zone,bayonne,in_berth_zone,bayonne,in_berth_zone,bayonne
+MMSI538003972,JAY,2024-06-12 02:26:00+00:00,2024-06-12 13:32:06+00:00,666,-73.60847,40.50724,39062.0,elsewhere,,elsewhere,,elsewhere,
+MMSI538003972,JAY,2024-06-12 17:47:25+00:00,2024-06-13 23:57:30+00:00,1810,-74.12329,40.64526,2725.0,elsewhere,,elsewhere,,elsewhere,
+MMSI538005042,MUKADDES KALKAVAN,2024-06-12 08:41:19+00:00,2024-06-13 04:17:23+00:00,1176,-74.15561,40.66208,595.0,in_berth_zone,newark_elizabeth,near_container_dock_uncovered,,in_berth_zone,newark_elizabeth
+MMSI538008404,FEDERAL ST LAURENT,2024-06-11 00:00:52+00:00,2024-06-12 15:42:52+00:00,2382,-73.63195,40.49684,38009.0,elsewhere,,elsewhere,,elsewhere,
+MMSI538008404,FEDERAL ST LAURENT,2024-06-12 20:04:40+00:00,2024-06-13 23:59:03+00:00,1674,-74.07343,40.68374,1459.0,near_container_dock_uncovered,,near_container_dock_uncovered,,near_container_dock_uncovered,
+MMSI563000500,MAERSK SYDNEY,2024-06-12 15:22:43+00:00,2024-06-13 23:57:57+00:00,1955,-74.15038,40.68357,193.0,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth
+MMSI563050500,POLAR ECUADOR,2024-06-13 10:50:54+00:00,2024-06-13 23:58:52+00:00,788,-74.15257,40.66082,303.0,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth
+MMSI563052100,MONTE TAMARO,2024-06-11 05:25:36+00:00,2024-06-12 09:09:33+00:00,1664,-74.15249,40.66072,293.0,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth
+MMSI563077400,MAERSK GARONNE,2024-06-13 09:55:32+00:00,2024-06-13 23:55:30+00:00,840,-74.15375,40.68566,181.0,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth
+MMSI566082000,ANANYA NAREE,2024-06-11 00:00:24+00:00,2024-06-12 06:38:35+00:00,1838,-74.07362,40.68376,1453.0,near_container_dock_uncovered,,near_container_dock_uncovered,,near_container_dock_uncovered,
+MMSI566082000,ANANYA NAREE,2024-06-12 08:22:46+00:00,2024-06-13 14:11:47+00:00,1789,-74.13948,40.68466,961.0,near_container_dock_uncovered,,near_container_dock_uncovered,,near_container_dock_uncovered,
+MMSI566082000,ANANYA NAREE,2024-06-13 14:20:46+00:00,2024-06-13 23:59:46+00:00,579,-74.13948,40.68466,961.0,near_container_dock_uncovered,,near_container_dock_uncovered,,near_container_dock_uncovered,
+MMSI567053000,NALINEE NAREE,2024-06-12 21:01:55+00:00,2024-06-13 23:59:27+00:00,1618,-73.64569,40.50921,36277.0,elsewhere,,elsewhere,,elsewhere,
+MMSI636019582,MSC ARICA,2024-06-11 10:10:58+00:00,2024-06-13 03:48:08+00:00,2497,-74.14497,40.66473,442.0,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth
+MMSI636020583,GLEN CANYON,2024-06-11 00:00:04+00:00,2024-06-11 20:10:26+00:00,1210,-74.14096,40.67538,305.0,in_berth_zone,newark_elizabeth,near_container_dock_uncovered,,near_container_dock_uncovered,
+MMSI636021440,SEABOARD PRIDE,2024-06-12 02:23:48+00:00,2024-06-13 06:17:58+00:00,1674,-74.01065,40.6853,90.0,near_container_dock_uncovered,,in_berth_zone,red_hook,in_berth_zone,red_hook
+MMSI636022635,HUTTON,2024-06-11 11:05:52+00:00,2024-06-12 05:08:41+00:00,1083,-74.14898,40.68017,70.0,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth
+MMSI636092898,CCNI ANDES,2024-06-11 00:02:27+00:00,2024-06-13 05:05:57+00:00,3184,-74.14656,40.66219,351.0,in_berth_zone,newark_elizabeth,near_container_dock_uncovered,,in_berth_zone,newark_elizabeth

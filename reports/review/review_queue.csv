@@ -1,0 +1,25 @@
+visit_id,vessel_identifier,stratum,period,terminal_id,entry_utc,terminal_arrival_utc,pre_terminal_elapsed_hours,entry_confidence,terminal_arrival_confidence,data_quality_category,exclusion_reason
+V23ce05f143fb,IMO9900318,bayonne/long/excluded,2031-04,bayonne,2031-04-24 21:48:35.398498+00:00,2031-04-25 02:22:48.500+00:00,4.570305972777778,high,low,excluded,arrival_interval_too_wide
+Va5c57fa3216d,IMO9900253,bayonne/long/high,2031-01,bayonne,2031-01-29 13:16:55.779103+00:00,2031-01-30 18:44:32.500+00:00,29.460200249166668,high,high,high,
+Vf32fa6990591,IMO9900306,bayonne/long/medium,2031-01,bayonne,2031-01-21 01:44:13.023933+00:00,2031-01-22 01:26:32.000+00:00,23.70527112972222,high,medium,medium,
+V8a40bf1fbd0a,IMO9900112,bayonne/mid/excluded,2031-03,bayonne,2031-03-22 18:00:10.119257+00:00,2031-03-22 20:10:49.500+00:00,2.177605761944444,high,low,excluded,arrival_interval_too_wide
+V80b3c7a94cad,IMO9900227,bayonne/mid/high,2031-05,bayonne,2031-05-24 00:07:26.027518+00:00,2031-05-24 02:31:27.500+00:00,2.4004090227777777,high,high,high,
+V1fd64ff29695,IMO9900112,bayonne/none/excluded,2031-01,bayonne,,2031-01-06 00:03:04.000+00:00,,none,uncertain,excluded,entry_not_observed
+V9a3c0a9dcf27,IMO9900253,bayonne/short/excluded,2031-03,bayonne,2031-03-06 08:58:09.692826+00:00,2031-03-06 10:13:12.500+00:00,1.2507797705555554,high,uncertain,excluded,arrival_interval_too_wide
+V62275eda10cd,IMO9900083,bayonne/short/high,2031-01,bayonne,2031-01-25 09:37:53.548260+00:00,2031-01-25 11:06:33.500+00:00,1.4777643722222222,high,high,high,
+V4237b6dedaad,IMO9900289,bayonne/short/medium,2031-05,bayonne,2031-05-19 01:01:20.304218+00:00,2031-05-19 02:33:13.500+00:00,1.5314432727777778,high,medium,medium,
+Vd64de65caf50,IMO9900289,howland_hook/long/excluded,2031-04,howland_hook,2031-04-08 09:59:19.298960+00:00,2031-04-08 22:05:20.000+00:00,12.100194733333334,high,uncertain,excluded,arrival_interval_too_wide
+V7518afff4e92,IMO9900162,howland_hook/long/high,2031-04,howland_hook,2031-04-04 22:11:54.620529+00:00,2031-04-05 17:34:53.500+00:00,19.383022075277776,high,high,high,
+Vede026f11e6b,IMO9900174,howland_hook/long/medium,2031-06,howland_hook,2031-06-03 08:26:13.074504+00:00,2031-06-04 00:06:44.000+00:00,15.675257082222224,high,medium,medium,
+V2accfdb8951d,IMO9900289,howland_hook/mid/high,2031-02,howland_hook,2031-02-11 21:37:22.063278+00:00,2031-02-12 00:27:55.000+00:00,2.842482422777778,high,high,high,
+Vadebd0071881,IMO9900306,howland_hook/short/excluded,2031-03,howland_hook,2031-03-24 05:25:11.502420+00:00,2031-03-24 07:00:38.000+00:00,1.5906937722222223,low,high,excluded,entry_interval_too_wide
+V0fcfc09abd58,IMO9900033,howland_hook/short/high,2031-03,howland_hook,2031-03-17 12:39:43.986640+00:00,2031-03-17 14:31:11.500+00:00,1.8576426,high,high,high,
+Vfb136d05cdec,IMO9900148,howland_hook/short/medium,2031-03,howland_hook,2031-03-22 12:52:57.792695+00:00,2031-03-22 14:53:18.000+00:00,2.0056131402777777,high,medium,medium,
+V7b357ea0fad4,IMO9900215,newark_elizabeth/long/excluded,2031-01,newark_elizabeth,2031-01-24 20:53:59.329388+00:00,2031-01-25 08:58:38.500+00:00,12.077547392222222,high,uncertain,excluded,arrival_interval_too_wide
+Va5d546e79cd1,IMO9900057,newark_elizabeth/long/high,2031-03,newark_elizabeth,2031-03-10 11:28:16.363467+00:00,2031-03-10 21:40:47.000+00:00,10.208510148055554,high,high,high,
+Vddc83f1cd159,IMO9900368,newark_elizabeth/long/medium,2031-01,newark_elizabeth,2031-01-29 05:24:29.488439+00:00,2031-01-29 10:26:08.500+00:00,5.027503211388889,high,medium,medium,
+V87ec6b41a176,IMO9900241,newark_elizabeth/mid/excluded,2031-01,newark_elizabeth,2031-01-26 21:49:03.481713+00:00,2031-01-27 00:11:25.000+00:00,2.3726439686111114,uncertain,high,excluded,entry_interval_too_wide
+V2f008b1032b4,IMO9900277,newark_elizabeth/mid/high,2031-01,newark_elizabeth,2031-01-15 08:33:49.917690+00:00,2031-01-15 10:53:10.500+00:00,2.322383975,high,high,high,
+Vcad5cddd6f0d,IMO9900203,newark_elizabeth/mid/medium,2031-03,newark_elizabeth,2031-03-12 13:17:46.275588+00:00,2031-03-12 16:02:29.500+00:00,2.7453401144444443,high,medium,medium,
+V9559d4585541,IMO9900332,newark_elizabeth/short/excluded,2031-05,newark_elizabeth,2031-05-31 10:12:52.923753+00:00,2031-05-31 11:24:04.500+00:00,1.1865489575,uncertain,uncertain,excluded,entry_interval_too_wide
+V58b163dcb961,IMO9900162,newark_elizabeth/short/high,2031-04,newark_elizabeth,2031-04-12 11:43:15.628767+00:00,2031-04-12 13:44:17.000+00:00,2.017047564722222,high,high,high,

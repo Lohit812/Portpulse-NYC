@@ -1,0 +1,48 @@
+vessel_identifier,visit_id,event_type,estimated_timestamp_utc,earliest_plausible_timestamp_utc,latest_plausible_timestamp_utc,interval_minutes,quality_status,confidence_category,terminal_id,truth_visit_id,true_timestamp_utc,outcome,gap_injected,true_terminal_id,data_label
+IMO9900019,,anchorage_end,,,,,,,,T00450,2031-04-28 21:58:54.190912655+00:00,FN,True,newark_elizabeth,SYNTHETIC
+IMO9900019,,anchorage_start,,,,,,,,T00450,2031-04-28 21:13:54.190912655+00:00,FN,True,newark_elizabeth,SYNTHETIC
+IMO9900021,,anchorage_end,,,,,,,,T00127,2031-02-09 12:14:47.676321323+00:00,FN,True,newark_elizabeth,SYNTHETIC
+IMO9900021,,anchorage_start,,,,,,,,T00127,2031-02-09 11:29:47.676321323+00:00,FN,True,newark_elizabeth,SYNTHETIC
+IMO9900045,,anchorage_end,,,,,,,,T00064,2031-01-23 22:36:16.386933925+00:00,FN,False,newark_elizabeth,SYNTHETIC
+IMO9900045,,anchorage_start,,,,,,,,T00064,2031-01-23 21:51:16.386933925+00:00,FN,False,newark_elizabeth,SYNTHETIC
+IMO9900045,,anchorage_start,,,,,,,,T00429,2031-04-24 14:17:56.689878525+00:00,FN,True,newark_elizabeth,SYNTHETIC
+IMO9900045,V74fa31592547,anchorage_start,2031-04-24 15:30:23.500+00:00,2031-04-24 14:17:24+00:00,2031-04-24 16:43:23+00:00,145.98333333333332,uncertain_gap,uncertain,,,,FP,,,SYNTHETIC
+IMO9900071,,anchorage_end,,,,,,,,T00023,2031-01-12 21:32:57.035939592+00:00,FN,False,bayonne,SYNTHETIC
+IMO9900071,,anchorage_end,,,,,,,,T00324,2031-03-31 09:31:55.725239510+00:00,FN,False,bayonne,SYNTHETIC
+IMO9900071,,anchorage_start,,,,,,,,T00023,2031-01-12 20:47:57.035939592+00:00,FN,False,bayonne,SYNTHETIC
+IMO9900071,,anchorage_start,,,,,,,,T00324,2031-03-31 08:46:55.725239510+00:00,FN,False,bayonne,SYNTHETIC
+IMO9900095,,anchorage_end,,,,,,,,T00214,2031-03-02 23:28:35.299882522+00:00,FN,True,howland_hook,SYNTHETIC
+IMO9900095,,anchorage_start,,,,,,,,T00214,2031-03-02 22:43:35.299882522+00:00,FN,True,howland_hook,SYNTHETIC
+IMO9900100,,anchorage_end,,,,,,,,T00063,2031-01-23 13:55:08.589666629+00:00,FN,True,newark_elizabeth,SYNTHETIC
+IMO9900100,,anchorage_start,,,,,,,,T00063,2031-01-23 13:10:08.589666629+00:00,FN,True,newark_elizabeth,SYNTHETIC
+IMO9900112,,anchorage_end,,,,,,,,T00291,2031-03-22 19:35:52.860364694+00:00,FN,True,bayonne,SYNTHETIC
+IMO9900112,,anchorage_start,,,,,,,,T00291,2031-03-22 18:50:52.860364694+00:00,FN,True,bayonne,SYNTHETIC
+IMO9900112,V1fd64ff29695,terminal_arrival,2031-01-06 00:03:04.000+00:00,2031-01-06 00:03:04+00:00,2031-01-06 00:03:04+00:00,0.0,start_unobserved,uncertain,bayonne,,,FP,,,SYNTHETIC
+IMO9900136,,terminal_arrival,,,,,,,,T00471,2031-05-05 01:21:06.599529991+00:00,FN,True,newark_elizabeth,SYNTHETIC
+IMO9900136,Vc326c24b1cca,terminal_arrival,2031-05-05 00:19:22.000+00:00,2031-05-04 22:58:51+00:00,2031-05-05 01:39:53+00:00,161.03333333333333,uncertain_gap,uncertain,newark_elizabeth,,,FP,,,SYNTHETIC
+IMO9900148,,anchorage_end,,,,,,,,T00547,2031-05-26 02:04:49.502408117+00:00,FN,True,newark_elizabeth,SYNTHETIC
+IMO9900148,,anchorage_start,,,,,,,,T00547,2031-05-26 01:17:30.319586135+00:00,FN,True,newark_elizabeth,SYNTHETIC
+IMO9900162,,terminal_arrival,,,,,,,,T00205,2031-02-28 07:37:38.711595299+00:00,FN,True,newark_elizabeth,SYNTHETIC
+IMO9900162,V4fdc2feec4db,terminal_arrival,2031-02-28 09:05:25.500+00:00,2031-02-28 07:37:17+00:00,2031-02-28 10:33:34+00:00,176.28333333333333,uncertain_gap,uncertain,newark_elizabeth,,,FP,,,SYNTHETIC
+IMO9900174,,anchorage_end,,,,,,,,T00320,2031-03-29 10:10:16.676003324+00:00,FN,True,newark_elizabeth,SYNTHETIC
+IMO9900174,,anchorage_start,,,,,,,,T00320,2031-03-29 09:25:16.676003324+00:00,FN,True,newark_elizabeth,SYNTHETIC
+IMO9900186,,anchorage_end,,,,,,,,T00310,2031-03-26 21:58:30.510095748+00:00,FN,True,bayonne,SYNTHETIC
+IMO9900186,,anchorage_start,,,,,,,,T00310,2031-03-26 21:13:30.510095748+00:00,FN,True,bayonne,SYNTHETIC
+IMO9900215,,anchorage_end,,,,,,,,T00003,2031-01-06 19:41:12.869137533+00:00,FN,False,newark_elizabeth,SYNTHETIC
+IMO9900215,,anchorage_start,,,,,,,,T00003,2031-01-06 18:56:12.869137533+00:00,FN,False,newark_elizabeth,SYNTHETIC
+IMO9900215,,terminal_arrival,,,,,,,,T00029,2031-01-14 14:25:14.685816650+00:00,FN,True,newark_elizabeth,SYNTHETIC
+IMO9900215,V62cb16719000,terminal_arrival,2031-01-14 15:35:28.000+00:00,2031-01-14 14:23:33+00:00,2031-01-14 16:47:23+00:00,143.83333333333334,uncertain_gap,uncertain,newark_elizabeth,,,FP,,,SYNTHETIC
+IMO9900253,,anchorage_end,,,,,,,,T00058,2031-01-22 10:42:30.149475369+00:00,FN,True,newark_elizabeth,SYNTHETIC
+IMO9900253,,anchorage_start,,,,,,,,T00058,2031-01-22 08:51:53.774688335+00:00,FN,True,newark_elizabeth,SYNTHETIC
+IMO9900253,,terminal_arrival,,,,,,,,T00467,2031-05-04 01:17:43.172918215+00:00,FN,True,newark_elizabeth,SYNTHETIC
+IMO9900253,V9b652b28dbb6,terminal_arrival,2031-05-04 02:28:37.000+00:00,2031-05-04 01:14:08+00:00,2031-05-04 03:43:06+00:00,148.96666666666667,uncertain_gap,uncertain,newark_elizabeth,,,FP,,,SYNTHETIC
+IMO9900277,,anchorage_end,,,,,,,,T00465,2031-05-03 15:04:05.585136885+00:00,FN,True,newark_elizabeth,SYNTHETIC
+IMO9900277,,anchorage_start,,,,,,,,T00465,2031-05-03 14:19:05.585136885+00:00,FN,True,newark_elizabeth,SYNTHETIC
+IMO9900291,,anchorage_end,,,,,,,,T00524,2031-05-18 12:19:28.703018257+00:00,FN,True,newark_elizabeth,SYNTHETIC
+IMO9900291,,anchorage_start,,,,,,,,T00524,2031-05-18 11:34:28.703018257+00:00,FN,True,newark_elizabeth,SYNTHETIC
+IMO9900318,,terminal_arrival,,,,,,,,T00233,2031-03-08 01:40:03.365261858+00:00,FN,True,newark_elizabeth,SYNTHETIC
+IMO9900318,V33db04c832f8,terminal_arrival,2031-03-08 02:44:47.000+00:00,2031-03-08 01:26:09+00:00,2031-03-08 04:03:25+00:00,157.26666666666668,uncertain_gap,uncertain,newark_elizabeth,,,FP,,,SYNTHETIC
+IMO9900344,,anchorage_end,,,,,,,,T00406,2031-04-19 00:16:50.947812451+00:00,FN,False,howland_hook,SYNTHETIC
+IMO9900344,,anchorage_start,,,,,,,,T00406,2031-04-18 23:31:50.947812451+00:00,FN,False,howland_hook,SYNTHETIC
+IMO9900356,,anchorage_end,,,,,,,,T00196,2031-02-25 07:34:55.993543000+00:00,FN,False,newark_elizabeth,SYNTHETIC
+IMO9900356,,anchorage_start,,,,,,,,T00196,2031-02-25 06:49:55.993543000+00:00,FN,False,newark_elizabeth,SYNTHETIC

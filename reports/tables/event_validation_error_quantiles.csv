@@ -1,0 +1,7 @@
+event_type,q50,q75,q90,q95,q99,q100,data_label
+anchorage_end,1.7,3.41,5.92,8.87,29.53,56.16,SYNTHETIC
+anchorage_start,1.47,3.1,6.15,7.92,25.24,37.89,SYNTHETIC
+berth_departure,1.39,3.32,5.8,7.72,11.86,14.7,SYNTHETIC
+harbor_entry,0.11,0.2,0.32,0.47,10.15,30.79,SYNTHETIC
+harbor_exit,0.06,0.1,0.15,0.19,0.25,0.34,SYNTHETIC
+terminal_arrival,1.83,4.28,9.43,22.2,49.08,57.43,SYNTHETIC

@@ -1,0 +1,8 @@
+invariant,runs_checked,runs_passing,data_label
+service_never_starts_before_arrival,270,270,SYNTHETIC
+berth_capacity_never_exceeded,270,270,SYNTHETIC
+service_duration_non_negative,270,270,SYNTHETIC
+every_completed_vessel_released_its_berth,270,270,SYNTHETIC
+queue_length_never_negative,270,270,SYNTHETIC
+vessel_accounting_balances,270,270,SYNTHETIC
+events_in_order_per_vessel,270,270,SYNTHETIC

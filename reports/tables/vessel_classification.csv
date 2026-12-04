@@ -1,0 +1,47 @@
+imo,vessel_identifier,vessel_name,classification_status,classification_basis,classification_source,matching_method,verification_date,source_confidence,length_overall_m,beam_m,capacity_teu,draft_m,n_mmsi,data_label
+9900019,IMO9900019,SYN BOX 01,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,266.1,37.7,6500.0,,2,SYNTHETIC
+9900021,IMO9900021,SYN BOX 02,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,314.2,43.9,10000.0,,1,SYNTHETIC
+9900033,IMO9900033,SYN BOX 03,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,273.8,38.9,6500.0,,1,SYNTHETIC
+9900045,IMO9900045,SYN BOX 04,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,354.3,49.5,13000.0,,1,SYNTHETIC
+9900057,IMO9900057,SYN BOX 05,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,221.8,32.0,2800.0,,1,SYNTHETIC
+9900069,IMO9900069,SYN BOX 06,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,290.9,42.3,8500.0,,1,SYNTHETIC
+9900071,IMO9900071,SYN BOX 07,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,369.7,50.4,14500.0,,1,SYNTHETIC
+9900083,IMO9900083,SYN BOX 08,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,371.2,50.2,14500.0,,1,SYNTHETIC
+9900095,IMO9900095,SYN BOX 09,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,218.3,32.8,2800.0,,1,SYNTHETIC
+9900100,IMO9900100,SYN BOX 10,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,352.7,48.9,13000.0,,1,SYNTHETIC
+9900112,IMO9900112,SYN BOX 11,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,219.0,32.4,2800.0,,1,SYNTHETIC
+9900124,IMO9900124,SYN BOX 12,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,267.8,39.1,6500.0,,1,SYNTHETIC
+9900136,IMO9900136,SYN BOX 13,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,288.1,41.1,8500.0,,1,SYNTHETIC
+9900148,IMO9900148,SYN BOX 14,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,309.2,43.8,10000.0,,1,SYNTHETIC
+9900150,IMO9900150,SYN BOX 15,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,290.5,41.7,8500.0,,1,SYNTHETIC
+9900162,IMO9900162,SYN BOX 16,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,216.3,33.1,2800.0,,1,SYNTHETIC
+9900174,IMO9900174,SYN BOX 17,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,295.3,42.5,8500.0,,1,SYNTHETIC
+9900186,IMO9900186,SYN BOX 18,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,356.1,49.1,13000.0,,1,SYNTHETIC
+9900198,IMO9900198,SYN BOX 19,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,291.2,40.9,8500.0,,1,SYNTHETIC
+9900203,IMO9900203,SYN BOX 20,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,360.0,49.2,13000.0,,1,SYNTHETIC
+9900215,IMO9900215,SYN BOX 21,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,244.1,35.0,4500.0,,1,SYNTHETIC
+9900227,IMO9900227,SYN BOX 22,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,290.5,41.9,8500.0,,1,SYNTHETIC
+9900239,IMO9900239,SYN BOX 23,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,379.7,50.8,14500.0,,1,SYNTHETIC
+9900241,IMO9900241,SYN BOX 24,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,273.8,39.2,6500.0,,1,SYNTHETIC
+9900253,IMO9900253,SYN BOX 25,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,374.7,51.0,14500.0,,1,SYNTHETIC
+9900265,IMO9900265,SYN BOX 26,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,295.1,42.7,8500.0,,1,SYNTHETIC
+9900277,IMO9900277,SYN BOX 27,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,374.1,51.3,14500.0,,1,SYNTHETIC
+9900289,IMO9900289,SYN BOX 28,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,288.6,42.4,8500.0,,1,SYNTHETIC
+9900291,IMO9900291,SYN BOX 29,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,267.6,39.0,6500.0,,1,SYNTHETIC
+9900306,IMO9900306,SYN BOX 30,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,225.3,32.8,2800.0,,1,SYNTHETIC
+9900318,IMO9900318,SYN BOX 31,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,354.4,48.2,13000.0,,1,SYNTHETIC
+9900320,IMO9900320,SYN BOX 32,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,221.7,32.4,2800.0,,1,SYNTHETIC
+9900332,IMO9900332,SYN BOX 33,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,214.7,32.6,2800.0,,1,SYNTHETIC
+9900344,IMO9900344,SYN BOX 34,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,310.3,42.9,10000.0,,1,SYNTHETIC
+9900356,IMO9900356,SYN BOX 35,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,358.4,48.6,13000.0,,1,SYNTHETIC
+9900368,IMO9900368,SYN BOX 36,verified_container,container; high-confidence source; exact IMO match,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,239.3,35.7,4500.0,,1,SYNTHETIC
+9900370,IMO9900370,SYN BOX 37,probable_container,container; confidence=medium; match=mmsi_name,SYNTHETIC_REGISTRY_A,mmsi_name,2031-01-02,medium,295.0,42.4,,,1,SYNTHETIC
+9900382,IMO9900382,SYN BOX 38,probable_container,container; confidence=medium; match=mmsi_name,SYNTHETIC_REGISTRY_A,mmsi_name,2031-01-02,medium,359.4,48.2,,,1,SYNTHETIC
+9900394,IMO9900394,SYN BOX 39,probable_container,container; confidence=medium; match=mmsi_name,SYNTHETIC_REGISTRY_A,mmsi_name,2031-01-02,medium,239.9,35.1,,,1,SYNTHETIC
+9900409,IMO9900409,SYN BOX 40,ambiguous,registry conflict: category_disagreement,SYNTHETIC_REGISTRY_A|SYNTHETIC_REGISTRY_B,imo_exact,2031-01-02,high,223.8,31.9,2800.0,,1,SYNTHETIC
+9900411,IMO9900411,SYN BOX 41,ambiguous,registry conflict: category_disagreement,SYNTHETIC_REGISTRY_A|SYNTHETIC_REGISTRY_B,imo_exact,2031-01-02,high,354.8,49.0,13000.0,,1,SYNTHETIC
+9900435,IMO9900435,SYN TANKER 43,verified_non_container,tanker; high-confidence source,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,219.4,34.4,,,1,SYNTHETIC
+9900447,IMO9900447,SYN TANKER 44,verified_non_container,tanker; high-confidence source,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,249.4,30.4,,,1,SYNTHETIC
+9900459,IMO9900459,SYN TANKER 45,verified_non_container,tanker; high-confidence source,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,186.5,26.8,,,1,SYNTHETIC
+9900461,IMO9900461,SYN TANKER 46,verified_non_container,tanker; high-confidence source,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,218.0,31.0,,,1,SYNTHETIC
+9900473,IMO9900473,SYN TANKER 47,verified_non_container,tanker; high-confidence source,SYNTHETIC_REGISTRY_A,imo_exact,2031-01-02,high,194.9,36.7,,,1,SYNTHETIC

@@ -1,0 +1,6 @@
+gov_tier,not_in_proxy_tier,probable_container_terminal_caller,All
+government_supported_container,5,79,84
+government_supported_non_container,1,5,6
+government_supported_roro_container,0,2,2
+not_government_supported,169,5,174
+All,175,91,266

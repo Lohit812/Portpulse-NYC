@@ -1,0 +1,61 @@
+experiment,cluster,quantity,estimate,ci_low,ci_high,n_clusters,data_label
+destination_unknown,calendar_week,MAE[A_global_median],4.497935411349205,2.073404663452182,6.579237389744669,5,SYNTHETIC
+destination_unknown,calendar_week,MAE[B_grouped_median],4.532640117050866,2.1663908634230404,6.559252260977834,5,SYNTHETIC
+destination_unknown,calendar_week,MAE[C_ridge],4.894556892771248,2.653778441733981,7.478350222515368,5,SYNTHETIC
+destination_unknown,calendar_week,MAE[D_hist_gradient_boosting],5.0795731596568325,2.7731278799486296,7.437710496771014,5,SYNTHETIC
+destination_unknown,calendar_week,MAE[E_lightgbm],5.064867675981572,2.578675855013458,7.760239530298903,5,SYNTHETIC
+destination_unknown,calendar_week,MAE[B_grouped_median] - MAE[A_global_median],0.03470470570166029,-0.027764882236111198,0.10395420544191913,5,SYNTHETIC
+destination_unknown,calendar_week,MAE[C_ridge] - MAE[A_global_median],0.39662148142204234,-0.6781135909966767,1.1704100390293855,5,SYNTHETIC
+destination_unknown,calendar_week,MAE[D_hist_gradient_boosting] - MAE[A_global_median],0.5816377483076272,-0.2933472338072094,1.2973861337930441,5,SYNTHETIC
+destination_unknown,calendar_week,MAE[E_lightgbm] - MAE[A_global_median],0.5669322646323662,-0.5701456082276413,1.4197406692773695,5,SYNTHETIC
+destination_unknown,calendar_week,MAE[C_ridge] - MAE[B_grouped_median],0.36191677572038206,-0.7239560661355644,1.145294272299589,5,SYNTHETIC
+destination_unknown,calendar_week,MAE[D_hist_gradient_boosting] - MAE[B_grouped_median],0.5469330426059669,-0.3408371914713495,1.2687103915543654,5,SYNTHETIC
+destination_unknown,calendar_week,MAE[E_lightgbm] - MAE[B_grouped_median],0.532227558930706,-0.6176355658917809,1.3946249025475712,5,SYNTHETIC
+destination_unknown,calendar_week,MAE[D_hist_gradient_boosting] - MAE[C_ridge],0.1850162668855848,-0.12663556277025112,0.7409363164827232,5,SYNTHETIC
+destination_unknown,calendar_week,MAE[E_lightgbm] - MAE[C_ridge],0.1703107832103239,-0.12772531021808703,0.4228510340931875,5,SYNTHETIC
+destination_unknown,calendar_week,MAE[E_lightgbm] - MAE[D_hist_gradient_boosting],-0.014705483675260922,-0.475462258220344,0.37810393067328274,5,SYNTHETIC
+destination_unknown,vessel,MAE[A_global_median],4.497935411349205,2.9127386207971036,6.17802989431846,35,SYNTHETIC
+destination_unknown,vessel,MAE[B_grouped_median],4.532640117050866,2.945364212844139,6.261453489551295,35,SYNTHETIC
+destination_unknown,vessel,MAE[C_ridge],4.894556892771248,3.6764354040795455,6.275727407626057,35,SYNTHETIC
+destination_unknown,vessel,MAE[D_hist_gradient_boosting],5.0795731596568325,3.9238702616040433,6.488794384385869,35,SYNTHETIC
+destination_unknown,vessel,MAE[E_lightgbm],5.064867675981572,3.8418625983760815,6.565544185998833,35,SYNTHETIC
+destination_unknown,vessel,MAE[B_grouped_median] - MAE[A_global_median],0.03470470570166029,-0.07432885544869323,0.15580532470538344,35,SYNTHETIC
+destination_unknown,vessel,MAE[C_ridge] - MAE[A_global_median],0.39662148142204234,-0.25451631859745705,1.0777469559464397,35,SYNTHETIC
+destination_unknown,vessel,MAE[D_hist_gradient_boosting] - MAE[A_global_median],0.5816377483076272,-0.23462586732379115,1.4672292515187177,35,SYNTHETIC
+destination_unknown,vessel,MAE[E_lightgbm] - MAE[A_global_median],0.5669322646323662,-0.1907255021815087,1.3571479677525848,35,SYNTHETIC
+destination_unknown,vessel,MAE[C_ridge] - MAE[B_grouped_median],0.36191677572038206,-0.28451523953398805,1.0428850976371689,35,SYNTHETIC
+destination_unknown,vessel,MAE[D_hist_gradient_boosting] - MAE[B_grouped_median],0.5469330426059669,-0.26894646597809146,1.4315243772821387,35,SYNTHETIC
+destination_unknown,vessel,MAE[E_lightgbm] - MAE[B_grouped_median],0.532227558930706,-0.21444064929441664,1.318583337123118,35,SYNTHETIC
+destination_unknown,vessel,MAE[D_hist_gradient_boosting] - MAE[C_ridge],0.1850162668855848,-0.2173402665163537,0.5721632112311662,35,SYNTHETIC
+destination_unknown,vessel,MAE[E_lightgbm] - MAE[C_ridge],0.1703107832103239,-0.11839525012820537,0.44587195845440414,35,SYNTHETIC
+destination_unknown,vessel,MAE[E_lightgbm] - MAE[D_hist_gradient_boosting],-0.014705483675260922,-0.28512094708800845,0.2291479049590544,35,SYNTHETIC
+destination_known_oracle,calendar_week,MAE[A_global_median],4.497935411349205,2.073404663452182,6.579237389744669,5,SYNTHETIC
+destination_known_oracle,calendar_week,MAE[B_grouped_median],4.456118763306277,2.743632156598174,5.669918621414931,5,SYNTHETIC
+destination_known_oracle,calendar_week,MAE[C_ridge],4.50066753457688,2.6214265352070383,6.419624730191089,5,SYNTHETIC
+destination_known_oracle,calendar_week,MAE[D_hist_gradient_boosting],3.967534946173178,2.6749146649719036,5.152190597150785,5,SYNTHETIC
+destination_known_oracle,calendar_week,MAE[E_lightgbm],3.966167326621768,2.8150276394289206,5.016611860163115,5,SYNTHETIC
+destination_known_oracle,calendar_week,MAE[B_grouped_median] - MAE[A_global_median],-0.041816648042928506,-1.055529019592293,0.8633444020183685,5,SYNTHETIC
+destination_known_oracle,calendar_week,MAE[C_ridge] - MAE[A_global_median],0.0027321232276742435,-0.5394619709162551,0.6058456583706193,5,SYNTHETIC
+destination_known_oracle,calendar_week,MAE[D_hist_gradient_boosting] - MAE[A_global_median],-0.5304004651760272,-1.6085898475774898,0.6593337881354819,5,SYNTHETIC
+destination_known_oracle,calendar_week,MAE[E_lightgbm] - MAE[A_global_median],-0.5317680847274375,-1.6928487068586673,0.7688328287246842,5,SYNTHETIC
+destination_known_oracle,calendar_week,MAE[C_ridge] - MAE[B_grouped_median],0.04454877127060275,-1.1780236136394215,1.0473362423707675,5,SYNTHETIC
+destination_known_oracle,calendar_week,MAE[D_hist_gradient_boosting] - MAE[B_grouped_median],-0.48858381713309873,-1.1424843970464877,0.010190063210715038,5,SYNTHETIC
+destination_known_oracle,calendar_week,MAE[E_lightgbm] - MAE[B_grouped_median],-0.489951436684509,-1.2298367540364832,0.11177175005404294,5,SYNTHETIC
+destination_known_oracle,calendar_week,MAE[D_hist_gradient_boosting] - MAE[C_ridge],-0.5331325884037015,-1.5202706012129124,0.4306912731220205,5,SYNTHETIC
+destination_known_oracle,calendar_week,MAE[E_lightgbm] - MAE[C_ridge],-0.5345002079551118,-1.5608900680877316,0.3457722860801882,5,SYNTHETIC
+destination_known_oracle,calendar_week,MAE[E_lightgbm] - MAE[D_hist_gradient_boosting],-0.001367619551410293,-0.19400884259288992,0.14967334878523664,5,SYNTHETIC
+destination_known_oracle,vessel,MAE[A_global_median],4.497935411349205,2.9127386207971036,6.17802989431846,35,SYNTHETIC
+destination_known_oracle,vessel,MAE[B_grouped_median],4.456118763306277,3.0281641623604165,6.010042218285127,35,SYNTHETIC
+destination_known_oracle,vessel,MAE[C_ridge],4.50066753457688,3.467818824289042,5.653566084094801,35,SYNTHETIC
+destination_known_oracle,vessel,MAE[D_hist_gradient_boosting],3.967534946173178,3.110696895831365,5.06011205304154,35,SYNTHETIC
+destination_known_oracle,vessel,MAE[E_lightgbm],3.966167326621768,3.0547265033868167,5.1324876895792455,35,SYNTHETIC
+destination_known_oracle,vessel,MAE[B_grouped_median] - MAE[A_global_median],-0.041816648042928506,-0.6180160054358234,0.5188094738608429,35,SYNTHETIC
+destination_known_oracle,vessel,MAE[C_ridge] - MAE[A_global_median],0.0027321232276742435,-0.792672610489175,0.7653481325725173,35,SYNTHETIC
+destination_known_oracle,vessel,MAE[D_hist_gradient_boosting] - MAE[A_global_median],-0.5304004651760272,-1.5824914385999105,0.5210642369815176,35,SYNTHETIC
+destination_known_oracle,vessel,MAE[E_lightgbm] - MAE[A_global_median],-0.5317680847274375,-1.5649476618475064,0.3959127284825855,35,SYNTHETIC
+destination_known_oracle,vessel,MAE[C_ridge] - MAE[B_grouped_median],0.04454877127060275,-0.6324889733793013,0.7567212079756782,35,SYNTHETIC
+destination_known_oracle,vessel,MAE[D_hist_gradient_boosting] - MAE[B_grouped_median],-0.48858381713309873,-1.4445738358982592,0.5063649354046139,35,SYNTHETIC
+destination_known_oracle,vessel,MAE[E_lightgbm] - MAE[B_grouped_median],-0.489951436684509,-1.3752738588732845,0.45099542145134386,35,SYNTHETIC
+destination_known_oracle,vessel,MAE[D_hist_gradient_boosting] - MAE[C_ridge],-0.5331325884037015,-1.0890236207818742,-0.0375634645240784,35,SYNTHETIC
+destination_known_oracle,vessel,MAE[E_lightgbm] - MAE[C_ridge],-0.5345002079551118,-1.0642182285811408,-0.06298559091506065,35,SYNTHETIC
+destination_known_oracle,vessel,MAE[E_lightgbm] - MAE[D_hist_gradient_boosting],-0.001367619551410293,-0.3431287127163323,0.3183932579052166,35,SYNTHETIC

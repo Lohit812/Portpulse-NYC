@@ -1,0 +1,48 @@
+{
+  "window": "fresh_2024-06-25_27",
+  "candidate_vessels": 42,
+  "sustained_stops": 55,
+  "versions": {
+    "v0.2.0-cfr": {
+      "terminal_arrivals": 28,
+      "arrivals_by_terminal": {
+        "newark_elizabeth": 23,
+        "bayonne": 3,
+        "howland_hook": 2
+      },
+      "stops": {
+        "in_berth_zone": 29,
+        "elsewhere": 21,
+        "near_container_dock_uncovered": 5
+      }
+    },
+    "v0.3.0-usace": {
+      "terminal_arrivals": 20,
+      "arrivals_by_terminal": {
+        "newark_elizabeth": 16,
+        "howland_hook": 2,
+        "bayonne": 1,
+        "red_hook": 1
+      },
+      "stops": {
+        "in_berth_zone": 21,
+        "elsewhere": 21,
+        "near_container_dock_uncovered": 13
+      }
+    },
+    "v0.4.0-enc": {
+      "terminal_arrivals": 23,
+      "arrivals_by_terminal": {
+        "newark_elizabeth": 19,
+        "howland_hook": 2,
+        "bayonne": 1,
+        "red_hook": 1
+      },
+      "stops": {
+        "in_berth_zone": 26,
+        "elsewhere": 21,
+        "near_container_dock_uncovered": 8
+      }
+    }
+  }
+}

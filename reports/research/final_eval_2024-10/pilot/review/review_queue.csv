@@ -1,0 +1,21 @@
+visit_id,vessel_identifier,stratum,period,terminal_id,entry_utc,terminal_arrival_utc,pre_terminal_elapsed_hours,entry_confidence,terminal_arrival_confidence,data_quality_category,exclusion_reason
+Vd5a4133c5f91,MMSI374858000,bayonne/none/excluded,2024-10,bayonne,,2024-10-15 00:01:36.000+00:00,,none,uncertain,excluded,vessel_status_unknown
+Vcd80c2e175c9,MMSI353997000,bayonne/short/excluded,2024-10,bayonne,2024-10-16 23:55:18.012993+00:00,2024-10-17 01:49:45.000+00:00,1.9074963908333333,high,high,excluded,vessel_status_unknown
+Vcc5c8fa74a02,MMSI636091232,howland_hook/mid/excluded,2024-10,howland_hook,2024-10-17 07:47:06.932960+00:00,2024-10-17 10:07:27.000+00:00,2.338907511111111,high,high,excluded,vessel_status_unknown
+Vcdbc717cf0e2,MMSI209920000,howland_hook/short/excluded,2024-10,howland_hook,2024-10-15 12:40:25.717293+00:00,2024-10-15 14:49:21.500+00:00,2.1488285297222225,high,high,excluded,vessel_status_unknown
+V57789260b2e0,MMSI369309000,newark_elizabeth/long/excluded,2024-10,newark_elizabeth,2024-10-15 15:10:12.462074+00:00,2024-10-15 17:53:27.500+00:00,2.7208438683333336,high,high,excluded,vessel_status_unknown
+Vd99a7e52ceff,MMSI636022795,newark_elizabeth/mid/excluded,2024-10,newark_elizabeth,2024-10-17 07:35:09.865119+00:00,2024-10-17 09:48:13.000+00:00,2.2175374669444445,high,high,excluded,vessel_status_unknown
+Vd562464cf318,MMSI636093167,newark_elizabeth/none/excluded,2024-10,newark_elizabeth,,2024-10-15 00:00:22.000+00:00,,none,uncertain,excluded,vessel_status_unknown
+V80e2bec58260,MMSI636016805,newark_elizabeth/short/excluded,2024-10,newark_elizabeth,2024-10-15 21:35:43.288100+00:00,2024-10-15 23:39:43.500+00:00,2.066725527777778,high,high,excluded,vessel_status_unknown
+V764c68b86123,MMSI271042759,no_terminal/none/excluded,2024-10,,,,,none,none,excluded,vessel_status_unknown
+Vc6cafe44c1a7,MMSI636024387,red_hook/short/excluded,2024-10,red_hook,2024-10-16 11:46:17.680036+00:00,2024-10-16 13:33:11.500+00:00,1.7816166566666667,high,high,excluded,vessel_status_unknown
+Vaa6f4ac8b1e3,MMSI636092713,howland_hook/mid/excluded,2024-10,howland_hook,2024-10-17 08:06:46.655727+00:00,2024-10-17 10:26:47.500+00:00,2.333567853611111,high,high,excluded,vessel_status_unknown
+V54a0500fae93,MMSI477950300,newark_elizabeth/long/excluded,2024-10,newark_elizabeth,2024-10-17 15:50:11.345561+00:00,2024-10-17 18:58:53.500+00:00,3.145042899722222,high,high,excluded,vessel_status_unknown
+V7c8f36e3d71d,MMSI215804000,newark_elizabeth/mid/excluded,2024-10,newark_elizabeth,2024-10-17 13:33:52.360645+00:00,2024-10-17 15:52:54.500+00:00,2.3172609319444444,medium,high,excluded,vessel_status_unknown
+Vacfc2610520b,MMSI636020494,newark_elizabeth/none/excluded,2024-10,newark_elizabeth,,2024-10-15 00:00:44.000+00:00,,none,uncertain,excluded,vessel_status_unknown
+V6a5d4a5af7bf,MMSI636093031,newark_elizabeth/short/excluded,2024-10,newark_elizabeth,2024-10-17 08:38:57.893451+00:00,2024-10-17 10:49:07.500+00:00,2.1693351525,high,high,excluded,vessel_status_unknown
+V9b5bd1e0549a,MMSI371885000,no_terminal/none/excluded,2024-10,,2024-10-16 04:37:21.408334+00:00,,,high,none,excluded,vessel_status_unknown
+V6ecf70a01a98,MMSI563187400,newark_elizabeth/long/excluded,2024-10,newark_elizabeth,2024-10-15 07:43:21.485895+00:00,2024-10-15 10:19:10.500+00:00,2.5969483625,high,high,excluded,vessel_status_unknown
+Vf2e8bbb2965f,MMSI256318000,newark_elizabeth/mid/excluded,2024-10,newark_elizabeth,2024-10-17 07:22:32.147990+00:00,2024-10-17 09:36:38.500+00:00,2.2350977805555554,high,high,excluded,vessel_status_unknown
+Vde62aeb5335f,MMSI538010119,newark_elizabeth/none/excluded,2024-10,newark_elizabeth,,2024-10-15 00:00:30.000+00:00,,none,uncertain,excluded,vessel_status_unknown
+V0df90476e786,MMSI255803470,newark_elizabeth/short/excluded,2024-10,newark_elizabeth,2024-10-17 00:16:43.114198+00:00,2024-10-17 02:27:07.500+00:00,2.1734405005555555,high,high,excluded,vessel_status_unknown

@@ -1,0 +1,41 @@
+visit_id,reserved_review_visit,v0.2_any_terminal,v0.2_any_arrival,v0.2_any_entry_class,v0.2_any_eligible_shape,v0.2_seaward_terminal,v0.2_seaward_arrival,v0.2_seaward_entry_class,v0.2_seaward_eligible_shape,v0.3_seaward_terminal,v0.3_seaward_arrival,v0.3_seaward_entry_class,v0.3_seaward_eligible_shape,vessel
+V6422c1ad314c,True,newark_elizabeth,2024-06-11 00:00:04.000+00:00,,False,newark_elizabeth,2024-06-11 00:00:04.000+00:00,,False,,,,False,GLEN CANYON
+V7d86ffe6fcb1,True,howland_hook,2024-06-11 01:31:10.500+00:00,,False,howland_hook,2024-06-11 01:31:10.500+00:00,,False,howland_hook,2024-06-11 01:31:10.500+00:00,,False,MARIUS
+V844ef20174a0,False,,,,False,,,,False,,,,False,ANANYA NAREE
+V77db0da95c02,True,newark_elizabeth,2024-06-11 00:01:04.000+00:00,,False,newark_elizabeth,2024-06-11 00:01:04.000+00:00,,False,newark_elizabeth,2024-06-11 00:01:04.000+00:00,,False,NOWOWIEJSKI
+V8685b36b29d2,False,,,,False,,,,False,,,,False,ORHAN
+Vbc72375a5159,False,,,,False,,,,False,,,,False,BARROW ISLAND
+V1f071d838259,True,bayonne,2024-06-11 00:01:50.000+00:00,,False,bayonne,2024-06-11 00:01:50.000+00:00,,False,,,,False,GILLILAND
+Vf70f40092c2f,True,newark_elizabeth,2024-06-11 00:02:27.000+00:00,,False,newark_elizabeth,2024-06-11 00:02:27.000+00:00,,False,,,,False,CCNI ANDES
+V59926d01a4dd,False,newark_elizabeth,2024-06-11 00:02:46.000+00:00,,False,newark_elizabeth,2024-06-11 00:02:46.000+00:00,,False,newark_elizabeth,2024-06-11 00:02:46.000+00:00,,False,MSC BARCELONA
+V7aee44ea92be,True,bayonne,2024-06-11 00:02:51.000+00:00,,False,bayonne,2024-06-11 00:02:51.000+00:00,,False,bayonne,2024-06-11 00:02:51.000+00:00,,False,YM WARMTH
+V639a6bf5c3bf,False,newark_elizabeth,2024-06-11 00:02:53.000+00:00,,False,newark_elizabeth,2024-06-11 00:02:53.000+00:00,,False,newark_elizabeth,2024-06-11 00:02:53.000+00:00,,False,MSC JUDITH
+Vd895a33a7436,True,newark_elizabeth,2024-06-11 05:25:01.000+00:00,seaward,True,newark_elizabeth,2024-06-11 05:25:01.000+00:00,seaward,True,newark_elizabeth,2024-06-11 05:25:01.000+00:00,seaward,True,MONTE TAMARO
+Vdb9da160c4ea,False,newark_elizabeth,2024-06-11 10:09:59.000+00:00,seaward,True,newark_elizabeth,2024-06-11 10:09:59.000+00:00,seaward,True,newark_elizabeth,2024-06-11 10:09:59.000+00:00,seaward,True,TEXAS TRIUMPH
+V486ea6e50b26,False,newark_elizabeth,2024-06-11 10:09:28.000+00:00,seaward,True,newark_elizabeth,2024-06-11 10:09:28.000+00:00,seaward,True,newark_elizabeth,2024-06-11 10:09:28.000+00:00,seaward,True,MSC ARICA
+V8bb9c7d06b1c,False,,,seaward,False,,,seaward,False,,,seaward,False,GRANDE SIERRA LEONE
+V940d51414091,False,newark_elizabeth,2024-06-11 10:41:28.000+00:00,seaward,True,newark_elizabeth,2024-06-11 10:41:28.000+00:00,seaward,True,newark_elizabeth,2024-06-11 10:41:28.000+00:00,seaward,True,ZIM RUBY
+V29ad05d8e984,True,newark_elizabeth,2024-06-11 11:05:17.000+00:00,seaward,True,newark_elizabeth,2024-06-11 11:05:17.000+00:00,seaward,True,newark_elizabeth,2024-06-11 11:05:17.000+00:00,seaward,True,HUTTON
+Vd94fbaa5957f,False,,,seaward,False,,,seaward,False,,,seaward,False,EUROCARGO BARI
+Vaeae3a8b7496,True,howland_hook,2024-06-11 20:58:22.500+00:00,seaward,True,howland_hook,2024-06-11 20:58:22.500+00:00,seaward,True,howland_hook,2024-06-11 20:58:22.500+00:00,seaward,True,APL QINGDAO
+V022e4a1a1ca5,False,,,seaward,False,,,seaward,False,red_hook,2024-06-12 02:23:13.500+00:00,seaward,True,SEABOARD PRIDE
+Vd09353b49ae6,False,newark_elizabeth,2024-06-12 08:40:44.500+00:00,seaward,True,newark_elizabeth,2024-06-12 08:40:44.500+00:00,seaward,True,,,seaward,False,MUKADDES KALKAVAN
+Vc86a5e93e82c,True,newark_elizabeth,2024-06-12 09:58:55.500+00:00,seaward,True,newark_elizabeth,2024-06-12 09:58:55.500+00:00,seaward,True,newark_elizabeth,2024-06-12 09:58:55.500+00:00,seaward,True,NELE MAERSK
+V45787c608191,True,,,seaward,False,,,seaward,False,,,seaward,False,ZIM OPAL
+Va5aef1a61812,True,newark_elizabeth,2024-06-12 11:29:13.500+00:00,seaward,True,newark_elizabeth,2024-06-12 11:29:13.500+00:00,seaward,True,,,seaward,False,CSCL CALLAO
+Vdd88d923f042,False,newark_elizabeth,2024-06-12 15:22:08.000+00:00,seaward,True,newark_elizabeth,2024-06-12 15:22:08.000+00:00,seaward,True,newark_elizabeth,2024-06-12 15:22:08.000+00:00,seaward,True,MAERSK SYDNEY
+V6f16bd4789e8,True,,,seaward,False,,,seaward,False,,,seaward,False,JAY
+Vd80174dc8360,False,,,seaward,False,,,seaward,False,,,seaward,False,GRANDE PORTOGALLO
+V2208e900229c,False,,,seaward,False,,,seaward,False,,,seaward,False,FEDERAL ST LAURENT
+Ve02ceb6c0f35,True,bayonne,2024-06-12 20:16:56.000+00:00,seaward,True,bayonne,2024-06-12 20:16:56.000+00:00,seaward,True,bayonne,2024-06-12 20:16:56.000+00:00,seaward,True,ONE FALCON
+V926ab7e7e0ec,True,newark_elizabeth,2024-06-12 22:58:54.500+00:00,seaward,True,newark_elizabeth,2024-06-12 22:58:54.500+00:00,seaward,True,newark_elizabeth,2024-06-12 22:58:54.500+00:00,seaward,True,MSC BRITTANY
+V74f74289a9eb,False,,,,False,,,,False,,,,False,BREMEN EXPRESS
+V94082298c52c,True,newark_elizabeth,2024-06-13 02:22:22.500+00:00,seaward,True,newark_elizabeth,2024-06-13 02:22:22.500+00:00,seaward,True,,,seaward,False,MARVELOUS ACE
+Veafc251b549f,True,,,closure,False,,,closure,False,,,closure,False,CHANNEL PEARL
+V7079340c91c5,True,newark_elizabeth,2024-06-13 07:53:22.500+00:00,seaward,True,newark_elizabeth,2024-06-13 07:53:22.500+00:00,seaward,True,newark_elizabeth,2024-06-13 07:53:22.500+00:00,seaward,True,COSCO FAITH
+Vb773441b0b3f,True,newark_elizabeth,2024-06-13 09:54:57.500+00:00,seaward,True,newark_elizabeth,2024-06-13 09:54:57.500+00:00,seaward,True,newark_elizabeth,2024-06-13 09:54:57.500+00:00,seaward,True,MAERSK GARONNE
+V4442a6ce5ef0,False,newark_elizabeth,2024-06-13 10:50:18.500+00:00,seaward,True,newark_elizabeth,2024-06-13 10:50:18.500+00:00,seaward,True,newark_elizabeth,2024-06-13 10:50:18.500+00:00,seaward,True,POLAR ECUADOR
+Vf22ca10f65a6,False,,,seaward,False,,,seaward,False,,,seaward,False,NEFELI
+Vdba8fa9a288e,False,newark_elizabeth,2024-06-13 19:06:26.500+00:00,seaward,True,newark_elizabeth,2024-06-13 19:06:26.500+00:00,seaward,True,newark_elizabeth,2024-06-13 19:06:26.500+00:00,seaward,True,GUDRUN MAERSK
+V3d5e00c612ad,True,newark_elizabeth,2024-06-13 20:42:16.500+00:00,seaward,True,newark_elizabeth,2024-06-13 20:42:16.500+00:00,seaward,True,newark_elizabeth,2024-06-13 20:42:16.500+00:00,seaward,True,MSC DONATA
+V00cdc05721d4,False,newark_elizabeth,2024-06-13 20:42:51.000+00:00,seaward,True,newark_elizabeth,2024-06-13 20:42:51.000+00:00,seaward,True,newark_elizabeth,2024-06-13 22:00:19.000+00:00,seaward,True,MSC BUSAN

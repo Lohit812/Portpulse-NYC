@@ -1,0 +1,528 @@
+{
+  "protocol": "docs/public_proxy_protocol.md \u00a710",
+  "population": "government_supported_container visits meeting the frozen eligibility rules except the strict vessel-status rule",
+  "blocks": [
+    {
+      "block": "B1",
+      "role": "fit",
+      "window_utc": [
+        "2023-01-17",
+        "2023-01-23"
+      ],
+      "government_container_visits": 45,
+      "eligibility_flow_government_container": {
+        "eligible": 36,
+        "no_terminal_arrival_detected": 6,
+        "entry_not_observed": 3
+      },
+      "modelling_rows": 36,
+      "modelling_vessels": 36,
+      "seed": 20310101
+    },
+    {
+      "block": "B2",
+      "role": "fit",
+      "window_utc": [
+        "2023-03-14",
+        "2023-03-20"
+      ],
+      "government_container_visits": 46,
+      "eligibility_flow_government_container": {
+        "eligible": 33,
+        "entry_not_observed": 6,
+        "entry_interval_too_wide": 3,
+        "no_terminal_arrival_detected": 2,
+        "arrival_interval_too_wide": 2
+      },
+      "modelling_rows": 33,
+      "modelling_vessels": 33,
+      "seed": 20310101
+    },
+    {
+      "block": "B3",
+      "role": "fit",
+      "window_utc": [
+        "2023-05-09",
+        "2023-05-15"
+      ],
+      "government_container_visits": 45,
+      "eligibility_flow_government_container": {
+        "eligible": 31,
+        "entry_not_observed": 10,
+        "no_terminal_arrival_detected": 4
+      },
+      "modelling_rows": 31,
+      "modelling_vessels": 31,
+      "seed": 20310101
+    },
+    {
+      "block": "B4",
+      "role": "calibration",
+      "window_utc": [
+        "2023-08-15",
+        "2023-08-21"
+      ],
+      "government_container_visits": 49,
+      "eligibility_flow_government_container": {
+        "eligible": 36,
+        "entry_not_observed": 9,
+        "no_terminal_arrival_detected": 4
+      },
+      "modelling_rows": 36,
+      "modelling_vessels": 36,
+      "seed": 20310101
+    },
+    {
+      "block": "B5",
+      "role": "test",
+      "window_utc": [
+        "2023-11-14",
+        "2023-11-20"
+      ],
+      "government_container_visits": 43,
+      "eligibility_flow_government_container": {
+        "eligible": 33,
+        "entry_not_observed": 7,
+        "no_terminal_arrival_detected": 3
+      },
+      "modelling_rows": 33,
+      "modelling_vessels": 33,
+      "seed": 20310101
+    }
+  ],
+  "features": [
+    "arrival_hour_cos",
+    "arrival_hour_sin",
+    "berth_confirmed_count_bayonne",
+    "berth_confirmed_count_howland_hook",
+    "berth_confirmed_count_newark_elizabeth",
+    "berth_confirmed_count_other_0QFR",
+    "berth_confirmed_count_red_hook",
+    "berth_confirmed_count_total",
+    "cargo150_arrivals_last_12h",
+    "cargo150_arrivals_last_24h",
+    "cargo150_arrivals_last_3h",
+    "cargo150_arrivals_last_6h",
+    "current_anchorage_vessel_count",
+    "day_of_week",
+    "in_harbor_not_at_berth_count",
+    "recent_arrival_interval_minutes",
+    "vessel_length_m"
+  ],
+  "features_failing_audit": [
+    "terminal_id"
+  ],
+  "rows_with_implied_speed_flags": 0,
+  "primary": {
+    "analysis": "primary",
+    "gate": {
+      "open": true,
+      "counts": {
+        "fit": 100,
+        "calibration": 36,
+        "test": 33,
+        "test_vessels": 33
+      },
+      "reasons": [],
+      "thresholds": {
+        "min_fit": 80,
+        "min_calibration": 20,
+        "min_test": 30,
+        "min_test_vessels": 15
+      }
+    },
+    "chosen": {
+      "ridge_alpha": 100.0,
+      "lightgbm_params": {
+        "num_leaves": 6,
+        "learning_rate": 0.0187,
+        "n_estimators": 500,
+        "min_child_samples": 30,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1.0
+      },
+      "folds": [
+        [
+          25,
+          25
+        ],
+        [
+          50,
+          25
+        ],
+        [
+          75,
+          25
+        ]
+      ]
+    },
+    "test_metrics": [
+      {
+        "model": "A_global_median",
+        "n": 33,
+        "mae": 0.24605954837121213,
+        "median_ae": 0.18864225402777768,
+        "rmse": 0.32115319952158333,
+        "p90_ae": 0.5852501474722223,
+        "mae_vs_elapsed_lower_hours": 0.24955553551767676,
+        "mae_vs_elapsed_upper_hours": 0.24590070679713802
+      },
+      {
+        "model": "B_length_band_median",
+        "n": 33,
+        "mae": 0.24308203833333328,
+        "median_ae": 0.20694024722222215,
+        "rmse": 0.3126912285908626,
+        "p90_ae": 0.5721305272222225,
+        "mae_vs_elapsed_lower_hours": 0.24476352898989898,
+        "mae_vs_elapsed_upper_hours": 0.24305797151515152
+      },
+      {
+        "model": "C_ridge",
+        "n": 33,
+        "mae": 0.26512210094982147,
+        "median_ae": 0.22178462790092368,
+        "rmse": 0.32181972298667083,
+        "p90_ae": 0.5448639133109188,
+        "mae_vs_elapsed_lower_hours": 0.26935806669056217,
+        "mae_vs_elapsed_upper_hours": 0.26123517106766664
+      },
+      {
+        "model": "D_hist_gradient_boosting",
+        "n": 33,
+        "mae": 0.40616261350242844,
+        "median_ae": 0.32389109599633414,
+        "rmse": 0.5112621559705335,
+        "p90_ae": 0.8201438455260384,
+        "mae_vs_elapsed_lower_hours": 0.41369693976505467,
+        "mae_vs_elapsed_upper_hours": 0.3987221922903072
+      },
+      {
+        "model": "E_lightgbm",
+        "n": 33,
+        "mae": 0.2966709072206628,
+        "median_ae": 0.27570501639683687,
+        "rmse": 0.37261454070557365,
+        "p90_ae": 0.6045457979061225,
+        "mae_vs_elapsed_lower_hours": 0.3031103123890129,
+        "mae_vs_elapsed_upper_hours": 0.2886592131289868
+      }
+    ],
+    "decision_vs_median_baseline": {
+      "B_length_band_median": {
+        "mae_model_minus_A": -0.002977510037878911,
+        "ci": [
+          -0.031541201413089345,
+          0.024889092346696052
+        ],
+        "beats_median_baseline": false
+      },
+      "C_ridge": {
+        "mae_model_minus_A": 0.019062552578609393,
+        "ci": [
+          -0.02400494645926901,
+          0.061955514287019946
+        ],
+        "beats_median_baseline": false
+      },
+      "D_hist_gradient_boosting": {
+        "mae_model_minus_A": 0.1601030651312163,
+        "ci": [
+          0.0405005355320277,
+          0.27927079501353824
+        ],
+        "beats_median_baseline": false
+      },
+      "E_lightgbm": {
+        "mae_model_minus_A": 0.050611358849450616,
+        "ci": [
+          -0.03787919917093691,
+          0.1339159560018202
+        ],
+        "beats_median_baseline": false
+      }
+    },
+    "interval_coverage": [
+      {
+        "model": "E_lightgbm",
+        "scale": "log",
+        "role": "primary",
+        "nominal": 0.9,
+        "n": 33,
+        "empirical_coverage": 0.9696969696969697,
+        "median_width_hours": 1.7045909979937848,
+        "conformal_q": 0.24989348912225773
+      },
+      {
+        "model": "E_lightgbm",
+        "scale": "hours",
+        "role": "sensitivity",
+        "nominal": 0.9,
+        "n": 33,
+        "empirical_coverage": 0.9090909090909091,
+        "median_width_hours": 1.3465747484992379,
+        "conformal_q": 0.6732873742496188
+      },
+      {
+        "model": "A_global_median",
+        "scale": "log",
+        "role": "primary",
+        "nominal": 0.9,
+        "n": 33,
+        "empirical_coverage": 0.9393939393939394,
+        "median_width_hours": 1.4101280275786763,
+        "conformal_q": 0.21345415166168613
+      },
+      {
+        "model": "A_global_median",
+        "scale": "hours",
+        "role": "sensitivity",
+        "nominal": 0.9,
+        "n": 33,
+        "empirical_coverage": 0.8787878787878788,
+        "median_width_hours": 1.2601980225000007,
+        "conformal_q": 0.6300990112500002
+      }
+    ],
+    "target_by_role": {
+      "calibration": {
+        "count": 36.0,
+        "mean": 2.377,
+        "std": 0.713,
+        "min": 1.372,
+        "25%": 2.128,
+        "50%": 2.3,
+        "75%": 2.519,
+        "max": 6.086
+      },
+      "fit": {
+        "count": 100.0,
+        "mean": 2.376,
+        "std": 0.741,
+        "min": 1.457,
+        "25%": 2.033,
+        "50%": 2.278,
+        "75%": 2.495,
+        "max": 7.734
+      },
+      "test": {
+        "count": 33.0,
+        "mean": 2.26,
+        "std": 0.326,
+        "min": 1.464,
+        "25%": 2.09,
+        "50%": 2.276,
+        "75%": 2.467,
+        "max": 2.977
+      }
+    }
+  },
+  "sensitivity_S1": {
+    "analysis": "S1_no_implied_speed_flags",
+    "gate": {
+      "open": true,
+      "counts": {
+        "fit": 100,
+        "calibration": 36,
+        "test": 33,
+        "test_vessels": 33
+      },
+      "reasons": [],
+      "thresholds": {
+        "min_fit": 80,
+        "min_calibration": 20,
+        "min_test": 30,
+        "min_test_vessels": 15
+      }
+    },
+    "chosen": {
+      "ridge_alpha": 100.0,
+      "lightgbm_params": {
+        "num_leaves": 6,
+        "learning_rate": 0.0187,
+        "n_estimators": 500,
+        "min_child_samples": 30,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1.0
+      },
+      "folds": [
+        [
+          25,
+          25
+        ],
+        [
+          50,
+          25
+        ],
+        [
+          75,
+          25
+        ]
+      ]
+    },
+    "test_metrics": [
+      {
+        "model": "A_global_median",
+        "n": 33,
+        "mae": 0.24605954837121213,
+        "median_ae": 0.18864225402777768,
+        "rmse": 0.32115319952158333,
+        "p90_ae": 0.5852501474722223,
+        "mae_vs_elapsed_lower_hours": 0.24955553551767676,
+        "mae_vs_elapsed_upper_hours": 0.24590070679713802
+      },
+      {
+        "model": "B_length_band_median",
+        "n": 33,
+        "mae": 0.24308203833333328,
+        "median_ae": 0.20694024722222215,
+        "rmse": 0.3126912285908626,
+        "p90_ae": 0.5721305272222225,
+        "mae_vs_elapsed_lower_hours": 0.24476352898989898,
+        "mae_vs_elapsed_upper_hours": 0.24305797151515152
+      },
+      {
+        "model": "C_ridge",
+        "n": 33,
+        "mae": 0.26512210094982147,
+        "median_ae": 0.22178462790092368,
+        "rmse": 0.32181972298667083,
+        "p90_ae": 0.5448639133109188,
+        "mae_vs_elapsed_lower_hours": 0.26935806669056217,
+        "mae_vs_elapsed_upper_hours": 0.26123517106766664
+      },
+      {
+        "model": "D_hist_gradient_boosting",
+        "n": 33,
+        "mae": 0.40616261350242844,
+        "median_ae": 0.32389109599633414,
+        "rmse": 0.5112621559705335,
+        "p90_ae": 0.8201438455260384,
+        "mae_vs_elapsed_lower_hours": 0.41369693976505467,
+        "mae_vs_elapsed_upper_hours": 0.3987221922903072
+      },
+      {
+        "model": "E_lightgbm",
+        "n": 33,
+        "mae": 0.2966709072206628,
+        "median_ae": 0.27570501639683687,
+        "rmse": 0.37261454070557365,
+        "p90_ae": 0.6045457979061225,
+        "mae_vs_elapsed_lower_hours": 0.3031103123890129,
+        "mae_vs_elapsed_upper_hours": 0.2886592131289868
+      }
+    ],
+    "decision_vs_median_baseline": {
+      "B_length_band_median": {
+        "mae_model_minus_A": -0.002977510037878911,
+        "ci": [
+          -0.031541201413089345,
+          0.024889092346696052
+        ],
+        "beats_median_baseline": false
+      },
+      "C_ridge": {
+        "mae_model_minus_A": 0.019062552578609393,
+        "ci": [
+          -0.02400494645926901,
+          0.061955514287019946
+        ],
+        "beats_median_baseline": false
+      },
+      "D_hist_gradient_boosting": {
+        "mae_model_minus_A": 0.1601030651312163,
+        "ci": [
+          0.0405005355320277,
+          0.27927079501353824
+        ],
+        "beats_median_baseline": false
+      },
+      "E_lightgbm": {
+        "mae_model_minus_A": 0.050611358849450616,
+        "ci": [
+          -0.03787919917093691,
+          0.1339159560018202
+        ],
+        "beats_median_baseline": false
+      }
+    },
+    "interval_coverage": [
+      {
+        "model": "E_lightgbm",
+        "scale": "log",
+        "role": "primary",
+        "nominal": 0.9,
+        "n": 33,
+        "empirical_coverage": 0.9696969696969697,
+        "median_width_hours": 1.7045909979937848,
+        "conformal_q": 0.24989348912225773
+      },
+      {
+        "model": "E_lightgbm",
+        "scale": "hours",
+        "role": "sensitivity",
+        "nominal": 0.9,
+        "n": 33,
+        "empirical_coverage": 0.9090909090909091,
+        "median_width_hours": 1.3465747484992379,
+        "conformal_q": 0.6732873742496188
+      },
+      {
+        "model": "A_global_median",
+        "scale": "log",
+        "role": "primary",
+        "nominal": 0.9,
+        "n": 33,
+        "empirical_coverage": 0.9393939393939394,
+        "median_width_hours": 1.4101280275786763,
+        "conformal_q": 0.21345415166168613
+      },
+      {
+        "model": "A_global_median",
+        "scale": "hours",
+        "role": "sensitivity",
+        "nominal": 0.9,
+        "n": 33,
+        "empirical_coverage": 0.8787878787878788,
+        "median_width_hours": 1.2601980225000007,
+        "conformal_q": 0.6300990112500002
+      }
+    ],
+    "target_by_role": {
+      "calibration": {
+        "count": 36.0,
+        "mean": 2.377,
+        "std": 0.713,
+        "min": 1.372,
+        "25%": 2.128,
+        "50%": 2.3,
+        "75%": 2.519,
+        "max": 6.086
+      },
+      "fit": {
+        "count": 100.0,
+        "mean": 2.376,
+        "std": 0.741,
+        "min": 1.457,
+        "25%": 2.033,
+        "50%": 2.278,
+        "75%": 2.495,
+        "max": 7.734
+      },
+      "test": {
+        "count": 33.0,
+        "mean": 2.26,
+        "std": 0.326,
+        "min": 1.464,
+        "25%": 2.09,
+        "50%": 2.276,
+        "75%": 2.467,
+        "max": 2.977
+      }
+    }
+  },
+  "strict_gate_touched": false,
+  "interpretation": "AIS-inferred elapsed time for government-type-supported container visits; not verified event time, not berth waiting; predictability of a public proxy only."
+}

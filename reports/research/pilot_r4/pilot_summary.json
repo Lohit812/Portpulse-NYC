@@ -1,0 +1,124 @@
+{
+  "geofence_version": "v0.4.0-enc",
+  "geofences_all_reviewed": false,
+  "ais": {
+    "files": [
+      "ais-2024-06-11.csv",
+      "ais-2024-06-12.csv",
+      "ais-2024-06-13.csv"
+    ],
+    "layouts": [
+      "marinecadastre_2025_snake_case"
+    ],
+    "source_files": [
+      "ais-2024-06-11.parquet",
+      "ais-2024-06-12.parquet",
+      "ais-2024-06-13.parquet"
+    ],
+    "source_layouts": [
+      "marinecadastre_geoparquet_wkb"
+    ],
+    "source_md5_b64": [
+      "8taTNWgGM+3vWYV+eVUOqQ==",
+      "FwO47DhsHO66erVd+tZEbg==",
+      "cxaIae14mvTP646Koy9ywg=="
+    ],
+    "national_rows_before_clip": 29517329,
+    "source_rows": 806717,
+    "rows_rejected_no_mmsi": 0,
+    "rows_ingested": 806717,
+    "distinct_mmsi": 791,
+    "first_timestamp_utc": "2024-06-11 00:00:00+00:00",
+    "last_timestamp_utc": "2024-06-13 23:59:59+00:00"
+  },
+  "quality": {
+    "rows_excluded": 47,
+    "out_of_order_check": "not applicable: archive source whose row order is not reception order",
+    "rows_with_gap_before": 1191,
+    "median_reporting_interval_minutes": 1.1666666666666667
+  },
+  "registry": {
+    "status": "absent",
+    "rows": 0,
+    "status_counts": {},
+    "verified_container_vessels_in_sample": 0
+  },
+  "verification_worklist_rows": 791,
+  "visits": {
+    "all_vessels": 1555,
+    "review_population_basis": "UNVERIFIED candidates (AIS-declared cargo type 70-79, length >= 150 m)",
+    "candidate_visits": 40,
+    "entry_definition": "seaward_entry_line",
+    "with_seaward_entry": 27,
+    "with_seaward_entry_and_arrival": 21,
+    "with_harbor_entry": 28,
+    "with_terminal_arrival": 26,
+    "with_entry_and_arrival": 21,
+    "terminal_arrival_by_terminal": {
+      "newark_elizabeth": 21,
+      "howland_hook": 2,
+      "bayonne": 2,
+      "red_hook": 1
+    }
+  },
+  "boundary_crossings_review_population": {
+    "harbor_entry:closure_edge": 1,
+    "harbor_entry:entry_line_33CFR80.165": 27,
+    "harbor_exit:entry_line_33CFR80.165": 21
+  },
+  "manual_review": {
+    "visits_reviewed": 0,
+    "label_rows": 0,
+    "entry_correct": {
+      "yes": 0,
+      "no": 0,
+      "unsure": 0,
+      "not_applicable": 0,
+      "": 0
+    },
+    "terminal_arrival_correct": {
+      "yes": 0,
+      "no": 0,
+      "unsure": 0,
+      "not_applicable": 0,
+      "": 0
+    },
+    "terminal_correct": {
+      "yes": 0,
+      "no": 0,
+      "unsure": 0,
+      "not_applicable": 0,
+      "": 0
+    },
+    "anchorage_episodes_correct": {
+      "yes": 0,
+      "no": 0,
+      "unsure": 0,
+      "not_applicable": 0,
+      "": 0
+    }
+  },
+  "human_review": {
+    "visits_in_protocol": 20,
+    "rows_with_reviewer": 0,
+    "valid_reviewed_rows": 0,
+    "rows_with_problems": 0,
+    "distinct_reviewers": 0,
+    "double_reviewed_visits": 0,
+    "entry_judgement": {},
+    "arrival_judgement": {},
+    "terminal_judgement": {},
+    "note": "review agreement only: reviewers see the same AIS as the detector; this is not accuracy",
+    "reference_accuracy": {
+      "independent_reference_rows": 0,
+      "status": "not_computed",
+      "reason": "no independent reference labels (operational records); visual review alone is not a reference"
+    }
+  },
+  "review_sample": {
+    "visits": 20,
+    "fixed_ids_from": "reports/research/pilot/review/review_queue.csv",
+    "fixed_ids_not_found": []
+  },
+  "event_accuracy": "not computed: no reference labels (see docs/validation_protocol.md)"
+}

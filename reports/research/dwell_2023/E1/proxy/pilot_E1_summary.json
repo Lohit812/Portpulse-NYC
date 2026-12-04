@@ -1,0 +1,281 @@
+{
+  "protocol": "docs/public_proxy_protocol.md \u00a78/\u00a710",
+  "window_utc": [
+    "2023-11-27",
+    "2023-12-10"
+  ],
+  "config": "configs/research_2023_dwell/E1.yaml",
+  "ais_days_present": [
+    "ais-2023-11-27.csv",
+    "ais-2023-11-28.csv",
+    "ais-2023-11-29.csv",
+    "ais-2023-11-30.csv",
+    "ais-2023-12-01.csv",
+    "ais-2023-12-02.csv",
+    "ais-2023-12-03.csv",
+    "ais-2023-12-04.csv",
+    "ais-2023-12-05.csv",
+    "ais-2023-12-06.csv",
+    "ais-2023-12-07.csv",
+    "ais-2023-12-08.csv",
+    "ais-2023-12-09.csv",
+    "ais-2023-12-10.csv"
+  ],
+  "october_2024_used": false,
+  "frozen": {
+    "stop_and_cluster_params": {
+      "speed_kn": 0.5,
+      "min_dwell_min": 60.0,
+      "max_gap_min": 30.0,
+      "radius_m": 150.0,
+      "implied_speed_margin_kn": 1.0,
+      "eps_m": 250.0,
+      "min_samples": 2
+    },
+    "clusters_from": "2024-06-25..27 (development)",
+    "n_frozen_clusters": 178,
+    "geofence": "v0.4.0-enc.geojson",
+    "ec_match_rule": "portpulse.proxy.usace_ec (port 398, +/-3 days, single valid AIS IMO, single ICST)"
+  },
+  "usace_ec": {
+    "file": "Entrances_Clearances_2023.xlsx",
+    "sha256": "1605e49d6730245e8f525e58f92c4f88afe4a302902568c3572b4b3db6bee2cc",
+    "rows": 165683,
+    "rows_unparsed_date": 0,
+    "rows_missing_imo": 8630
+  },
+  "polygon_visits": 4246,
+  "visits_with_terminal_arrival": 266,
+  "ais_imo_reason_counts_terminal_visits": {
+    "single_valid_ais_imo": 231,
+    "no_ais_imo": 32,
+    "invalid_or_multiple_ais_imo": 3
+  },
+  "gov_status_counts_terminal_visits": {
+    "imo_not_in_inventory": 131,
+    "matched_imo_port_date": 92,
+    "no_reliable_identifier": 35,
+    "inventory_type_only": 8
+  },
+  "crosstab_terminal_visits": {
+    "not_in_proxy_tier": {
+      "government_supported_container": 5,
+      "government_supported_non_container": 1,
+      "government_supported_roro_container": 0,
+      "not_government_supported": 169,
+      "All": 175
+    },
+    "probable_container_terminal_caller": {
+      "government_supported_container": 79,
+      "government_supported_non_container": 5,
+      "government_supported_roro_container": 2,
+      "not_government_supported": 5,
+      "All": 91
+    },
+    "All": {
+      "government_supported_container": 84,
+      "government_supported_non_container": 6,
+      "government_supported_roro_container": 2,
+      "not_government_supported": 174,
+      "All": 266
+    }
+  },
+  "crosstab_terminal_vessels": {
+    "not_in_proxy_tier": {
+      "government_supported_container": 4,
+      "not_government_supported_container": 96,
+      "All": 100
+    },
+    "probable_container_terminal_caller": {
+      "government_supported_container": 78,
+      "not_government_supported_container": 10,
+      "All": 88
+    },
+    "All": {
+      "government_supported_container": 82,
+      "not_government_supported_container": 106,
+      "All": 188
+    }
+  },
+  "cross_year_stability_of_frozen_2024_clusters": {
+    "stability_clusters": 181,
+    "dev_clusters_frozen": 178,
+    "stability_clusters_within_250m_of_a_dev_cluster": 0.585635359116022,
+    "label_agreement_of_nearest_dev_cluster": 0.8895027624309392,
+    "stability_episodes_assigned_to_frozen_cluster": 0.8501186395992618,
+    "container_terminal_episodes_assigned_to_frozen_container_cluster": 0.8629908103592314
+  },
+  "agreement_polygon_vs_cluster": {
+    "probable_container_terminal_caller": {
+      "polygon_arrivals": 113,
+      "matched": 112,
+      "polygon_only": 1,
+      "cluster_only_episodes": 26,
+      "start_diff_median_min": 0.0,
+      "start_diff_iqr_min": [
+        -1.7583333333333333,
+        0.5833333333333334
+      ],
+      "abs_start_diff_p90_min": 563.5383333333339
+    },
+    "government_supported_container": {
+      "polygon_arrivals": 105,
+      "matched": 104,
+      "polygon_only": 1,
+      "cluster_only_episodes": 32,
+      "start_diff_median_min": 0.0,
+      "start_diff_iqr_min": [
+        -1.7583333333333333,
+        0.5833333333333334
+      ],
+      "abs_start_diff_p90_min": 690.0983333333338
+    },
+    "all_cargo_150m": {
+      "polygon_arrivals": 116,
+      "matched": 115,
+      "polygon_only": 1,
+      "cluster_only_episodes": 35,
+      "start_diff_median_min": 0.0,
+      "start_diff_iqr_min": [
+        -1.75,
+        0.5833333333333334
+      ],
+      "abs_start_diff_p90_min": 538.3033333333341
+    }
+  },
+  "measurements_by_tier": {
+    "probable_container_terminal_caller": {
+      "visits": 91,
+      "vessels": 88,
+      "complete_seaward_elapsed_n": 83,
+      "elapsed_median_h": 2.216724323611111,
+      "elapsed_iqr_h": [
+        2.0246961768055556,
+        2.4198101255555553
+      ],
+      "dwell_n": 81,
+      "dwell_median_h": 22.694166666666668,
+      "dwell_iqr_h": [
+        14.48236111111111,
+        35.816805555555554
+      ],
+      "with_anchorage": 1,
+      "cluster_detector_match": 90
+    },
+    "government_supported_container": {
+      "visits": 91,
+      "vessels": 89,
+      "complete_seaward_elapsed_n": 76,
+      "elapsed_median_h": 2.2003162298611114,
+      "elapsed_iqr_h": [
+        2.0351615772222225,
+        2.4061130439583334
+      ],
+      "dwell_n": 75,
+      "dwell_median_h": 22.84861111111111,
+      "dwell_iqr_h": [
+        14.870486111111111,
+        36.24791666666667
+      ],
+      "with_anchorage": 3,
+      "cluster_detector_match": 83
+    },
+    "government_supported_roro_container": {
+      "visits": 2,
+      "vessels": 2,
+      "complete_seaward_elapsed_n": 2,
+      "elapsed_median_h": 20.482377825833332,
+      "elapsed_iqr_h": [
+        18.661986458194445,
+        22.302769193472223
+      ],
+      "dwell_n": 2,
+      "dwell_median_h": 13.485833333333334,
+      "dwell_iqr_h": [
+        10.788125,
+        16.183541666666667
+      ],
+      "with_anchorage": 0,
+      "cluster_detector_match": 2
+    },
+    "government_supported_non_container": {
+      "visits": 67,
+      "vessels": 55,
+      "complete_seaward_elapsed_n": 6,
+      "elapsed_median_h": 2.3036054270833333,
+      "elapsed_iqr_h": [
+        2.2254051959722223,
+        2.506267670277778
+      ],
+      "dwell_n": 6,
+      "dwell_median_h": 22.33076388888889,
+      "dwell_iqr_h": [
+        15.732708333333333,
+        41.163090277777776
+      ],
+      "with_anchorage": 20,
+      "cluster_detector_match": 6
+    }
+  },
+  "ec_aggregate_context": {
+    "entrance_icst310": {
+      "rows": 86,
+      "distinct_imo": 85,
+      "rows_missing_imo": 0,
+      "imo_broadcast_in_clipped_ais": 82,
+      "imo_on_a_polygon_visit": 82,
+      "imo_on_probable_tier_visit": 71,
+      "imo_on_government_container_visit": 81
+    },
+    "entrance_icst338": {
+      "rows": 2,
+      "distinct_imo": 2,
+      "rows_missing_imo": 0,
+      "imo_broadcast_in_clipped_ais": 2,
+      "imo_on_a_polygon_visit": 2,
+      "imo_on_probable_tier_visit": 2,
+      "imo_on_government_container_visit": 0
+    },
+    "clearance_icst310": {
+      "rows": 86,
+      "distinct_imo": 85,
+      "rows_missing_imo": 0,
+      "imo_broadcast_in_clipped_ais": 83,
+      "imo_on_a_polygon_visit": 83,
+      "imo_on_probable_tier_visit": 72,
+      "imo_on_government_container_visit": 83
+    },
+    "clearance_icst338": {
+      "rows": 2,
+      "distinct_imo": 2,
+      "rows_missing_imo": 0,
+      "imo_broadcast_in_clipped_ais": 2,
+      "imo_on_a_polygon_visit": 2,
+      "imo_on_probable_tier_visit": 2,
+      "imo_on_government_container_visit": 0
+    },
+    "ais_terminal_arrivals_in_days": {
+      "probable_tier": 91,
+      "government_supported_container": 84,
+      "both": 79
+    },
+    "note": "E&C dates are calendar days of a CBP entrance/clearance filing, not AIS events; counts are context for coverage, never event accuracy."
+  },
+  "strict_cohort": {
+    "registry": "absent",
+    "evidence_ledger": "not read",
+    "rows": 0,
+    "rows_failing_evidence_rule": 0,
+    "verified_container_vessels": 0
+  },
+  "verified_container_promotions": 0,
+  "evidence_categories_present": [
+    "ais_method_agreement_checked",
+    "government_inventory_type_supported"
+  ],
+  "evidence_categories_absent": [
+    "ais_manually_reviewed",
+    "independently_event_time_corroborated",
+    "verified_container (strict two-source rule)"
+  ]
+}

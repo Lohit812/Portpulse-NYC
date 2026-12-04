@@ -1,0 +1,148 @@
+{
+  "scope": "government_supported_container visits, 2023 pilot + \u00a710 blocks B1-B5 (descriptive; nothing fitted)",
+  "government_visits": 257,
+  "eligible_visits": 188,
+  "eligible_vessels": 151,
+  "eligibility_flow": {
+    "eligible": 188,
+    "entry_not_observed": 44,
+    "entry_interval_too_wide": 4,
+    "no_terminal_arrival_detected": 19,
+    "arrival_interval_too_wide": 2
+  },
+  "eligibility_flow_share": {
+    "eligible": 0.7315,
+    "entry_not_observed": 0.1712,
+    "entry_interval_too_wide": 0.0156,
+    "no_terminal_arrival_detected": 0.0739,
+    "arrival_interval_too_wide": 0.0078
+  },
+  "target_hours": {
+    "p10": 1.852,
+    "p25": 2.039,
+    "median": 2.277,
+    "p75": 2.487,
+    "p90": 2.733,
+    "max": 7.734,
+    "mean": 2.329,
+    "sd": 0.669,
+    "iqr": 0.448
+  },
+  "tail_counts": {
+    "over_3h": 6,
+    "over_4h": 3,
+    "over_6h": 2
+  },
+  "tail_explanations": {
+    "slow_transit": 3,
+    "anchorage_episode": 2,
+    "stationary_or_slow_outside_anchorage_polygons": 1
+  },
+  "anchorage": {
+    "government_visits_with_anchorage": 4,
+    "share_of_government_visits": 0.0156,
+    "of_which_eligible": 3,
+    "exclusion_reasons_of_anchored": {
+      "eligible": 3,
+      "no_terminal_arrival_detected": 1
+    },
+    "eligible_with_anchorage_elapsed_h": [
+      2.47,
+      5.65,
+      7.73
+    ],
+    "anchored_but_censored_or_unobserved_entry": 1
+  },
+  "event_uncertainty_minutes": {
+    "entry_interval": {
+      "p10": 1.083,
+      "p25": 1.113,
+      "median": 1.15,
+      "p75": 1.167,
+      "p90": 1.183,
+      "max": 6.183
+    },
+    "arrival_interval": {
+      "p10": 1.033,
+      "p25": 1.15,
+      "median": 1.167,
+      "p75": 1.183,
+      "p90": 1.183,
+      "max": 3.217
+    },
+    "elapsed_bounds_width": {
+      "p10": 2.183,
+      "p25": 2.267,
+      "median": 2.317,
+      "p75": 2.35,
+      "p90": 2.367,
+      "max": 7.317
+    },
+    "elapsed_bounds_width_as_share_of_target_sd": 0.0577
+  },
+  "transit": {
+    "track_nm": {
+      "p10": 14.844,
+      "p25": 17.007,
+      "median": 17.593,
+      "p75": 18.489,
+      "p90": 18.766,
+      "max": 19.355
+    },
+    "mean_speed_kn": {
+      "p10": 6.488,
+      "p25": 7.133,
+      "median": 7.732,
+      "p75": 8.276,
+      "p90": 9.03,
+      "max": 10.809
+    },
+    "median_points_sog_5_to_12kn": 0.606,
+    "r2_elapsed_on_track_nm": 0.212,
+    "r2_elapsed_on_terminal": 0.159,
+    "elapsed_median_by_terminal_h": {
+      "bayonne": 1.69,
+      "howland_hook": 2.14,
+      "newark_elizabeth": 2.38,
+      "red_hook": 1.48
+    },
+    "visits_by_terminal": {
+      "newark_elizabeth": 151,
+      "howland_hook": 17,
+      "bayonne": 12,
+      "red_hook": 8
+    }
+  },
+  "pre_entry_waiting_seaward_of_line_24h": {
+    "visits_with_any_observation": 188,
+    "median_observed_hours": 2.17,
+    "visits_with_ge_1h_stationary": 10,
+    "visits_with_ge_6h_stationary": 9,
+    "stationary_hours": {
+      "p10": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.0,
+      "p90": 0.019,
+      "max": 21.682
+    }
+  },
+  "anchorage_state_holders": {
+    "government_supported_container": {
+      "vessels": 4,
+      "state_rows": 662
+    },
+    "other_cargo_70_79_150m": {
+      "vessels": 14,
+      "state_rows": 7265
+    },
+    "other_or_unknown": {
+      "vessels": 381,
+      "state_rows": 161195
+    },
+    "tanker_80_89": {
+      "vessels": 109,
+      "state_rows": 29580
+    }
+  }
+}

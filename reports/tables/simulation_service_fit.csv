@@ -1,0 +1,2 @@
+n,n_invalid_dropped,mu_log,sigma_log,mean_hours,median_hours,ks_lognormal_p,source,data_label
+491,2,2.589663583144113,0.38806495270072516,14.367386145221237,13.325287997565873,0.787164617077672,"AIS-inferred berth occupancy (stationary in a berth zone), not measured cargo-handling time",SYNTHETIC

@@ -1,0 +1,15 @@
+nav_unit_id,terminal_id,berth_ids_parsed,enc_berths_matched,method,berth_zone_area_km2
+0Y4L,red_hook,"['Pier 9A', '9A']",['Pier 9A'],ENC BERTHS ['Pier 9A'] (US5NYCDG) buffered 250 m,0.196
+0XUD,bayonne,[],[],no charted berth matched (no id in name); ENC quay/wharf/pier lines inside the v0.3.0 disc buffered 250 m,0.469
+0Y5S,newark_elizabeth,"['88', '90', '92', '94', '96', '98']","['88', '90', '92', '94', '96', '98']","ENC BERTHS ['88', '90', '92', '94', '96', '98'] (US5NYCDE) buffered 250 m",0.701
+0Y5T,newark_elizabeth,"['78', '80', '82', '84', '86']","['78', '80', '82', '84', '86']","ENC BERTHS ['78', '80', '82', '84', '86'] (US5NYCDE) buffered 250 m",0.548
+0Y8W,newark_elizabeth,['70'],['70'],ENC BERTHS ['70'] (US5NYCDE) buffered 250 m,0.196
+0Y9B,newark_elizabeth,"['59', '57', '55', '53']","['53', '55', '57', '59']","ENC BERTHS ['53', '55', '57', '59'] (US5NYCDE) buffered 250 m",0.529
+0YYV,newark_elizabeth,"['52', '54', '56', '58', '60']","['52', '54', '56', '58', '60']","ENC BERTHS ['52', '54', '56', '58', '60'] (US5NYCDE) buffered 250 m",0.607
+0YYA,newark_elizabeth,['6'],[],no charted berth matched ['6']; ENC quay/wharf/pier lines inside the v0.3.0 disc buffered 250 m,0.581
+0YKR,newark_elizabeth,['4'],[],no charted berth matched ['4']; ENC quay/wharf/pier lines inside the v0.3.0 disc buffered 250 m,0.581
+0YD4,howland_hook,[],[],no charted berth matched (no id in name); ENC quay/wharf/pier lines inside the v0.3.0 disc buffered 250 m,0.579
+0QFR,other_0QFR,[],[],no charted berth matched (no id in name); ENC quay/wharf/pier lines inside the v0.3.0 disc buffered 250 m,0.681
+0Y84,red_hook,"['1', '2']",[],"no charted berth matched ['1', '2']; ENC quay/wharf/pier lines inside the v0.3.0 disc buffered 250 m",0.774
+0YCF,newark_elizabeth,"['62', '64', '66', '68']","['62', '64', '66', '68']","ENC BERTHS ['62', '64', '66', '68'] (US5NYCDE) buffered 250 m",0.47
+0YCH,newark_elizabeth,['51'],['51'],ENC BERTHS ['51'] (US5NYCDE) buffered 250 m,0.196

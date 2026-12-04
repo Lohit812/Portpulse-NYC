@@ -1,0 +1,56 @@
+vessel_identifier,ais_declared_name,start_utc,end_utc,minutes,lon,lat,nearest_container_dock_m,v0.2.0-cfr_class,v0.2.0-cfr_terminal,v0.3.0-usace_class,v0.3.0-usace_terminal,v0.4.0-enc_class,v0.4.0-enc_terminal
+MMSI219032189,CAPE SCOTT,2024-06-27 20:44:49+00:00,2024-06-27 23:59:06+00:00,194,-74.19058,40.64041,40.0,in_berth_zone,howland_hook,in_berth_zone,howland_hook,in_berth_zone,howland_hook
+MMSI249474000,ZIM KINGSTON,2024-06-25 00:01:47+00:00,2024-06-25 11:04:43+00:00,663,-74.14392,40.67721,53.0,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth
+MMSI255806221,UHL FORTUNE,2024-06-26 18:10:27+00:00,2024-06-27 00:24:18+00:00,374,-74.06218,40.63463,4530.0,elsewhere,,elsewhere,,elsewhere,
+MMSI255806221,UHL FORTUNE,2024-06-27 00:48:18+00:00,2024-06-27 03:39:15+00:00,171,-74.06163,40.63423,4588.0,elsewhere,,elsewhere,,elsewhere,
+MMSI255806485,MSC SAGITTA III,2024-06-25 10:01:08+00:00,2024-06-26 07:21:41+00:00,1281,-74.15337,40.68556,147.0,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth
+MMSI255806506,MSC SILVIA,2024-06-27 10:26:49+00:00,2024-06-27 23:54:28+00:00,808,-74.14792,40.68194,225.0,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth
+MMSI311001136,FJORD PEARL,2024-06-25 20:31:32+00:00,2024-06-25 22:46:33+00:00,135,-73.65813,40.50019,35976.0,elsewhere,,elsewhere,,elsewhere,
+MMSI311001136,FJORD PEARL,2024-06-26 03:35:37+00:00,2024-06-27 23:59:04+00:00,2663,-74.13866,40.68559,1083.0,near_container_dock_uncovered,,near_container_dock_uncovered,,near_container_dock_uncovered,
+MMSI311922000,MORNING CHAMPION,2024-06-27 10:01:19+00:00,2024-06-27 23:57:22+00:00,836,-74.13859,40.69197,1054.0,near_container_dock_uncovered,,near_container_dock_uncovered,,near_container_dock_uncovered,
+MMSI338474000,MAERSK DETROIT,2024-06-25 00:01:38+00:00,2024-06-25 03:07:44+00:00,186,-74.15254,40.66083,301.0,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth
+MMSI338525000,MAERSK COLUMBUS,2024-06-25 21:36:08+00:00,2024-06-27 04:07:32+00:00,1831,-74.15263,40.66076,305.0,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth
+MMSI356946000,MSC VANESSA,2024-06-25 00:02:12+00:00,2024-06-26 03:10:58+00:00,1629,-74.15024,40.68349,208.0,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth
+MMSI367832000,GILLILAND,2024-06-25 00:00:45+00:00,2024-06-27 23:58:02+00:00,4317,-74.07335,40.66158,1422.0,in_berth_zone,bayonne,near_container_dock_uncovered,,near_container_dock_uncovered,
+MMSI431792000,ONE FALCON,2024-06-25 11:45:03+00:00,2024-06-27 19:16:40+00:00,3332,-74.08014,40.67113,231.0,in_berth_zone,bayonne,in_berth_zone,bayonne,in_berth_zone,bayonne
+MMSI440009000,HYUNDAI DRIVE,2024-06-27 19:54:19+00:00,2024-06-27 23:59:29+00:00,245,-74.05538,40.61309,6973.0,elsewhere,,elsewhere,,elsewhere,
+MMSI441866000,MORNING CONCERT,2024-06-25 00:00:28+00:00,2024-06-25 04:35:04+00:00,275,-74.07046,40.66714,1158.0,in_berth_zone,bayonne,near_container_dock_uncovered,,near_container_dock_uncovered,
+MMSI477286200,COSCOSHIPPING ORCHID,2024-06-26 10:36:14+00:00,2024-06-27 23:57:00+00:00,2241,-74.14909,40.68058,55.0,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth
+MMSI477407100,COLUMBIA RIVER,2024-06-25 19:13:43+00:00,2024-06-25 23:40:46+00:00,267,-74.04865,40.64288,4342.0,elsewhere,,elsewhere,,elsewhere,
+MMSI477407100,COLUMBIA RIVER,2024-06-26 00:01:47+00:00,2024-06-26 02:46:46+00:00,165,-74.04765,40.64766,4017.0,elsewhere,,elsewhere,,elsewhere,
+MMSI477407100,COLUMBIA RIVER,2024-06-26 03:25:47+00:00,2024-06-26 06:34:46+00:00,189,-74.047575,40.64774,4016.0,elsewhere,,elsewhere,,elsewhere,
+MMSI477407100,COLUMBIA RIVER,2024-06-26 09:55:46+00:00,2024-06-26 18:52:47+00:00,537,-74.04773499999999,40.64698,4064.0,elsewhere,,elsewhere,,elsewhere,
+MMSI477407100,COLUMBIA RIVER,2024-06-26 22:10:45+00:00,2024-06-27 00:28:46+00:00,138,-74.04925,40.64258,4335.0,elsewhere,,elsewhere,,elsewhere,
+MMSI477407100,COLUMBIA RIVER,2024-06-27 00:46:44+00:00,2024-06-27 04:43:45+00:00,237,-74.04722,40.64681,4109.0,elsewhere,,elsewhere,,elsewhere,
+MMSI477407100,COLUMBIA RIVER,2024-06-27 05:43:43+00:00,2024-06-27 09:22:44+00:00,219,-74.04804,40.644155,4271.0,elsewhere,,elsewhere,,elsewhere,
+MMSI477407100,COLUMBIA RIVER,2024-06-27 11:25:43+00:00,2024-06-27 13:43:46+00:00,138,-74.0502,40.64278,4266.0,elsewhere,,elsewhere,,elsewhere,
+MMSI477407100,COLUMBIA RIVER,2024-06-27 13:55:47+00:00,2024-06-27 23:58:46+00:00,603,-74.04853,40.64587,4104.0,elsewhere,,elsewhere,,elsewhere,
+MMSI477681900,LAUST MAERSK,2024-06-27 15:08:19+00:00,2024-06-27 23:59:23+00:00,531,-74.1408,40.67543,314.0,in_berth_zone,newark_elizabeth,near_container_dock_uncovered,,near_container_dock_uncovered,
+MMSI538090642,CETUS SEI,2024-06-25 00:00:00+00:00,2024-06-27 23:57:36+00:00,4318,-73.97282,40.70827,3428.0,elsewhere,,elsewhere,,elsewhere,
+MMSI563006800,MAERSK SHAMS,2024-06-25 00:00:41+00:00,2024-06-27 23:57:42+00:00,4317,-74.14744,40.66089,196.0,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth
+MMSI563076300,MAERSK GIRONDE,2024-06-27 09:53:44+00:00,2024-06-27 23:57:55+00:00,844,-74.15018,40.68355,206.0,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth
+MMSI563187400,WAN HAI A10,2024-06-25 17:09:06+00:00,2024-06-26 16:45:01+00:00,1416,-74.14448,40.6654,357.0,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth
+MMSI563187400,WAN HAI A10,2024-06-26 16:51:02+00:00,2024-06-27 23:57:11+00:00,1866,-74.14448,40.6654,357.0,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth
+MMSI565376000,MATHILDE SCHULTE,2024-06-27 09:57:52+00:00,2024-06-27 21:14:20+00:00,676,-74.18781,40.64269,329.0,in_berth_zone,howland_hook,in_berth_zone,howland_hook,in_berth_zone,howland_hook
+MMSI565380000,MAX SCHULTE,2024-06-26 20:44:46+00:00,2024-06-27 03:27:59+00:00,403,-74.15591,40.66208,618.0,in_berth_zone,newark_elizabeth,near_container_dock_uncovered,,in_berth_zone,newark_elizabeth
+MMSI565380000,MAX SCHULTE,2024-06-27 03:33:59+00:00,2024-06-27 23:39:59+00:00,1206,-74.15591,40.66208,618.0,in_berth_zone,newark_elizabeth,near_container_dock_uncovered,,in_berth_zone,newark_elizabeth
+MMSI565533000,MAERSK VILNIUS,2024-06-26 09:51:45+00:00,2024-06-27 03:34:51+00:00,1063,-74.15069,40.68396,143.0,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth
+MMSI567053000,NALINEE NAREE,2024-06-26 10:19:51+00:00,2024-06-26 19:55:51+00:00,576,-74.04607,40.652665,3767.0,elsewhere,,elsewhere,,elsewhere,
+MMSI567053000,NALINEE NAREE,2024-06-27 00:58:51+00:00,2024-06-27 05:04:51+00:00,246,-74.04495,40.651925,3892.0,elsewhere,,elsewhere,,elsewhere,
+MMSI567053000,NALINEE NAREE,2024-06-27 05:13:51+00:00,2024-06-27 09:43:51+00:00,270,-74.04587,40.65049,3926.0,elsewhere,,elsewhere,,elsewhere,
+MMSI567053000,NALINEE NAREE,2024-06-27 11:40:51+00:00,2024-06-27 23:58:51+00:00,738,-74.04626,40.64975,3952.0,elsewhere,,elsewhere,,elsewhere,
+MMSI636015002,ERATO,2024-06-26 01:50:48+00:00,2024-06-27 03:39:25+00:00,1549,-74.01083,40.68517,104.0,near_container_dock_uncovered,,in_berth_zone,red_hook,in_berth_zone,red_hook
+MMSI636015771,CARNATION ACE,2024-06-27 02:17:16+00:00,2024-06-27 23:00:06+00:00,1243,-74.14565,40.69748,314.0,in_berth_zone,newark_elizabeth,near_container_dock_uncovered,,in_berth_zone,newark_elizabeth
+MMSI636016066,MSC MESSINA,2024-06-27 15:04:38+00:00,2024-06-27 23:57:25+00:00,533,-74.15346,40.68561,157.0,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth
+MMSI636016437,MSC VIDISHA R,2024-06-25 16:42:04+00:00,2024-06-26 18:56:27+00:00,1574,-74.14702,40.68158,261.0,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth
+MMSI636020106,AGIOS NIKOLAOS,2024-06-25 00:01:28+00:00,2024-06-25 04:03:32+00:00,242,-74.07345,40.68362,1447.0,near_container_dock_uncovered,,near_container_dock_uncovered,,near_container_dock_uncovered,
+MMSI636020106,AGIOS NIKOLAOS,2024-06-25 08:11:34+00:00,2024-06-27 23:58:43+00:00,3827,-74.13957,40.68465,957.0,near_container_dock_uncovered,,near_container_dock_uncovered,,near_container_dock_uncovered,
+MMSI636021321,UTE,2024-06-26 09:56:43+00:00,2024-06-27 04:03:26+00:00,1087,-74.14418,40.67744,77.0,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth
+MMSI636022795,MSC NIOVI VIII,2024-06-25 00:02:45+00:00,2024-06-25 14:02:25+00:00,840,-74.1451,40.66428,492.0,in_berth_zone,newark_elizabeth,near_container_dock_uncovered,,in_berth_zone,newark_elizabeth
+MMSI636022956,ZIM SCORPIO,2024-06-25 00:00:14+00:00,2024-06-25 22:06:14+00:00,1326,-74.1401,40.67179,445.0,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth
+MMSI636092930,RDO CONCEPTION,2024-06-25 20:57:49+00:00,2024-06-27 12:39:02+00:00,2381,-74.14083,40.6755,309.0,in_berth_zone,newark_elizabeth,near_container_dock_uncovered,,near_container_dock_uncovered,
+MMSI636093031,BSG BAHAMAS,2024-06-27 10:04:45+00:00,2024-06-27 23:58:12+00:00,833,-74.15266,40.66078,308.0,in_berth_zone,newark_elizabeth,near_container_dock_uncovered,,in_berth_zone,newark_elizabeth
+MMSI636093100,SUAPE EXPRESS,2024-06-25 00:02:01+00:00,2024-06-27 01:02:01+00:00,2940,-73.67302,40.50987,34325.0,elsewhere,,elsewhere,,elsewhere,
+MMSI636093100,SUAPE EXPRESS,2024-06-27 01:10:58+00:00,2024-06-27 05:08:01+00:00,237,-73.67367,40.51051,34239.0,elsewhere,,elsewhere,,elsewhere,
+MMSI636093100,SUAPE EXPRESS,2024-06-27 05:52:59+00:00,2024-06-27 23:59:01+00:00,1086,-73.67216,40.5097,34395.0,elsewhere,,elsewhere,,elsewhere,
+MMSI636093292,ATHENIAN,2024-06-26 21:23:18+00:00,2024-06-27 23:57:29+00:00,1594,-74.1406,40.67104,352.0,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth,in_berth_zone,newark_elizabeth

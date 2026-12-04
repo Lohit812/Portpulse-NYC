@@ -1,0 +1,120 @@
+{
+  "rows": 169,
+  "features": [
+    "arrival_hour_cos",
+    "arrival_hour_sin",
+    "berth_confirmed_count_bayonne",
+    "berth_confirmed_count_howland_hook",
+    "berth_confirmed_count_newark_elizabeth",
+    "berth_confirmed_count_other_0QFR",
+    "berth_confirmed_count_red_hook",
+    "berth_confirmed_count_total",
+    "cargo150_arrivals_last_12h",
+    "cargo150_arrivals_last_24h",
+    "cargo150_arrivals_last_3h",
+    "cargo150_arrivals_last_6h",
+    "current_anchorage_vessel_count",
+    "day_of_week",
+    "in_harbor_not_at_berth_count",
+    "recent_arrival_interval_minutes",
+    "vessel_length_m"
+  ],
+  "values_compared": 2873,
+  "values_differing": 0,
+  "rows_with_any_difference": 0,
+  "by_feature": [
+    {
+      "feature": "arrival_hour_cos",
+      "rows_differing": 0,
+      "rows": 169
+    },
+    {
+      "feature": "arrival_hour_sin",
+      "rows_differing": 0,
+      "rows": 169
+    },
+    {
+      "feature": "berth_confirmed_count_bayonne",
+      "rows_differing": 0,
+      "rows": 169
+    },
+    {
+      "feature": "berth_confirmed_count_howland_hook",
+      "rows_differing": 0,
+      "rows": 169
+    },
+    {
+      "feature": "berth_confirmed_count_newark_elizabeth",
+      "rows_differing": 0,
+      "rows": 169
+    },
+    {
+      "feature": "berth_confirmed_count_other_0QFR",
+      "rows_differing": 0,
+      "rows": 169
+    },
+    {
+      "feature": "berth_confirmed_count_red_hook",
+      "rows_differing": 0,
+      "rows": 169
+    },
+    {
+      "feature": "berth_confirmed_count_total",
+      "rows_differing": 0,
+      "rows": 169
+    },
+    {
+      "feature": "cargo150_arrivals_last_12h",
+      "rows_differing": 0,
+      "rows": 169
+    },
+    {
+      "feature": "cargo150_arrivals_last_24h",
+      "rows_differing": 0,
+      "rows": 169
+    },
+    {
+      "feature": "cargo150_arrivals_last_3h",
+      "rows_differing": 0,
+      "rows": 169
+    },
+    {
+      "feature": "cargo150_arrivals_last_6h",
+      "rows_differing": 0,
+      "rows": 169
+    },
+    {
+      "feature": "current_anchorage_vessel_count",
+      "rows_differing": 0,
+      "rows": 169
+    },
+    {
+      "feature": "day_of_week",
+      "rows_differing": 0,
+      "rows": 169
+    },
+    {
+      "feature": "in_harbor_not_at_berth_count",
+      "rows_differing": 0,
+      "rows": 169
+    },
+    {
+      "feature": "recent_arrival_interval_minutes",
+      "rows_differing": 0,
+      "rows": 169
+    },
+    {
+      "feature": "vessel_length_m",
+      "rows_differing": 0,
+      "rows": 169
+    }
+  ],
+  "differing_by_role": {},
+  "length_band_changes": 0,
+  "classification_drift": {
+    "rows_where_some_whole_window_cargo_vessel_was_not_yet_cargo_at_t0": 0,
+    "max_vessels_reclassified_at_a_t0": 0,
+    "rows_where_a_cargo_vessel_was_cargo_at_t0_but_not_over_window": 0,
+    "median_whole_window_cargo_vessels_not_yet_seen_at_t0": 27.0
+  }
+}

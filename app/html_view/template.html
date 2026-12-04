@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PortPulse NYC Harbor Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a harbour chart plotter. The chart and its console lead; the research findings follow as chart "notes". */
+:root {
+  --paper: #edf3f2;        /* chart paper / water */
+  --panel: #f8fbfa;
+  --land: #e6dcbf;         /* chart buff */
+  --ink: #12232b;
+  --muted: #56707a;
+  --rule: #c7d5d4;
+  --magenta: #a61e6f;      /* chart magenta: regulatory lines, anchorages */
+  --track: #0a7484;        /* AIS track, traffic */
+  --berth: #c76d17;        /* terminals */
+  --good: #2f7d4f; --warn: #b07a12; --bad: #b2352e;
+  --display: "Big Shoulders Display", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --radius: 6px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #06141a; --panel: #0b1d24; --land: #1f2a22; --ink: #d7e5e6; --muted: #8aa4aa; --rule: #1e3640;
+    --magenta: #e062ad; --track: #3cc6d3; --berth: #f0a24f; --good: #5cc28a; --warn: #e3b54a; --bad: #ef6b62;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #06141a; --panel: #0b1d24; --land: #1f2a22; --ink: #d7e5e6; --muted: #8aa4aa; --rule: #1e3640;
+  --magenta: #e062ad; --track: #3cc6d3; --berth: #f0a24f; --good: #5cc28a; --warn: #e3b54a; --bad: #ef6b62;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 400 16px/1.55 var(--body); }
+a { color: var(--track); }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: .01em; text-wrap: balance; margin: 0; line-height: 1.02; }
+h1 { font-size: clamp(2.4rem, 5.2vw, 4.4rem); text-transform: uppercase; }
+h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); text-transform: uppercase; }
+h3 { font-size: 1.35rem; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+p { margin: 0; max-width: 66ch; }
+.mono, .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.eyebrow { font: 500 .78rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--track); outline-offset: 2px; }
+
+/* top bar */
+.topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 20px; padding: 10px clamp(16px, 3vw, 36px);
+  background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+.brand { font: 800 1.25rem/1 var(--display); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.brand b { color: var(--magenta); }
+.topbar nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; flex: 1; }
+.topbar nav a { font: 500 .8rem/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); text-decoration: none; padding: 8px 10px; border-radius: 4px; white-space: nowrap; }
+.topbar nav a:hover { color: var(--ink); background: var(--panel); }
+.btn { border: 1px solid var(--rule); background: var(--panel); border-radius: 4px; padding: 7px 12px; cursor: pointer; font: 500 .82rem/1 var(--mono); letter-spacing: .04em; }
+.btn:hover { border-color: var(--track); }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+.layout { display: grid; grid-template-columns: 360px minmax(0, 1fr); align-items: start; }
+.layout.noguide { grid-template-columns: 0 minmax(0, 1fr); }
+.layout.noguide .guide { display: none; }
+main { padding: 0 clamp(16px, 3vw, 36px) 60px; display: grid; gap: 80px; min-width: 0; }
+
+/* step-by-step guide column */
+.guide { position: sticky; top: 53px; max-height: calc(100dvh - 53px); display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+  border-right: 1px solid var(--rule); background: var(--panel); }
+.ghead { padding: 18px 18px 12px; border-bottom: 1px solid var(--rule); display: grid; gap: 8px; }
+.ghead h2 { font-size: 1.7rem; }
+.ghead p { font-size: .84rem; color: var(--muted); }
+.gprog { height: 4px; background: var(--rule); border-radius: 2px; overflow: hidden; }
+.gprog i { display: block; height: 100%; width: 0; background: var(--magenta); transition: width .3s ease; }
+.glist { overflow-y: auto; padding: 8px 10px 16px; display: grid; gap: 4px; align-content: start; overscroll-behavior: contain; }
+.ch { border: 1px solid transparent; border-radius: var(--radius); padding: 12px 10px 12px 12px; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 4px 10px; }
+.ch .cn { font: 800 1.35rem/1 var(--display); color: var(--muted); padding-top: 2px; }
+.ch h3 { font-size: 1.02rem; letter-spacing: .02em; line-height: 1.15; }
+.ch .cb { grid-column: 2; display: grid; gap: 8px; font-size: .88rem; line-height: 1.5; }
+.ch .cb p { max-width: none; }
+.ch .cb .eg { font-size: .82rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 8px; }
+.ch .go { justify-self: start; font: 500 .74rem/1 var(--mono); letter-spacing: .04em; border: 1px solid var(--rule); background: var(--paper); border-radius: 999px; padding: 6px 10px; cursor: pointer; }
+.ch .go:hover { border-color: var(--track); }
+.ch.active { background: var(--paper); border-color: var(--rule); box-shadow: inset 3px 0 0 var(--magenta); }
+.ch.active .cn { color: var(--magenta); }
+.ch.part { padding-top: 16px; }
+.ch .stage { grid-column: 1 / -1; font: 500 .68rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--track); margin-bottom: 4px; }
+.gfoot { display: flex; gap: 8px; align-items: center; padding: 10px 14px; border-top: 1px solid var(--rule); }
+.gfoot .note { margin-left: auto; font-family: var(--mono); font-size: .76rem; }
+section { scroll-margin-top: 70px; }
+
+/* hero / plotter */
+.hero { display: grid; gap: 22px; padding-top: 28px; }
+.hero-head { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; align-items: end; }
+.lead { font-size: 1.08rem; color: var(--ink); }
+.keyfigs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.kf { border-top: 3px solid var(--ink); padding: 10px 0 0; }
+.kf .v { font: 800 2.2rem/1 var(--display); }
+.kf .l { font-size: .84rem; color: var(--muted); margin-top: 6px; }
+.kf.m { border-color: var(--magenta); } .kf.t { border-color: var(--track); } .kf.b { border-color: var(--berth); }
+
+.plotter { display: grid; grid-template-columns: minmax(0, 1fr) 350px; border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; background: var(--panel); min-height: 600px; }
+.mapwrap { position: relative; min-height: 560px; background: var(--paper); border-right: 1px solid var(--rule); touch-action: none; }
+#map { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; }
+#map.drag { cursor: grabbing; }
+.maptools { position: absolute; top: 12px; left: 12px; display: flex; flex-wrap: wrap; gap: 6px; max-width: calc(100% - 70px); }
+.maptools .btn { background: color-mix(in srgb, var(--panel) 92%, transparent); }
+.maptools .btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.zoombox { position: absolute; right: 12px; top: 12px; display: grid; gap: 6px; }
+.zoombox .btn { width: 34px; height: 34px; padding: 0; font-size: 1.1rem; }
+.legend { position: absolute; left: 12px; bottom: 12px; background: color-mix(in srgb, var(--panel) 94%, transparent); border: 1px solid var(--rule); border-radius: 4px; padding: 8px 10px; font-size: .76rem; display: grid; gap: 4px; max-width: 290px; }
+.legend i { display: inline-block; width: 18px; height: 0; vertical-align: middle; margin-right: 6px; }
+.scalebar { position: absolute; right: 12px; bottom: 12px; font: 500 .72rem/1 var(--mono); color: var(--muted); }
+.scalebar div { height: 6px; border: 1.5px solid var(--ink); border-top: 0; margin-bottom: 4px; }
+#tip { position: absolute; pointer-events: none; z-index: 30; background: var(--ink); color: var(--paper); padding: 8px 10px; border-radius: 4px; font-size: .8rem; max-width: 280px; display: none; }
+#tip b { display: block; font-weight: 600; margin-bottom: 2px; }
+
+.console { display: grid; grid-template-rows: auto auto auto 1fr; min-width: 0; }
+.jtabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--rule); }
+.jtab { border: 0; border-bottom: 3px solid transparent; background: none; padding: 10px 12px; text-align: left; cursor: pointer; font-size: .82rem; line-height: 1.25; color: var(--muted); }
+.jtab:nth-child(odd) { border-right: 1px solid var(--rule); }
+.jtab:nth-child(-n+2) { border-bottom-color: var(--rule); }
+.jtab[aria-selected="true"] { color: var(--ink); background: var(--paper); box-shadow: inset 0 -3px 0 var(--magenta); }
+.jtab b { display: block; font: 600 .7rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 3px; }
+.cbody { padding: 14px 16px; display: grid; gap: 12px; }
+.blurb { font-size: .88rem; color: var(--muted); }
+.readout { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+.readout div { background: var(--panel); padding: 8px 10px; }
+.readout .k { font: 500 .66rem/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.readout .v { font: 500 1.05rem/1.3 var(--mono); font-variant-numeric: tabular-nums; margin-top: 4px; }
+.statechip { display: inline-flex; align-items: center; gap: 8px; font: 600 .78rem/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+.statechip::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--sc, var(--muted)); }
+.explain { font-size: .88rem; border-left: 3px solid var(--sc, var(--muted)); padding: 2px 0 2px 10px; min-height: 4.6em; }
+.playrow { display: flex; gap: 8px; align-items: center; }
+.playrow select { font: 500 .8rem var(--mono); background: var(--panel); color: var(--ink); border: 1px solid var(--rule); border-radius: 4px; padding: 6px; }
+#strip { width: 100%; height: 64px; display: block; cursor: pointer; }
+.events { list-style: none; margin: 0; padding: 0 16px 16px; display: grid; gap: 6px; overflow-y: auto; max-height: 260px; }
+.events button { width: 100%; text-align: left; border: 1px solid var(--rule); background: var(--paper); border-radius: 4px; padding: 7px 9px; cursor: pointer; display: grid; gap: 2px; }
+.events button:hover { border-color: var(--track); }
+.events .et { font-weight: 600; font-size: .84rem; }
+.events .em { font: 400 .74rem/1.35 var(--mono); color: var(--muted); }
+.events button.past { border-left: 3px solid var(--track); }
+
+/* sections */
+.sec-head { display: grid; gap: 10px; margin-bottom: 26px; max-width: 900px; }
+.sec-head .eyebrow b { color: var(--magenta); font-weight: 500; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+.card { background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius); padding: 18px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.card h3 { font-size: 1.15rem; }
+.note { font-size: .84rem; color: var(--muted); }
+.callout { border-left: 3px solid var(--magenta); padding: 4px 0 4px 12px; font-size: .92rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--rule); background: var(--paper); border-radius: 999px; padding: 5px 11px; cursor: pointer; font: 500 .78rem/1 var(--mono); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+svg.chart { width: 100%; height: auto; display: block; overflow: visible; font-family: var(--mono); }
+svg.chart text { fill: var(--muted); font-size: 11px; }
+svg.chart .ax { stroke: var(--rule); }
+.stats { display: flex; flex-wrap: wrap; gap: 18px; }
+.stat .v { font: 800 1.9rem/1 var(--display); }
+.stat .l { font-size: .78rem; color: var(--muted); }
+
+/* pipeline */
+.steps { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
+.step { border: 0; border-right: 1px solid var(--rule); background: var(--panel); padding: 14px 12px; text-align: left; cursor: pointer; display: grid; gap: 6px; }
+.step:last-child { border-right: 0; }
+.step .n { font: 800 1.6rem/1 var(--display); color: var(--muted); }
+.step .t { font-weight: 600; font-size: .9rem; line-height: 1.2; }
+.step[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+.step[aria-selected="true"] .n { color: var(--magenta); }
+.stepdetail { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; margin-top: 18px; }
+.stepdetail ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: .92rem; }
+.pitfall { background: color-mix(in srgb, var(--bad) 10%, var(--panel)); border: 1px solid color-mix(in srgb, var(--bad) 35%, var(--rule)); border-radius: 4px; padding: 12px; font-size: .88rem; }
+.pitfall b { color: var(--bad); }
+
+/* evidence ladder */
+.ladder { display: grid; gap: 8px; }
+.rung { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 14px; align-items: center; background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius); padding: 12px 14px; cursor: pointer; text-align: left; width: 100%; }
+.rung .n { font: 800 1.5rem/1 var(--display); color: var(--muted); }
+.rung .t { font-weight: 600; }
+.rung .d { font-size: .86rem; color: var(--muted); display: none; margin-top: 4px; }
+.rung[aria-expanded="true"] .d { display: block; }
+.pill { font: 600 .72rem/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; padding: 6px 9px; border-radius: 999px; white-space: nowrap; }
+.pill.yes { background: color-mix(in srgb, var(--good) 18%, transparent); color: var(--good); }
+.pill.part { background: color-mix(in srgb, var(--warn) 20%, transparent); color: var(--warn); }
+.pill.no { background: color-mix(in srgb, var(--bad) 15%, transparent); color: var(--bad); }
+.cannot { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.cannot ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: .92rem; }
+
+/* glossary terms + drawer */
+.term { border: 0; background: none; padding: 0; font: inherit; color: inherit; border-bottom: 1.5px dotted var(--track); cursor: help; }
+#gloss { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100%); background: var(--panel); border-left: 1px solid var(--rule); z-index: 40; transform: translateX(100%); transition: transform .25s ease; overflow-y: auto; padding: 22px; }
+#gloss.open { transform: none; }
+#gloss dl { display: grid; gap: 14px; margin: 18px 0 0; }
+#gloss dt { font: 600 .82rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--track); }
+#gloss dd { margin: 4px 0 0; font-size: .9rem; }
+#gtip { position: fixed; z-index: 50; max-width: 300px; background: var(--ink); color: var(--paper); border-radius: 4px; padding: 10px 12px; font-size: .84rem; display: none; box-shadow: 0 6px 20px rgb(0 0 0 / .25); }
+#gtip b { display: block; font: 600 .74rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; }
+
+footer { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 10px; font-size: .86rem; color: var(--muted); }
+
+@media (max-width: 1180px) {
+  .layout { grid-template-columns: 1fr; }
+  .guide { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--rule); grid-template-rows: auto auto auto; }
+  .glist { max-height: 70vh; }
+}
+@media (max-width: 1000px) {
+  .hero-head, .grid2, .stepdetail, .cannot { grid-template-columns: 1fr; }
+  .plotter { grid-template-columns: 1fr; }
+  .mapwrap { border-right: 0; border-bottom: 1px solid var(--rule); min-height: 440px; }
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .step:nth-child(3) { border-right: 0; }
+  .step:nth-child(-n+3) { border-bottom: 1px solid var(--rule); }
+}
+@media (max-width: 520px) {
+  .keyfigs { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .topbar nav { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { #gloss, .gprog i { transition: none; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Port<b>Pulse</b> NYC</div>
+  <nav aria-label="Sections">
+    <a href="#harbour">Chart</a><a href="#pipeline">How it works</a><a href="#transit">Transit</a>
+    <a href="#dwell">Dwell</a><a href="#anchorage">Waiting</a><a href="#evidence">What we can claim</a>
+  </nav>
+  <button class="btn" id="guideBtn" aria-pressed="true" aria-controls="guide">Step-by-step guide</button>
+  <button class="btn" id="glossBtn" aria-controls="gloss" aria-expanded="false">Glossary</button>
+</header>
+
+<div class="layout" id="layout">
+<aside class="guide" id="guide" aria-label="Step-by-step guide">
+  <div class="ghead">
+    <div class="eyebrow">Start here · no background needed</div>
+    <h2>The whole story in 15 steps</h2>
+    <p>Read down this column from the top. Each step explains one idea in plain words, and "Show me" takes you to the matching part of the page. The step you're looking at is highlighted as you scroll.</p>
+    <div class="gprog" aria-hidden="true"><i id="gprog"></i></div>
+  </div>
+  <div class="glist" id="glist"></div>
+  <div class="gfoot">
+    <button class="btn" id="gprev">Previous</button><button class="btn" id="gnext">Next step</button>
+    <span class="note" id="gcount"></span>
+  </div>
+</aside>
+<main>
+<section id="harbour" class="hero" aria-labelledby="h1">
+  <div class="hero-head">
+    <div style="display:grid;gap:14px">
+      <div class="eyebrow">PortPulse NYC v1.0 · public <button class="term" data-term="ais">AIS</button> data · 2023</div>
+      <h1 id="h1">Reading New York Harbor from ship radio pings</h1>
+      <p class="lead">Every large ship broadcasts its position every few seconds. PortPulse turns those public pings into a timeline for each container ship: when it crossed into the harbour, where it stopped, when it reached its <button class="term" data-term="berth">berth</button> and how long it stayed. Pick a voyage on the right and press play.</p>
+    </div>
+    <div class="keyfigs">
+      <div class="kf t"><div class="v num" id="kfTransit">2.28 h</div><div class="l">median time from the harbour entrance line to the berth</div></div>
+      <div class="kf b"><div class="v num">26 h</div><div class="l">median time spent at the berth (late Nov–Dec 2023)</div></div>
+      <div class="kf m"><div class="v num">0</div><div class="l">event times checked against port records so far</div></div>
+    </div>
+  </div>
+
+  <div class="plotter">
+    <div class="mapwrap" id="mapwrap">
+      <canvas id="map" role="img" aria-label="Chart of New York Harbor showing one week of ship traffic, the harbour entry line, anchorages, container terminals and the selected ship's track"></canvas>
+      <div class="maptools" role="group" aria-label="Map layers">
+        <button class="btn" data-layer="traffic" aria-pressed="true">Ship traffic</button>
+        <button class="btn" data-layer="zones" aria-pressed="true">Zones</button>
+        <button class="btn" data-layer="labels" aria-pressed="true">Place names</button>
+        <button class="btn" data-view="all">Whole approach</button>
+        <button class="btn" data-view="inner">Inner harbour</button>
+        <button class="btn" data-view="follow" aria-pressed="false">Follow ship</button>
+      </div>
+      <div class="zoombox"><button class="btn" id="zin" aria-label="Zoom in">+</button><button class="btn" id="zout" aria-label="Zoom out">−</button></div>
+      <div class="legend" aria-label="Legend">
+        <div><i style="border-top:3px dashed var(--magenta)"></i>Entry line: the measured clock starts here</div>
+        <div><i style="border-top:2px solid var(--magenta);opacity:.7"></i>Federal anchorage (waiting area)</div>
+        <div><i style="border-top:6px solid var(--berth)"></i>Container-terminal berth zone (250 m)</div>
+        <div><i style="height:8px;background:linear-gradient(90deg,transparent,var(--track))"></i>One week of all ship pings (14–20 Nov 2023)</div>
+        <div class="note" style="font-size:.7rem">Land drawn from NOAA charts for the inner harbour only. Drag to pan; hover a zone to learn what it is.</div>
+      </div>
+      <div class="scalebar" id="scalebar"><div></div><span>1 nm</span></div>
+      <div id="tip" role="tooltip"></div>
+    </div>
+
+    <aside class="console" aria-label="Voyage player">
+      <div class="jtabs" role="tablist" id="jtabs"></div>
+      <div class="cbody">
+        <p class="blurb" id="jblurb"></p>
+        <div class="readout">
+          <div><div class="k">Clock (UTC)</div><div class="v" id="rClock">—</div></div>
+          <div><div class="k">Speed</div><div class="v" id="rSpeed">—</div></div>
+          <div><div class="k">Since entry line</div><div class="v" id="rSince">—</div></div>
+          <div><div class="k">At berth for</div><div class="v" id="rDwell">—</div></div>
+        </div>
+        <div><span class="statechip" id="rState">—</span></div>
+        <p class="explain" id="rExplain"></p>
+        <div class="playrow">
+          <button class="btn" id="play" aria-pressed="false">Play</button>
+          <label class="note" for="speed">Speed</label>
+          <select id="speed"><option value="0.5">30 min / s</option><option value="2" selected>2 h / s</option><option value="6">6 h / s</option></select>
+          <span class="note mono" id="rT" style="margin-left:auto"></span>
+        </div>
+        <svg id="strip" role="img" aria-label="Timeline of the voyage coloured by detector state, with event markers. Click to jump."></svg>
+      </div>
+      <ul class="events" id="events" aria-label="Detected events"></ul>
+    </aside>
+  </div>
+  <p class="note">Ship names and radio identifiers are left out on purpose. All four voyages are real 2023 voyages of ships that the U.S. government's port records list as container ships. The times are what the detector reconstructed from AIS; none has been checked against a terminal's own records.</p>
+</section>
+
+<section id="pipeline" aria-labelledby="h-pipe">
+  <div class="sec-head">
+    <div class="eyebrow"><b>01</b> · How it works</div>
+    <h2 id="h-pipe">From raw pings to a voyage timeline</h2>
+    <p>Six steps turn millions of radio messages into events you can count. Click a step to see what it does and what can go wrong.</p>
+  </div>
+  <div class="steps" role="tablist" id="steps"></div>
+  <div class="stepdetail" id="stepdetail"></div>
+</section>
+
+<section id="transit" aria-labelledby="h-tr">
+  <div class="sec-head">
+    <div class="eyebrow"><b>02</b> · Outcome B · harbour transit</div>
+    <h2 id="h-tr">Entrance to berth takes about 2.3 hours, almost every time</h2>
+    <p>The first question was whether the time from the harbour entrance to the berth could be predicted. It turns out to be a short, tightly controlled trip: a <button class="term" data-term="pilot">pilot</button>-guided transit of about 17.6 <button class="term" data-term="nm">nautical miles</button> at roughly 7.7 <button class="term" data-term="knot">knots</button>.</p>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Distribution of transit times</h3>
+      <div class="chips" id="trChips" role="group" aria-label="Terminal filter"></div>
+      <svg class="chart" id="trHist" viewBox="0 0 560 250" role="img" aria-label="Histogram of transit times"></svg>
+      <div class="stats" id="trStats"></div>
+      <p class="note">188 eligible voyages by government-listed container ships in 2023 (pilot week plus five weeks spread over the year). Hover a bar for its count.</p>
+    </div>
+    <div class="card">
+      <h3>Why so tight?</h3>
+      <svg class="chart" viewBox="0 0 520 120" role="img" aria-label="Distance divided by speed equals about 2.3 hours">
+        <text x="0" y="40" style="font-size:13px;fill:var(--muted)">DISTANCE</text>
+        <text x="0" y="82" style="font:800 40px var(--display);fill:var(--ink)">17.6 nm</text>
+        <text x="186" y="78" style="font-size:30px;fill:var(--muted)">÷</text>
+        <text x="220" y="40" style="font-size:13px;fill:var(--muted)">HARBOUR SPEED</text>
+        <text x="220" y="82" style="font:800 40px var(--display);fill:var(--track)">7.7 kn</text>
+        <text x="372" y="78" style="font-size:30px;fill:var(--muted)">≈</text>
+        <text x="404" y="40" style="font-size:13px;fill:var(--muted)">TRANSIT</text>
+        <text x="404" y="82" style="font:800 40px var(--display);fill:var(--magenta)">2.3 h</text>
+      </svg>
+      <ul class="note" style="margin:0;padding-left:18px;display:grid;gap:6px;font-size:.88rem;color:var(--ink)">
+        <li>Ships this size follow the same dredged channels at pilot-controlled speeds.</li>
+        <li>Only <b id="trAnch"></b> of <b id="trGov"></b> container visits stopped at a harbour anchorage on the way in.</li>
+        <li>The measuring error is about <b id="trUnc"></b> minutes, tiny next to the spread of the times.</li>
+        <li>Terminal matters a little: Red Hook and Bayonne are closer to the entrance than Newark–Elizabeth.</li>
+      </ul>
+      <svg class="chart" id="trTerm" viewBox="0 0 520 140" role="img" aria-label="Median transit by terminal"></svg>
+    </div>
+  </div>
+  <div class="card" id="mdlCard" style="margin-top:28px;scroll-margin-top:70px">
+    <h3>Could a model beat the simple median? No.</h3>
+    <p>Five models were set up in advance and trained on January, March and May 2023, then scored once on a held-out week in November. Each dot is the model's average error on that week; the bar is a 95% range from resampling the ships. Lower is better.</p>
+    <svg class="chart" id="mdl" style="max-width:900px" viewBox="0 0 760 230" role="img" aria-label="Test error of five models with uncertainty ranges; the median baseline is not beaten"></svg>
+    <p class="callout">No learned model did better than always guessing the median (about 15 minutes of average error). A check that rebuilt every input using only data available at the moment of prediction found <b id="lkDiff"></b> differences in <b id="lkN"></b> values, so the result is not caused by information leaking from the future.</p>
+  </div>
+</section>
+
+<section id="dwell" aria-labelledby="h-dw">
+  <div class="sec-head">
+    <div class="eyebrow"><b>03</b> · Outcome C · terminal dwell</div>
+    <h2 id="h-dw">Time at the berth varies a lot, and depends on the terminal</h2>
+    <p><button class="term" data-term="dwell">Dwell</button> is how long the ship's AIS shows it stationary in a berth zone. It is the closest public stand-in for the time cranes spend loading and unloading, but AIS cannot see the cranes, so this is an estimate of time alongside, not of work done.</p>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Dwell of 110 stays, late Nov–mid Dec 2023</h3>
+      <div class="chips" id="dwChips" role="group" aria-label="Terminal filter"></div>
+      <svg class="chart" id="dwHist" viewBox="0 0 560 250" role="img" aria-label="Histogram of terminal dwell"></svg>
+      <div class="stats" id="dwStats"></div>
+      <p class="note">Every one of these stays had at least 5 days of data after the ship arrived, so none was cut off. Dwell is capped at 120 hours, as the U.S. Bureau of Transportation Statistics does.</p>
+    </div>
+    <div class="card" id="cutCard" style="scroll-margin-top:70px">
+      <h3>Try it: why cut-off stays mislead</h3>
+      <p class="note" style="color:var(--ink)">Data always ends somewhere. Drag the slider to pretend our data stopped earlier. Long stays that hadn't finished yet get dropped by a naive average, which then looks too short. A <button class="term" data-term="km">Kaplan–Meier</button> estimate keeps them as "still at the berth" and stays close to the truth.</p>
+      <label class="note" for="cut">Data ends on: <b class="mono" id="cutLbl"></b></label>
+      <input type="range" id="cut" min="24" max="600" step="6" value="216" style="width:100%">
+      <div class="stats" id="cutStats"></div>
+      <svg class="chart" id="gantt" viewBox="0 0 560 220" role="img" aria-label="Each bar is one real stay; bars crossing the cut-off line are censored"></svg>
+      <p class="note">Bars are the real stays (arrival → departure). Teal: finished before the cut-off. Magenta: still at the berth when the data ends (<button class="term" data-term="censor">censored</button>). Grey: not arrived yet.</p>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:28px">
+    <div class="card">
+      <h3>Seven windows, two ways of averaging</h3>
+      <svg class="chart" id="kmChart" viewBox="0 0 560 260" role="img" aria-label="Kaplan-Meier median versus naive median dwell per window"></svg>
+      <p class="note">In the 7-day windows (Jan–Aug) many stays run past the end of the data. The naive median of finished stays (open circles) is then too low, by up to 6 hours. The late-Nov–Dec windows were designed with enough follow-up, so the two agree.</p>
+    </div>
+    <div class="card" id="gateCard" style="scroll-margin-top:70px">
+      <h3>Can dwell be predicted?</h3>
+      <div class="stats" id="gateStats"></div>
+      <p class="callout">Not tested. Before any data was downloaded, the study required at least 80 complete training stays. Only <b id="gateN"></b> were available, so as agreed in advance no dwell model was trained or scored. That is a design choice, not a failure: running anyway would have produced an unreliable number.</p>
+      <p class="note">Doing it properly needs several weeks of continuous AIS for training and a fresh, unused test period. This is listed as optional follow-on research.</p>
+    </div>
+  </div>
+</section>
+
+<section id="anchorage" aria-labelledby="h-an">
+  <div class="sec-head">
+    <div class="eyebrow"><b>04</b> · Outcome C · waiting</div>
+    <h2 id="h-an">Where waiting actually shows up</h2>
+    <p>If ships wait for a berth, they usually do it at an <button class="term" data-term="anchorage">anchorage</button>. Inside the harbour, the anchorages are mostly used by tugs, barges and tankers. Container ships that wait mostly do it offshore, before they cross the entry line, which is why the 2.3-hour transit never shows it.</p>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Vessels at harbour anchorages, hour by hour</h3>
+      <div class="chips" id="anWin" role="group" aria-label="Window"></div>
+      <div class="chips" id="anSer" role="group" aria-label="Vessel categories"></div>
+      <svg class="chart" id="anChart" viewBox="0 0 560 260" role="img" aria-label="Hourly anchorage occupancy by vessel category"></svg>
+      <p class="note">Counts of vessels whose latest AIS state is "anchored" inside the harbour's federal anchorage areas. Container ships use them rarely: at most 2 at once, mostly in mid-December.</p>
+    </div>
+    <div class="card">
+      <h3>Waiting offshore before entering (exploratory)</h3>
+      <svg class="chart" id="offChart" viewBox="0 0 560 260" role="img" aria-label="Share of container arrivals that waited 6 hours or more offshore"></svg>
+      <p class="note">Share of container-ship entries that sat still for 6 hours or more just outside the entry line in the 24 hours before entering. This was explored after the planned analysis, so treat it as a lead, not a finding. Our data box ends a few miles offshore, so the true share is likely higher.</p>
+      <p class="callout">See the voyage "Waited offshore, then a normal transit" on the chart above: 21 hours stopped off the entrance, then the usual 2.3 hours to the berth.</p>
+    </div>
+  </div>
+</section>
+
+<section id="evidence" aria-labelledby="h-ev">
+  <div class="sec-head">
+    <div class="eyebrow"><b>05</b> · What we can claim</div>
+    <h2 id="h-ev">Five kinds of evidence, never mixed up</h2>
+    <p>A container ship's identity and its event times rest on different evidence. Click a rung to see what each level means and where this project stands.</p>
+  </div>
+  <div class="ladder" id="ladder"></div>
+  <div class="cannot" style="margin-top:26px">
+    <div class="card"><h3 style="color:var(--good)">Supported by this work</h3><ul>
+      <li>Reconstructing when ships crossed the entrance, stopped and berthed, each with a stated time window from the pings.</li>
+      <li>Two independent detectors agree on 195 of 200 berth arrivals within 30 minutes; stop locations repeat year to year.</li>
+      <li>Harbour transit is about 2.3 hours and no model predicts it better than the median.</li>
+      <li>Berth dwell is about a day, varies widely by terminal, and must be analysed with censoring in mind.</li>
+    </ul></div>
+    <div class="card"><h3 style="color:var(--bad)">Not claimed</h3><ul>
+      <li>That any reconstructed time is accurate to a stated number of minutes. No port records were available to check.</li>
+      <li>That any ship's identity is fully verified. 0 vessels meet the strict two-source rule.</li>
+      <li>Anything about congestion or its causes.</li>
+      <li>Real-world gains from the project's queue simulation, which is exploratory and runs on invented assumptions.</li>
+    </ul></div>
+  </div>
+</section>
+
+<footer>
+  <div><b>Sources.</b> AIS: <a href="https://coast.noaa.gov/htdata/CMSP/AISDataHandler/2023/">NOAA/BOEM MarineCadastre</a> (public). Vessel types: <a href="https://ndclibrary.sec.usace.army.mil/resource?documentId=5c8077e4-23a6-4cb2-e9a5-86272e6fd2ca">USACE Vessel Entrances &amp; Clearances 2023</a>. Land and berths: NOAA Electronic Navigational Charts. Entry line: 33 CFR 80.165. Aggregate context: <a href="https://data.bts.gov">BTS Port Performance</a>.</div>
+  <div>Built from the saved outputs of the PortPulse NYC v1.0 repository (<span class="mono">scripts/build_html_view.py</span>). Full report: <span class="mono">reports/final_research_report.md</span>.</div>
+</footer>
+</main>
+</div>
+
+<aside id="gloss" aria-label="Glossary" aria-hidden="true">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h3>Glossary</h3><button class="btn" id="glossClose">Close</button></div>
+  <p class="note">Maritime and statistics terms used on this page.</p>
+  <dl id="glossList"></dl>
+</aside>
+<div id="gtip" role="tooltip"></div>
+
+<script>const DATA = /*__DATA__*/null;</script>
+<script>
+"use strict";
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const NS = "http://www.w3.org/2000/svg";
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function el(tag, attrs = {}, parent, text) { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+const fmtH = h => h == null || isNaN(h) ? "—" : (h < 1 ? `${Math.round(h * 60)} min` : `${Math.floor(h)} h ${String(Math.round((h % 1) * 60)).padStart(2, "0")} m`);
+const median = a => { const s = [...a].sort((x, y) => x - y); const n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : NaN; };
+const quant = (a, q) => { const s = [...a].sort((x, y) => x - y); const i = (s.length - 1) * q; const lo = Math.floor(i); return s[lo] + (s[Math.ceil(i)] - s[lo]) * (i - lo); };
+const TERM_NAME = { newark_elizabeth: "Newark–Elizabeth", howland_hook: "Howland Hook", bayonne: "Bayonne", red_hook: "Red Hook" };
+
+/* ---------------- glossary ---------------- */
+const GLOSS = {
+  ais: ["AIS", "Automatic Identification System. A radio transponder that large ships must carry. It broadcasts the ship's position, speed, heading and identity every few seconds. NOAA archives a public, one-minute sample of U.S. coastal AIS."],
+  mmsi: ["MMSI", "Maritime Mobile Service Identity: the 9-digit radio ID a ship's AIS uses. It can change when a ship changes flag, and occasionally two transmitters share one by mistake."],
+  imo: ["IMO number", "A permanent 7-digit number assigned to a ship's hull. It does not change with name or flag, so it is the key used to match AIS to government records."],
+  colregs: ["Entry line (COLREGS line)", "The legal boundary between the open sea and inland waters, defined in 33 CFR 80.165. For New York it runs from Sandy Hook Light to the East Rockaway Inlet breakwater. PortPulse starts the transit clock when a ship crosses it inbound."],
+  anchorage: ["Anchorage", "A designated area where ships may drop anchor, usually to wait for a berth, a pilot, the tide or paperwork. New York's federal anchorages are listed in 33 CFR 110.155."],
+  berth: ["Berth", "The place along a quay where a ship ties up to load and unload. A container terminal has several berths, each served by ship-to-shore cranes."],
+  terminal: ["Container terminal", "A port facility that handles shipping containers: berths, cranes and a container yard. New York's main ones are Port Newark–Elizabeth, Bayonne, Howland Hook (Staten Island) and Red Hook (Brooklyn)."],
+  pilot: ["Harbour pilot", "A local expert who boards each large ship near the entrance and steers it through the channels. Pilotage is compulsory in New York, which keeps speeds and routes very consistent."],
+  knot: ["Knot (kn)", "One nautical mile per hour, about 1.85 km/h."],
+  nm: ["Nautical mile (nm)", "1,852 metres, one minute of latitude. Distances at sea are measured in nautical miles."],
+  dwell: ["Dwell", "Here: the time from a ship's arrival at a berth zone to its departure, as seen in AIS. It is AIS-inferred time alongside, not the terminal's recorded berth time."],
+  censor: ["Censoring", "A stay is censored when the data ends before it does. We know it lasted at least so long, but not how long. Ignoring censored stays makes averages too short."],
+  km: ["Kaplan–Meier", "A standard survival-analysis method that estimates how long things last when some of them are still ongoing (censored). It uses the censored stays as 'at least this long' instead of dropping them."],
+  icst: ["ICST code", "International Classification of Ships by Type. In U.S. government port records, code 310 means container ship and 338 means Ro/Ro container ship."],
+  ec: ["Entrances & Clearances", "U.S. Army Corps of Engineers records of every foreign-trade ship entering or leaving a U.S. port, with its IMO number and ship-type code. Used here to support that a ship is a container ship."],
+  mae: ["MAE", "Mean absolute error: the average size of a prediction's miss, here in hours. Lower is better."],
+  geofence: ["Geofence", "A polygon drawn on the map. PortPulse decides that a ship 'entered', 'anchored' or 'berthed' when its pings move into, and stop inside, these shapes."],
+  prereg: ["Pre-registration", "Writing down the exact data, methods and decision rules before looking at the data. It stops results from being tuned after the fact."],
+  sog: ["Speed over ground", "The ship's speed relative to the seabed, reported in knots by AIS."],
+};
+function initGlossary() {
+  const dl = $("#glossList");
+  for (const [k, [t, d]] of Object.entries(GLOSS)) { const dt = document.createElement("dt"); dt.id = "g-" + k; dt.textContent = t; const dd = document.createElement("dd"); dd.textContent = d; dl.append(dt, dd); }
+  const g = $("#gloss"), b = $("#glossBtn");
+  const setOpen = o => { g.classList.toggle("open", o); g.setAttribute("aria-hidden", !o); b.setAttribute("aria-expanded", o); };
+  b.onclick = () => setOpen(!g.classList.contains("open"));
+  $("#glossClose").onclick = () => setOpen(false);
+  addEventListener("keydown", e => { if (e.key === "Escape") { setOpen(false); hideGtip(); } });
+  const tip = $("#gtip");
+  function show(btn) {
+    const [t, d] = GLOSS[btn.dataset.term] || []; if (!t) return;
+    tip.innerHTML = ""; const b = document.createElement("b"); b.textContent = t; tip.append(b, document.createTextNode(d));
+    tip.style.display = "block"; const r = btn.getBoundingClientRect();
+    const x = Math.min(Math.max(8, r.left), innerWidth - tip.offsetWidth - 8);
+    const y = r.bottom + 8 + tip.offsetHeight > innerHeight ? r.top - tip.offsetHeight - 8 : r.bottom + 8;
+    tip.style.left = x + "px"; tip.style.top = y + "px";
+  }
+  window.hideGtip = () => (tip.style.display = "none");
+  document.addEventListener("mouseover", e => { const t = e.target.closest(".term"); if (t) show(t); else if (!e.target.closest("#gtip")) hideGtip(); });
+  document.addEventListener("focusin", e => { const t = e.target.closest(".term"); t ? show(t) : hideGtip(); });
+  document.addEventListener("click", e => { const t = e.target.closest(".term"); if (t) { e.preventDefault(); show(t); } });
+  addEventListener("scroll", hideGtip, { passive: true });
+}
+
+/* ---------------- chart (map) ---------------- */
+const STATE = [
+  ["OUTSIDE_HARBOR", "At sea", "--muted", "Seaward of the entry line, in the open approaches. The transit clock has not started. Ships may slow down or wait here for a pilot or a berth."],
+  ["HARBOR_TRANSIT", "In harbour, under way", "--track", "Inside the harbour and moving. A harbour pilot is on board, steering through the dredged channels at roughly 6–10 knots."],
+  ["ANCHORAGE_CANDIDATE", "Slowing at an anchorage", "--magenta", "Speed has dropped inside a federal anchorage area. The detector waits for at least 30 minutes and several pings before calling it an anchorage stop."],
+  ["ANCHORAGE_CONFIRMED", "Anchored", "--magenta", "Stopped in a designated anchorage: the ship is waiting, typically for its berth, the tide or a pilot. AIS cannot say which."],
+  ["TERMINAL_APPROACH", "Approaching terminal", "--berth", "In the waters just off a container terminal. Tugs usually help turn and push the ship alongside here."],
+  ["BERTH_CANDIDATE", "Stopping at berth", "--berth", "Stationary inside a berth zone. The arrival only counts once the ship has stayed at least 60 minutes, so a brief stop is not mistaken for a call."],
+  ["BERTH_CONFIRMED", "At the berth", "--berth", "Alongside the quay. The terminal's cranes would now be loading and unloading containers, but AIS only sees that the ship is not moving."],
+  ["DEPARTED", "Departed berth", "--track", "Left the berth, outbound for the entry line and the next port."],
+];
+const EVT = {
+  harbor_entry: ["Crossed the entry line inbound", "The transit clock starts."],
+  anchorage_start: ["Anchored inside the harbour", "Waiting at a federal anchorage."],
+  anchorage_end: ["Weighed anchor", "Moving again towards the terminal."],
+  terminal_arrival: ["Arrived at the berth", "The transit clock stops; the dwell clock starts."],
+  berth_departure: ["Left the berth", "The dwell clock stops."],
+  harbor_exit: ["Crossed the entry line outbound", "The voyage leaves the harbour."],
+};
+const PLACES = [
+  ["SANDY HOOK", -74.005, 40.445, 0], ["LOWER BAY", -74.055, 40.53, 1], ["UPPER BAY", -74.05, 40.672, 1], ["NEWARK BAY", -74.142, 40.672, 1],
+  ["KILL VAN KULL", -74.11, 40.6455, 2], ["VERRAZZANO NARROWS", -74.04, 40.605, 2], ["STATEN ISLAND", -74.15, 40.592, 0], ["BROOKLYN", -73.955, 40.655, 0],
+  ["MANHATTAN", -73.972, 40.765, 0], ["NOAA CHART COVERAGE (LAND)", -74.10, 40.731, 3], ["ATLANTIC OCEAN", -73.78, 40.38, 1], ["RARITAN BAY", -74.215, 40.485, 1], ["ROCKAWAY", -73.82, 40.585, 0], ["AMBROSE CHANNEL", -73.93, 40.505, 2],
+];
+const M = { s: 1, ox: 0, oy: 0, w: 0, h: 0, layers: { traffic: true, zones: true, labels: true }, follow: false, hover: null };
+const [X0, Y0, X1, Y1] = DATA.bbox, KX = Math.cos(40.55 * Math.PI / 180);
+const wx = lon => (lon - X0) * KX, wy = lat => (Y1 - lat);
+const toScreen = (lon, lat) => [wx(lon) * M.s + M.ox, wy(lat) * M.s + M.oy];
+const canvas = $("#map"), ctx = canvas.getContext("2d");
+let paths = null, densImg = null;
+
+function buildPaths() {
+  const ring = (p, r) => { r.forEach(([x, y], i) => i ? p.lineTo(wx(x), wy(y)) : p.moveTo(wx(x), wy(y))); p.closePath(); };
+  const land = new Path2D(); DATA.land.forEach(r => ring(land, r));
+  const zone = z => { const p = new Path2D(); z.rings.forEach(r => ring(p, r)); return { ...z, path: p }; };
+  paths = { land, harbor: DATA.zones.harbor.map(zone), anch: DATA.zones.anchorage.map(zone), berth: DATA.zones.terminal_berth.map(zone), appr: DATA.zones.terminal_approach.map(zone) };
+}
+function buildDensity() {
+  const d = DATA.density, bin = atob(d.b64), img = new ImageData(d.w, d.h), c = css("--track");
+  const t = document.createElement("canvas").getContext("2d"); t.fillStyle = c; t.fillRect(0, 0, 1, 1); const [r, g, b] = t.getImageData(0, 0, 1, 1).data;
+  for (let i = 0; i < bin.length; i++) { const v = bin.charCodeAt(i) / 255; img.data.set([r, g, b, v > 0 ? Math.round(40 + 215 * Math.pow(v, 0.85)) : 0], i * 4); }
+  const oc = document.createElement("canvas"); oc.width = d.w; oc.height = d.h; oc.getContext("2d").putImageData(img, 0, 0); densImg = oc;
+}
+function fitView(lon0, lat0, lon1, lat1) {
+  const ww = wx(lon1) - wx(lon0), wh = wy(lat0) - wy(lat1);
+  M.s = Math.min(M.w / ww, M.h / wh) * 0.94;
+  M.ox = (M.w - ww * M.s) / 2 - wx(lon0) * M.s; M.oy = (M.h - wh * M.s) / 2 - wy(lat1) * M.s;
+}
+function resize() {
+  const r = canvas.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+  const first = !M.w; const cx = M.w ? (M.w / 2 - M.ox) / M.s : 0, cy = M.h ? (M.h / 2 - M.oy) / M.s : 0;
+  M.w = r.width; M.h = r.height; canvas.width = r.width * dpr; canvas.height = r.height * dpr;
+  if (first) fitView(-74.30, 40.40, -73.70, 40.74); else { M.ox = M.w / 2 - cx * M.s; M.oy = M.h / 2 - cy * M.s; }
+  draw();
+}
+function draw() {
+  const dpr = devicePixelRatio || 1;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, M.w, M.h);
+  ctx.fillStyle = css("--paper"); ctx.fillRect(0, 0, M.w, M.h);
+  const S = (lw) => lw / M.s;
+  ctx.save(); ctx.translate(M.ox, M.oy); ctx.scale(M.s, M.s);
+  if (M.layers.traffic && densImg) { ctx.imageSmoothingEnabled = true; ctx.globalAlpha = .9; ctx.drawImage(densImg, 0, 0, (X1 - X0) * KX, Y1 - Y0); ctx.globalAlpha = 1; }
+  ctx.fillStyle = css("--land"); ctx.globalAlpha = .75; ctx.fill(paths.land, "evenodd"); ctx.strokeStyle = css("--muted"); ctx.globalAlpha = .4; ctx.lineWidth = S(.6); ctx.stroke(paths.land); ctx.globalAlpha = 1;
+  // edge of the NOAA chart cells that supply the land outline
+  ctx.setLineDash([S(2), S(4)]); ctx.strokeStyle = css("--muted"); ctx.lineWidth = S(.8); ctx.strokeRect(wx(-74.25), wy(40.725), wx(-73.95) - wx(-74.25), wy(40.575) - wy(40.725)); ctx.setLineDash([]);
+  if (M.layers.zones) {
+    ctx.setLineDash([S(5), S(4)]); ctx.strokeStyle = css("--muted"); ctx.lineWidth = S(1); paths.harbor.forEach(z => ctx.stroke(z.path)); ctx.setLineDash([]);
+    const mag = css("--magenta"), ber = css("--berth");
+    paths.anch.forEach(z => { ctx.fillStyle = mag; ctx.globalAlpha = M.hover === z ? .28 : .1; ctx.fill(z.path); ctx.globalAlpha = .8; ctx.strokeStyle = mag; ctx.lineWidth = S(1.3); ctx.stroke(z.path); });
+    paths.appr.forEach(z => { ctx.fillStyle = ber; ctx.globalAlpha = M.hover === z ? .2 : .06; ctx.fill(z.path); });
+    paths.berth.forEach(z => { ctx.fillStyle = ber; ctx.globalAlpha = M.hover === z ? 1 : .8; ctx.fill(z.path); });
+    ctx.globalAlpha = 1;
+    // entry line
+    const [a, b] = DATA.entry_line; ctx.strokeStyle = mag; ctx.lineWidth = S(3.2); ctx.setLineDash([S(10), S(6)]);
+    ctx.beginPath(); ctx.moveTo(wx(a[0]), wy(a[1])); ctx.lineTo(wx(b[0]), wy(b[1])); ctx.stroke(); ctx.setLineDash([]);
+  }
+  drawTrack();
+  ctx.restore();
+  // screen-space labels
+  if (M.layers.labels) {
+    ctx.textAlign = "center";
+    for (const [n, lon, lat, kind] of PLACES) {
+      const [x, y] = toScreen(lon, lat); if (x < -60 || y < -20 || x > M.w + 60 || y > M.h + 20) continue;
+      ctx.font = kind === 0 ? `600 11px ${css("--mono")}` : kind === 3 ? `500 9px ${css("--mono")}` : `italic 500 ${kind === 1 ? 13 : 10.5}px ${css("--body")}`;
+      ctx.fillStyle = kind === 0 || kind === 3 ? css("--muted") : css("--track"); ctx.globalAlpha = kind === 3 ? .7 : kind === 0 ? .9 : .85;
+      ctx.fillText(kind === 1 ? n.split("").join(" ") : n, x, y);
+    }
+    ctx.globalAlpha = 1;
+    if (M.layers.zones) { const [a, b] = DATA.entry_line, [x, y] = toScreen((a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+      ctx.save(); ctx.translate(x, y); ctx.rotate(Math.atan2(toScreen(...b)[1] - toScreen(...a)[1], toScreen(...b)[0] - toScreen(...a)[0]) + Math.PI);
+      ctx.font = `600 11px ${css("--mono")}`; ctx.fillStyle = css("--magenta"); ctx.fillText("ENTRY LINE · CLOCK STARTS", 0, -9); ctx.restore(); }
+  }
+  // scale bar: 1 nm = 1/60 degree latitude
+  const nmPx = M.s / 60, target = 90; let nm = 1; for (const c of [0.5, 1, 2, 5, 10]) if (c * nmPx <= target) nm = c;
+  $("#scalebar div").style.width = (nm * nmPx) + "px"; $("#scalebar span").textContent = nm + " nm";
+}
+
+/* ---------------- voyages ---------------- */
+const J = { i: 0, t: 0, playing: false, speed: 2 };
+const jour = () => DATA.journeys[J.i];
+function posAt(j, t) {
+  const p = j.points; if (t <= p[0][0]) return { k: 0, x: p[0][1], y: p[0][2], sog: p[0][3], st: p[0][4] };
+  let lo = 0, hi = p.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (p[m][0] <= t) lo = m; else hi = m; }
+  const a = p[lo], b = p[hi], f = b[0] > a[0] ? Math.min(1, Math.max(0, (t - a[0]) / (b[0] - a[0]))) : 0;
+  return { k: lo, x: a[1] + (b[1] - a[1]) * f, y: a[2] + (b[2] - a[2]) * f, sog: a[3], st: a[4], hx: b[1] - a[1], hy: b[2] - a[2] };
+}
+function drawTrack() {
+  const j = jour(), p = j.points, S = lw => lw / M.s, pos = posAt(j, J.t);
+  ctx.lineJoin = "round"; ctx.lineCap = "round";
+  ctx.strokeStyle = css("--ink"); ctx.globalAlpha = .28; ctx.lineWidth = S(1.4); ctx.beginPath();
+  p.forEach((q, i) => i ? ctx.lineTo(wx(q[1]), wy(q[2])) : ctx.moveTo(wx(q[1]), wy(q[2]))); ctx.stroke(); ctx.globalAlpha = 1;
+  ctx.strokeStyle = css("--ink"); ctx.lineWidth = S(2.6); ctx.beginPath();
+  for (let i = 0; i <= pos.k; i++) i ? ctx.lineTo(wx(p[i][1]), wy(p[i][2])) : ctx.moveTo(wx(p[i][1]), wy(p[i][2]));
+  ctx.lineTo(wx(pos.x), wy(pos.y)); ctx.stroke();
+  // events
+  for (const e of j.events) {
+    const q = posAt(j, e.t), past = e.t <= J.t;
+    ctx.beginPath(); ctx.arc(wx(q.x), wy(q.y), S(past ? 5 : 4), 0, Math.PI * 2);
+    ctx.fillStyle = past ? css("--magenta") : css("--panel"); ctx.fill(); ctx.strokeStyle = css("--magenta"); ctx.lineWidth = S(1.6); ctx.stroke();
+  }
+  // ship
+  let ang = Math.atan2(-(pos.hy || 0), (pos.hx || 0) * KX); if (!pos.hx && !pos.hy) ang = 0;
+  ctx.save(); ctx.translate(wx(pos.x), wy(pos.y)); ctx.rotate(ang);
+  ctx.beginPath(); ctx.moveTo(S(11), 0); ctx.lineTo(S(-7), S(6)); ctx.lineTo(S(-4), 0); ctx.lineTo(S(-7), S(-6)); ctx.closePath();
+  ctx.fillStyle = css("--magenta"); ctx.fill(); ctx.strokeStyle = css("--paper"); ctx.lineWidth = S(1.5); ctx.stroke(); ctx.restore();
+  ctx.beginPath(); ctx.arc(wx(pos.x), wy(pos.y), S(16), 0, Math.PI * 2); ctx.strokeStyle = css("--magenta"); ctx.globalAlpha = .35; ctx.lineWidth = S(1.2); ctx.stroke(); ctx.globalAlpha = 1;
+}
+function clockAt(j, t) { const d = new Date(new Date(j.start_utc).getTime() + t * 60000); return d.toISOString().slice(5, 16).replace("T", "  ").replace("-", "/"); }
+function updateConsole() {
+  const j = jour(), pos = posAt(j, J.t), st = STATE[pos.st] || STATE[0];
+  const ent = j.events.find(e => e.type === "harbor_entry"), arr = j.events.find(e => e.type === "terminal_arrival"), dep = j.events.find(e => e.type === "berth_departure");
+  $("#rClock").textContent = clockAt(j, J.t);
+  $("#rSpeed").textContent = pos.sog == null ? "—" : `${pos.sog.toFixed(1)} kn`;
+  const sinceEnd = arr && J.t > arr.t ? arr.t : J.t;
+  $("#rSince").textContent = ent && J.t >= ent.t ? fmtH((sinceEnd - ent.t) / 60) + (arr && J.t > arr.t ? " ✓" : "") : "clock not started";
+  $("#rDwell").textContent = arr && J.t >= arr.t ? fmtH(((dep && J.t > dep.t ? dep.t : J.t) - arr.t) / 60) + (dep && J.t > dep.t ? " ✓" : "") : "—";
+  const chip = $("#rState"); chip.textContent = st[1]; chip.style.setProperty("--sc", css(st[2]));
+  const ex = $("#rExplain"); ex.textContent = st[3]; ex.style.setProperty("--sc", css(st[2]));
+  $("#rT").textContent = `${Math.round(J.t / 60)} h / ${Math.round(j.points.at(-1)[0] / 60)} h`;
+  $$("#events button").forEach(b => b.classList.toggle("past", +b.dataset.t <= J.t));
+  drawStrip();
+  if (M.follow) { const [x, y] = toScreen(pos.x, pos.y); M.ox += M.w / 2 - x; M.oy += M.h / 2 - y; }
+  draw();
+}
+function drawStrip() {
+  const svg = $("#strip"), j = jour(), W = svg.clientWidth || 340, H = 64, T = j.points.at(-1)[0];
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = "";
+  const x = t => 4 + (W - 8) * t / T; const p = j.points;
+  let s0 = 0;
+  for (let i = 1; i <= p.length; i++) if (i === p.length || p[i][4] !== p[s0][4]) {
+    el("rect", { x: x(p[s0][0]), y: 22, width: Math.max(1, x(i < p.length ? p[i][0] : T) - x(p[s0][0])), height: 14, fill: css(STATE[p[s0][4]][2]), opacity: .85 }, svg); s0 = i;
+  }
+  for (const e of j.events) { el("line", { x1: x(e.t), x2: x(e.t), y1: 16, y2: 42, stroke: css("--ink"), "stroke-width": 1.5 }, svg); }
+  const ent = j.events.find(e => e.type === "harbor_entry"), arr = j.events.find(e => e.type === "terminal_arrival"), dep = j.events.find(e => e.type === "berth_departure");
+  if (ent && arr) { el("line", { x1: x(ent.t), x2: x(arr.t), y1: 50, y2: 50, stroke: css("--magenta"), "stroke-width": 2 }, svg); el("text", { x: x(ent.t), y: 61, "font-size": 10, fill: css("--magenta"), "font-family": css("--mono") }, svg, `transit ${j.elapsed_h} h`); }
+  if (arr && dep) { el("line", { x1: x(arr.t), x2: x(dep.t), y1: 10, y2: 10, stroke: css("--berth"), "stroke-width": 2 }, svg); el("text", { x: x(arr.t) + 3, y: 8, "font-size": 10, fill: css("--berth"), "font-family": css("--mono") }, svg, `dwell ${j.dwell_h} h`); }
+  el("line", { x1: x(J.t), x2: x(J.t), y1: 2, y2: 46, stroke: css("--ink"), "stroke-width": 2 }, svg);
+  el("circle", { cx: x(J.t), cy: 29, r: 5, fill: css("--paper"), stroke: css("--ink"), "stroke-width": 2 }, svg);
+}
+function selectJourney(i) {
+  J.i = i; const j = jour();
+  $$("#jtabs .jtab").forEach((b, k) => b.setAttribute("aria-selected", k === i));
+  $("#jblurb").textContent = j.blurb;
+  const ent = j.events.find(e => e.type === "harbor_entry"); J.t = ent ? Math.max(0, ent.t - 90) : 0;
+  const ul = $("#events"); ul.innerHTML = "";
+  for (const e of j.events) {
+    const li = document.createElement("li"), b = document.createElement("button"); b.dataset.t = e.t;
+    const [title, why] = EVT[e.type] || [e.type, ""];
+    const w = Math.max(0, e.hi - e.lo), late = e.avail - e.t;
+    b.innerHTML = `<span class="et"></span><span class="em"></span>`;
+    b.querySelector(".et").textContent = title;
+    b.querySelector(".em").textContent = `${e.utc} · window ${w.toFixed(1)} min${late > 5 ? ` · confirmed ${Math.round(late)} min later` : ""} — ${why}`;
+    b.onclick = () => { J.t = e.t + 0.01; setPlaying(false); updateConsole(); };
+    li.append(b); ul.append(li);
+  }
+  updateConsole();
+}
+function setPlaying(p) { J.playing = p; const b = $("#play"); b.textContent = p ? "Pause" : "Play"; b.setAttribute("aria-pressed", p); if (p) { last = performance.now(); requestAnimationFrame(tick); } }
+let last = 0;
+function tick(now) {
+  if (!J.playing) return; const dt = (now - last) / 1000; last = now; const T = jour().points.at(-1)[0];
+  // slow down while inside the harbour transit so the 2-hour run is visible
+  const st = posAt(jour(), J.t).st, slow = (st === 1 || st === 4 || st === 2) ? 0.2 : 1;
+  J.t += dt * J.speed * 60 * slow; if (J.t >= T) { J.t = T; setPlaying(false); }
+  updateConsole(); if (J.playing) requestAnimationFrame(tick);
+}
+function initMap() {
+  buildPaths(); buildDensity();
+  const tabs = $("#jtabs");
+  DATA.journeys.forEach((j, i) => { const b = document.createElement("button"); b.className = "jtab"; b.setAttribute("role", "tab"); b.innerHTML = `<b>Voyage ${i + 1} · ${TERM_NAME[j.terminal] || j.terminal}</b>`; b.append(j.title); b.onclick = () => { setPlaying(false); selectJourney(i); }; tabs.append(b); });
+  $$(".maptools [data-layer]").forEach(b => b.onclick = () => { const k = b.dataset.layer; M.layers[k] = !M.layers[k]; b.setAttribute("aria-pressed", M.layers[k]); draw(); });
+  $$(".maptools [data-view]").forEach(b => b.onclick = () => {
+    const v = b.dataset.view;
+    if (v === "follow") { M.follow = !M.follow; b.setAttribute("aria-pressed", M.follow); if (M.follow) { const s0 = M.s; M.s = Math.max(M.s, 6000); M.ox = M.w / 2 - (M.w / 2 - M.ox) * M.s / s0; M.oy = M.h / 2 - (M.h / 2 - M.oy) * M.s / s0; } updateConsole(); return; }
+    M.follow = false; $(".maptools [data-view=follow]").setAttribute("aria-pressed", false);
+    if (v === "all") fitView(-74.30, 40.40, -73.70, 40.74); else fitView(-74.22, 40.585, -73.98, 40.715); draw();
+  });
+  const zoom = (f, cx = M.w / 2, cy = M.h / 2) => { M.ox = cx - (cx - M.ox) * f; M.oy = cy - (cy - M.oy) * f; M.s *= f; draw(); };
+  $("#zin").onclick = () => zoom(1.4); $("#zout").onclick = () => zoom(1 / 1.4);
+  canvas.addEventListener("wheel", e => { if (!(e.ctrlKey || e.metaKey)) return; e.preventDefault(); const r = canvas.getBoundingClientRect(); zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+  canvas.addEventListener("dblclick", e => { const r = canvas.getBoundingClientRect(); zoom(1.6, e.clientX - r.left, e.clientY - r.top); });
+  let drag = null;
+  canvas.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY, ox: M.ox, oy: M.oy }; canvas.setPointerCapture(e.pointerId); canvas.classList.add("drag"); });
+  canvas.addEventListener("pointerup", () => { drag = null; canvas.classList.remove("drag"); });
+  canvas.addEventListener("pointermove", e => {
+    const r = canvas.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+    if (drag) { M.ox = drag.ox + e.clientX - drag.x; M.oy = drag.oy + e.clientY - drag.y; M.follow = false; $(".maptools [data-view=follow]").setAttribute("aria-pressed", false); draw(); return; }
+    if (!M.layers.zones) return hideTip();
+    const dpr = devicePixelRatio || 1; ctx.setTransform(dpr * M.s, 0, 0, dpr * M.s, dpr * M.ox, dpr * M.oy);
+    const hit = [...paths.berth, ...paths.anch, ...paths.appr].find(z => ctx.isPointInPath(z.path, px * dpr, py * dpr));
+    if (hit !== M.hover) { M.hover = hit || null; draw(); }
+    if (hit) showTip(hit, px, py); else hideTip();
+  });
+  canvas.addEventListener("pointerleave", () => { hideTip(); if (M.hover) { M.hover = null; draw(); } });
+  $("#play").onclick = () => setPlaying(!J.playing);
+  $("#speed").onchange = e => (J.speed = +e.target.value);
+  $("#strip").addEventListener("click", e => { const r = e.currentTarget.getBoundingClientRect(); J.t = Math.max(0, (e.clientX - r.left - 4) / (r.width - 8)) * jour().points.at(-1)[0]; setPlaying(false); updateConsole(); });
+  new ResizeObserver(() => { resize(); drawStrip(); }).observe($("#mapwrap"));
+  selectJourney(0); resize();
+  if (!reduceMotion) setTimeout(() => setPlaying(true), 700);
+}
+function showTip(z, x, y) {
+  const tip = $("#tip"); let t, d;
+  if (DATA.zones.anchorage.some(a => a.name === z.name)) { t = `Anchorage ${z.name.replace("anchorage_", "")}`; d = "A federal anchorage (33 CFR 110.155) where ships wait. Container ships rarely use these: 4 of 257 visits in 2023."; }
+  else if (z.name.startsWith("berth_")) { t = `${z.label}: berth zone`; d = z.terminal === "other_0QFR" ? "A ship-repair facility, not a container terminal. Kept separate." : "A 250 m zone around charted berths. A ship stationary here for 60+ minutes counts as arrived; the transit clock stops."; }
+  else { t = `${z.label}: approach`; d = "The water just off the terminal, where tugs help the ship turn and come alongside."; }
+  tip.innerHTML = ""; const b = document.createElement("b"); b.textContent = t; tip.append(b, document.createTextNode(d));
+  tip.style.display = "block"; tip.style.left = Math.min(x + 14, M.w - tip.offsetWidth - 8) + "px"; tip.style.top = Math.min(y + 14, M.h - tip.offsetHeight - 8) + "px";
+}
+function hideTip() { $("#tip").style.display = "none"; }
+
+/* ---------------- pipeline ---------------- */
+const STEPS = [
+  ["Raw pings", "Collect the AIS archive",
+    ["Each large ship's transponder broadcasts position, speed, heading and identity every 2–10 seconds when moving.", "NOAA's MarineCadastre publishes a one-minute sample for all U.S. waters: about 8.5 million rows per day.", "PortPulse keeps the box around New York Harbor: about 255,000 rows per day."],
+    "Files are not always clean. One 2023 daily file contained a ship name with a stray quote mark that broke the standard reader; the pipeline now re-reads such files and counts any rejected rows."],
+  ["Clean", "Flag bad data, never hide it",
+    ["Ten checks flag impossible jumps, duplicates, out-of-order timestamps and 'not available' codes (speed 102.3 means unknown).", "Gaps over 30 minutes are marked so a ship isn't assumed stationary when it simply wasn't heard.", "Flagged rows are counted by reason; nothing is silently deleted."],
+    "In June 2023 one radio ID jumped 560–870 knots between pings: two different transmitters were sharing the same MMSI, one at a Staten Island berth and one 50 km offshore. That produced a fake 18-second 'voyage'."],
+  ["Identify", "Which ships are container ships?",
+    ["AIS carries a self-declared ship type (70–79 means 'cargo', which includes bulk carriers and car carriers).", "PortPulse matches the ship's broadcast IMO number to the U.S. Army Corps of Engineers' Entrances & Clearances records, where ICST code 310 means container ship.", "This supports the ship's type only; a fully verified identity needs independent registry evidence, and 0 ships have it."],
+    "The self-declared rule and the government list agree on 215 voyages, but the self-declared rule also admitted 27 voyages by bulk or Ro/Ro ships."],
+  ["Zones", "Draw the rules on the chart",
+    ["Entry line from federal regulation (33 CFR 80.165): Sandy Hook to East Rockaway Inlet.", "13 federal anchorages (33 CFR 110.155) where ships wait.", "14 berth zones: 250 m around berths charted on NOAA Electronic Navigational Charts.", "Zone versions are frozen and checksummed; any change becomes a new version."],
+    "Earlier zone versions used small circles that split one long berth stay into several short ones. Version 0.4 fixed that and is used for every result here."],
+  ["Events", "Turn movements into a timeline",
+    ["A state machine walks each ship's pings: at sea → in harbour → (anchored) → approaching → at berth → departed.", "Every event gets an earliest and latest possible time from the pings either side; at one-minute sampling the window is about a minute wide.", "A berth arrival only counts after 60 minutes stationary, so the arrival becomes known an hour after it happened. Predictions may only use what was known at the time."],
+    "Two independent detectors (zone-based and stop-clustering) agree on 195 of 200 first berth arrivals within 30 minutes. That shows consistency, not accuracy: both read the same AIS."],
+  ["Outcomes", "Measure, predict, describe",
+    ["Transit: entry line to berth arrival. Tight (about 2.3 h) and not predictable beyond the median.", "Dwell: berth arrival to departure, analysed with censoring (stays still running when data ends).", "Waiting: anchorage occupancy inside the harbour and stops offshore before entry."],
+    "Every test was written down before downloading its data, and each held-out period was scored only once."],
+];
+function initSteps() {
+  const box = $("#steps");
+  STEPS.forEach((s, i) => { const b = document.createElement("button"); b.className = "step"; b.setAttribute("role", "tab"); b.innerHTML = `<span class="n">0${i + 1}</span><span class="t"></span>`; b.querySelector(".t").textContent = s[0]; b.onclick = () => selectStep(i); box.append(b); });
+  selectStep(0);
+}
+let curStep = 0;
+function selectStep(i) {
+  curStep = i;
+  $$("#steps .step").forEach((b, k) => b.setAttribute("aria-selected", k === i));
+  const [, title, items, pit] = STEPS[i], d = $("#stepdetail"); d.innerHTML = "";
+  const a = document.createElement("div"); a.style.display = "grid"; a.style.gap = "12px";
+  const h = document.createElement("h3"); h.textContent = title; const ul = document.createElement("ul");
+  items.forEach(t => { const li = document.createElement("li"); li.textContent = t; ul.append(li); }); a.append(h, ul);
+  const p = document.createElement("div"); p.className = "pitfall"; p.innerHTML = `<b>${i === 4 || i === 5 ? "Good to know" : "What can go wrong"}</b><br>`; p.append(pit);
+  d.append(a, p);
+}
+
+/* ---------------- charts ---------------- */
+function hist(svg, vals, { bins, max, color, unit, label }) {
+  svg.innerHTML = ""; const W = 560, H = 250, L = 38, B = 32, T = 14, w = (W - L - 8) / bins, step = max / bins;
+  const counts = Array(bins).fill(0); vals.forEach(v => counts[Math.min(bins - 1, Math.floor(v / step))]++);
+  const top = Math.max(...counts, 1), y = c => H - B - (H - B - T) * c / top;
+  for (let k = 0; k <= 4; k++) { const c = Math.round(top * k / 4); el("line", { x1: L, x2: W - 8, y1: y(c), y2: y(c), class: "ax", "stroke-dasharray": k ? "2 3" : "" }, svg); el("text", { x: L - 6, y: y(c) + 4, "text-anchor": "end" }, svg, c); }
+  counts.forEach((c, i) => { const r = el("rect", { x: L + i * w + 1, y: y(c), width: Math.max(1, w - 2), height: H - B - y(c), fill: color, rx: 1 }, svg); el("title", {}, r, `${(i * step).toFixed(1)}–${((i + 1) * step).toFixed(1)} ${unit}: ${c} ${label}`); });
+  for (let k = 0; k <= 4; k++) { const v = max * k / 4; el("text", { x: L + (W - L - 8) * k / 4, y: H - B + 16, "text-anchor": "middle" }, svg, `${+v.toFixed(1)}`); }
+  el("text", { x: W - 8, y: H - 4, "text-anchor": "end" }, svg, unit);
+  if (vals.length) { const m = median(vals), x = L + (W - L - 8) * Math.min(m, max) / max; el("line", { x1: x, x2: x, y1: T - 4, y2: H - B, stroke: css("--magenta"), "stroke-width": 2, "stroke-dasharray": "5 3" }, svg); el("text", { x: x + 5, y: T + 6, style: `fill:${css("--magenta")};font-weight:500` }, svg, `median ${m.toFixed(2)} ${unit}`); }
+}
+function statBlock(box, items) { box.innerHTML = ""; for (const [v, l] of items) { const d = document.createElement("div"); d.className = "stat"; d.innerHTML = `<div class="v num"></div><div class="l"></div>`; d.querySelector(".v").textContent = v; d.querySelector(".l").textContent = l; box.append(d); } }
+function chipRow(box, opts, onPick, initial) {
+  box.innerHTML = ""; opts.forEach(([k, label]) => { const b = document.createElement("button"); b.className = "chip"; b.textContent = label; b.dataset.k = k; b.setAttribute("aria-pressed", k === initial); b.onclick = () => { $$(".chip", box).forEach(c => c.setAttribute("aria-pressed", c === b)); onPick(k); }; box.append(b); });
+}
+function initTransit() {
+  const s = DATA.stats.transit;
+  const term = ["all", ...Object.keys(TERM_NAME)];
+  const render = k => { const v = s.values.filter((_, i) => k === "all" || s.terminal[i] === k);
+    hist($("#trHist"), v, { bins: 32, max: 8, color: css("--track"), unit: "h", label: "voyages" });
+    statBlock($("#trStats"), [[median(v).toFixed(2) + " h", "median"], [`${quant(v, .25).toFixed(2)}–${quant(v, .75).toFixed(2)}`, "middle half (h)"], [v.length, "voyages"], [v.filter(x => x > 3).length, "over 3 hours"]]); };
+  chipRow($("#trChips"), term.map(k => [k, k === "all" ? "All terminals" : TERM_NAME[k]]), render, "all"); render("all");
+  $("#trAnch").textContent = s.anchored; $("#trGov").textContent = s.gov_visits; $("#trUnc").textContent = s.uncert_min.toFixed(1);
+  const svg = $("#trTerm"); svg.innerHTML = ""; const bt = s.by_terminal, keys = Object.keys(bt).sort((a, b) => bt[b] - bt[a]), max = 3;
+  keys.forEach((k, i) => { const y = 8 + i * 32, w = 360 * bt[k] / max;
+    el("text", { x: 0, y: y + 15, style: `fill:${css("--ink")}` }, svg, TERM_NAME[k]);
+    el("rect", { x: 130, y, width: w, height: 20, fill: css("--track"), rx: 2 }, svg);
+    el("text", { x: 136 + w, y: y + 15 }, svg, `${bt[k].toFixed(2)} h · ${s.visits_by_terminal[k]} voyages`); });
+  // model chart
+  const m = DATA.stats.models, ci = Object.fromEntries(m.mae_ci.map(([q, lo, hi]) => [q.slice(4, -1), [lo, hi]]));
+  const names = { A_global_median: "Median (baseline)", B_length_band_median: "Median by ship length", C_ridge: "Ridge regression", D_hist_gradient_boosting: "Gradient boosting", E_lightgbm: "LightGBM" };
+  const ms = $("#mdl"); ms.innerHTML = ""; const W = 760, L = 190, R = 150, xmax = 0.6, x = v => L + (W - L - R) * v / xmax;
+  for (let k = 0; k <= 6; k++) { const v = k / 10; el("line", { x1: x(v), x2: x(v), y1: 10, y2: 196, class: "ax", "stroke-dasharray": "2 3" }, ms); el("text", { x: x(v), y: 214, "text-anchor": "middle" }, ms, v.toFixed(1)); }
+  el("text", { x: W - R, y: 228, "text-anchor": "end" }, ms, "average error on the test week (hours)");
+  const base = m.metrics.find(r => r.model === "A_global_median").mae;
+  el("line", { x1: x(base), x2: x(base), y1: 10, y2: 196, stroke: css("--magenta"), "stroke-width": 1.5 }, ms);
+  m.metrics.forEach((r, i) => { const y = 30 + i * 36, [lo, hi] = ci[r.model], isA = r.model === "A_global_median", worse = (m.decision[r.model] || {}).ci?.[0] > 0;
+    el("text", { x: 0, y: y + 4, style: `fill:${css("--ink")};font-weight:${isA ? 600 : 400}` }, ms, names[r.model]);
+    el("line", { x1: x(lo), x2: x(hi), y1: y, y2: y, stroke: css(isA ? "--magenta" : "--muted"), "stroke-width": 3, "stroke-linecap": "round" }, ms);
+    el("circle", { cx: x(r.mae), cy: y, r: 7, fill: css(isA ? "--magenta" : worse ? "--bad" : "--ink") }, ms);
+    el("text", { x: x(hi) + 10, y: y + 4 }, ms, `${r.mae.toFixed(3)} h${isA ? " · baseline" : worse ? " · clearly worse" : " · not better"}`); });
+  $("#lkDiff").textContent = DATA.stats.leakage.differ; $("#lkN").textContent = DATA.stats.leakage.compared.toLocaleString();
+}
+function kmMedian(times, events) {
+  const idx = times.map((t, i) => i).sort((a, b) => times[a] - times[b]); let s = 1, n = times.length;
+  for (let k = 0; k < idx.length;) { const t = times[idx[k]]; let d = 0, c = 0; while (k < idx.length && times[idx[k]] === t) { events[idx[k]] ? d++ : c++; k++; } if (d) { s *= 1 - d / n; if (s <= 0.5) return t; } n -= d + c; }
+  return null;
+}
+function initDwell() {
+  const s = DATA.stats.dwell;
+  const render = k => { const v = s.values.filter((_, i) => k === "all" || s.terminal[i] === k);
+    hist($("#dwHist"), v, { bins: 24, max: 120, color: css("--berth"), unit: "h", label: "stays" });
+    statBlock($("#dwStats"), [[median(v).toFixed(1) + " h", "median"], [`${quant(v, .25).toFixed(0)}–${quant(v, .75).toFixed(0)}`, "middle half (h)"], [v.length, "stays"], [v.filter(x => x > 48).length, "over 48 hours"]]); };
+  chipRow($("#dwChips"), ["all", ...Object.keys(TERM_NAME)].map(k => [k, k === "all" ? "All terminals" : TERM_NAME[k]]), render, "all"); render("all");
+  // censoring lab
+  const A = s.arr_h, D = s.values, n = A.length, Tmax = Math.max(...A.map((a, i) => a + D[i]));
+  const cut = $("#cut"); cut.max = Math.ceil(Tmax / 6) * 6;
+  const order = A.map((_, i) => i).sort((a, b) => A[a] - A[b]);
+  const renderCut = () => {
+    const W = +cut.value, base = Date.UTC(2023, 10, 29);
+    $("#cutLbl").textContent = new Date(base + W * 3600e3).toISOString().slice(0, 16).replace("T", " ") + " UTC";
+    const seen = order.filter(i => A[i] < W), done = seen.filter(i => A[i] + D[i] <= W);
+    const naive = median(done.map(i => D[i])), km = kmMedian(seen.map(i => Math.min(D[i], W - A[i])), seen.map(i => A[i] + D[i] <= W)), truth = median(seen.map(i => D[i]));
+    statBlock($("#cutStats"), [[isNaN(naive) ? "—" : naive.toFixed(1) + " h", "naive median (finished only)"], [km == null ? "not yet" : km.toFixed(1) + " h", "Kaplan–Meier median"], [isNaN(truth) ? "—" : truth.toFixed(1) + " h", "true median (known later)"], [`${seen.length - done.length}/${seen.length}`, "stays cut off"]]);
+    const g = $("#gantt"); g.innerHTML = ""; const GW = 560, GH = 220, x = t => 6 + (GW - 12) * t / cut.max, rh = (GH - 24) / n;
+    order.forEach((i, r) => { const y = 4 + r * rh, a = A[i], e = a + D[i];
+      if (a >= W) { el("rect", { x: x(a), y, width: Math.max(1, x(e) - x(a)), height: Math.max(1, rh - .4), fill: css("--muted"), opacity: .25 }, g); return; }
+      const cens = e > W; el("rect", { x: x(a), y, width: Math.max(1, x(Math.min(e, W)) - x(a)), height: Math.max(1, rh - .4), fill: css(cens ? "--magenta" : "--track"), opacity: .9 }, g);
+      if (cens) el("rect", { x: x(W), y, width: Math.max(0, x(e) - x(W)), height: Math.max(1, rh - .4), fill: css("--magenta"), opacity: .18 }, g); });
+    el("line", { x1: x(W), x2: x(W), y1: 0, y2: GH - 18, stroke: css("--ink"), "stroke-width": 2 }, g);
+    el("text", { x: x(W) + 4, y: GH - 6 }, g, "data ends");
+    el("text", { x: 6, y: GH - 6 }, g, "29 Nov");
+  };
+  cut.oninput = renderCut; renderCut();
+  // KM vs naive
+  const km = s.km, wins = Object.keys(km), svg = $("#kmChart"); svg.innerHTML = ""; const L = 70, W = 560, xmax = 40, x = v => L + (W - L - 20) * v / xmax;
+  const label = { B1: "Jan", B2: "Mar", B3: "May", B4: "Aug", E1: "late Nov", E2: "early Dec", E3: "mid Dec" };
+  for (let k = 0; k <= 4; k++) { const v = k * 10; el("line", { x1: x(v), x2: x(v), y1: 6, y2: 226, class: "ax", "stroke-dasharray": "2 3" }, svg); el("text", { x: x(v), y: 244, "text-anchor": "middle" }, svg, v + " h"); }
+  wins.forEach((w, i) => { const y = 20 + i * 30, a = km[w].naive_complete_median_h, b = km[w].km_median_h;
+    el("text", { x: 0, y: y + 4, style: `fill:${css("--ink")}` }, svg, `${w} · ${label[w]}`);
+    el("line", { x1: x(a), x2: x(b), y1: y, y2: y, stroke: css("--muted"), "stroke-width": 2 }, svg);
+    el("circle", { cx: x(a), cy: y, r: 6, fill: css("--panel"), stroke: css("--berth"), "stroke-width": 2 }, svg);
+    el("circle", { cx: x(b), cy: y, r: 6, fill: css("--berth") }, svg);
+    el("text", { x: x(Math.max(a, b)) + 10, y: y + 4 }, svg, `${b.toFixed(1)} h (${km[w].censored} cut off)`); });
+  el("circle", { cx: x(28), cy: 256, r: 5, fill: css("--berth") }, svg); el("text", { x: x(28) + 9, y: 260 }, svg, "Kaplan–Meier");
+  el("circle", { cx: x(10), cy: 256, r: 5, fill: css("--panel"), stroke: css("--berth"), "stroke-width": 2 }, svg); el("text", { x: x(10) + 9, y: 260 }, svg, "naive (finished only)");
+  const g = s.gate; $("#gateN").textContent = g.counts.training_complete;
+  statBlock($("#gateStats"), [[g.counts.training_complete, "complete training stays"], [g.thresholds.min_training_complete, "required"], [g.counts.eval, "test stays ready"], ["closed", "gate"]]);
+}
+function initAnchorage() {
+  const occ = DATA.stats.occupancy, wins = Object.keys(occ);
+  const label = { B1: "Jan", B2: "Mar", B3: "May", B4: "Aug", E1: "late Nov", E2: "early Dec", E3: "mid Dec" };
+  const SER = { anchorage__government_container: ["Container ships", "--magenta"], anchorage__tanker: ["Tankers", "--berth"], anchorage__other_cargo_150m: ["Other large cargo", "--track"], anchorage__other_or_unknown: ["Tugs, barges, other", "--muted"] };
+  const on = new Set(Object.keys(SER)); let win = "E3";
+  const render = () => {
+    const svg = $("#anChart"); svg.innerHTML = ""; const o = occ[win], W = 560, H = 260, L = 34, B = 30, T = 10;
+    const n = Math.max(...Object.values(o.series).map(a => a.length)), all = [...on].flatMap(k => o.series[k] || []), top = Math.ceil(Math.max(4, ...all) / 4) * 4;
+    const x = i => L + (W - L - 8) * i / (n - 1), y = v => H - B - (H - B - T) * v / top;
+    for (let k = 0; k <= 4; k++) { const v = Math.round(top * k / 4); el("line", { x1: L, x2: W - 8, y1: y(v), y2: y(v), class: "ax", "stroke-dasharray": k ? "2 3" : "" }, svg); el("text", { x: L - 6, y: y(v) + 4, "text-anchor": "end" }, svg, v); }
+    const start = new Date(o.start);
+    for (let d = 0; d * 24 < n; d++) { const xx = x(d * 24); el("line", { x1: xx, x2: xx, y1: H - B, y2: H - B + 4, class: "ax" }, svg); if (d % (n > 200 ? 2 : 1) === 0) el("text", { x: xx, y: H - B + 16, "text-anchor": "middle" }, svg, new Date(start.getTime() + d * 864e5).toISOString().slice(5, 10)); }
+    for (const k of Object.keys(SER)) { if (!on.has(k) || !o.series[k]) continue; const a = o.series[k], c = css(SER[k][1]);
+      const d = a.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("");
+      if (k === "anchorage__government_container") el("path", { d: d + `L${x(a.length - 1)},${y(0)}L${x(0)},${y(0)}Z`, fill: c, opacity: .18 }, svg);
+      el("path", { d, fill: "none", stroke: c, "stroke-width": k === "anchorage__government_container" ? 2.4 : 1.4, "stroke-linejoin": "round" }, svg); }
+  };
+  chipRow($("#anWin"), wins.map(w => [w, `${w} · ${label[w]}`]), w => { win = w; render(); }, win);
+  const box = $("#anSer"); box.innerHTML = "";
+  for (const [k, [lab, c]] of Object.entries(SER)) { const b = document.createElement("button"); b.className = "chip"; b.setAttribute("aria-pressed", true); b.innerHTML = `<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:var(${c});margin-right:6px"></span>`; b.append(lab); b.onclick = () => { on.has(k) ? on.delete(k) : on.add(k); b.setAttribute("aria-pressed", on.has(k)); render(); }; box.append(b); }
+  render();
+  // offshore
+  const off = DATA.stats.offshore, svg = $("#offChart"); svg.innerHTML = ""; const W = 560, H = 260, L = 34, B = 40, T = 20, bw = (W - L - 10) / off.length, ymax = 0.15, y = v => H - B - (H - B - T) * v / ymax;
+  for (let k = 0; k <= 3; k++) { const v = k * 0.05; el("line", { x1: L, x2: W - 8, y1: y(v), y2: y(v), class: "ax", "stroke-dasharray": k ? "2 3" : "" }, svg); el("text", { x: L - 6, y: y(v) + 4, "text-anchor": "end" }, svg, `${Math.round(v * 100)}%`); }
+  off.forEach((r, i) => { const sh = r.waited / r.entries, xx = L + i * bw + 8, dec = r.window.startsWith("E");
+    el("rect", { x: xx, y: y(sh), width: bw - 16, height: H - B - y(sh), fill: css(dec ? "--magenta" : "--track"), rx: 2 }, svg);
+    el("text", { x: xx + (bw - 16) / 2, y: y(sh) - 6, "text-anchor": "middle", style: `fill:${css("--ink")}` }, svg, `${r.waited}/${r.entries}`);
+    el("text", { x: xx + (bw - 16) / 2, y: H - B + 16, "text-anchor": "middle" }, svg, r.window);
+    el("text", { x: xx + (bw - 16) / 2, y: H - B + 30, "text-anchor": "middle" }, svg, label[r.window]); });
+}
+/* ---------------- evidence ladder ---------------- */
+const LADDER = [
+  ["Fully evidence-verified vessel", "no", "0 vessels", "A ship whose type and radio-to-hull link are proven by two independent saved sources and checked by a named reviewer. The strictest level; required before the project reports real-data model performance. None reached it."],
+  ["Government-supported container type", "yes", "2023 only", "The ship's broadcast IMO matches a U.S. Army Corps of Engineers Entrances & Clearances record with code 310 (container ship) at the Port of NY/NJ within 3 days. Supports the type, not the timing. No 2024 records exist yet."],
+  ["Probable container-terminal caller", "part", "self-declared", "A large ship that declares itself 'cargo' and stops at a container terminal. Useful when government records are missing, but it lets in some bulk and car carriers (about 1 visit in 9)."],
+  ["AIS-reconstructed event", "yes", "every event here", "An entry, anchorage, arrival or departure time worked out from the pings, with a stated earliest-to-latest window. Two detectors agreeing, or matching national statistics, is a consistency check, not proof of accuracy."],
+  ["Independently corroborated event", "no", "0 records", "An event time confirmed by an independent record of the same event: a terminal's berth log, a pilot's boarding record or a vessel-traffic-service log. This is the only route to an accuracy figure. None was available."],
+];
+function initLadder() {
+  const box = $("#ladder");
+  LADDER.forEach(([t, cls, pill, d], i) => { const b = document.createElement("button"); b.className = "rung"; b.setAttribute("aria-expanded", i === 1);
+    b.innerHTML = `<span class="n">${i + 1}</span><span><span class="t"></span><span class="d"></span></span><span class="pill ${cls}"></span>`;
+    b.querySelector(".t").textContent = t; b.querySelector(".d").textContent = d; b.querySelector(".pill").textContent = pill;
+    b.onclick = () => b.setAttribute("aria-expanded", b.getAttribute("aria-expanded") !== "true"); box.append(b); });
+}
+
+/* ---------------- step-by-step guide ---------------- */
+const GUIDE = [
+  { stage: "The question", t: "Why this project exists", target: "harbour", act: "view:all",
+    p: ["Container ships carry most of the goods in shops. In New York they sail in from the Atlantic, cross the harbour, tie up at a terminal where giant cranes swap containers, and then leave.",
+        "How long does each part of that trip take, ship by ship? Ports rarely publish it. This project asks how much of the journey can be measured using only free, public data, and whether any of it can be predicted."],
+    eg: "Everything you see on this page comes from public records of 2023." },
+  { t: "The raw material: ship pings", target: "harbour", act: "traffic",
+    p: ["Every large ship carries a radio beacon called AIS. Every few seconds it broadcasts where the ship is, how fast it is going and who it is, mainly so ships can see each other and avoid collisions.",
+        "A U.S. government archive (NOAA's MarineCadastre) saves about one ping per ship per minute for all U.S. waters: roughly 8.5 million rows a day. We keep the ones inside a box around New York, about 250,000 a day."],
+    eg: "The blue glow on the chart is one week of those pings. Nobody drew the shipping lanes; the ships did." },
+  { t: "The place: New York Harbor", target: "harbour", act: "view:all",
+    p: ["Ships arrive from the open ocean at the bottom right, pass Sandy Hook into the Lower Bay and squeeze through the Verrazzano Narrows under the bridge.",
+        "From there a few turn right to Red Hook in Brooklyn or left to Bayonne, but most carry on through a narrow channel called the Kill Van Kull into Newark Bay, home of the largest terminal, Port Newark–Elizabeth.",
+        "A local pilot boards every big ship near the entrance and steers it in. That detail will matter in step 8."] },
+  { stage: "Building the data", t: "Cleaning the pings", target: "pipeline", act: "step:1",
+    p: ["Raw pings contain mistakes: duplicates, missing speeds, positions that jump impossibly far, and silences when no receiver heard the ship.",
+        "Ten automatic checks catch these. Bad pings are flagged and counted, never quietly deleted, so every decision can be traced later."],
+    eg: "Real example: one radio ID seemed to jump at 560 knots. Two different ships were broadcasting the same ID by mistake." },
+  { t: "Which ships are container ships?", target: "pipeline", act: "step:2",
+    p: ["A ship's beacon only says 'cargo', which also covers bulk carriers and car carriers. So each ship's permanent hull number (its IMO number) is looked up in U.S. Army Corps of Engineers records of ships entering U.S. ports. In those records, code 310 means container ship.",
+        "That makes a ship 'government-supported' as a container ship. It is good evidence of the ship's type, but not full proof of its identity. Full proof would need extra independent checks, and no ship has had them yet."] },
+  { t: "Drawing the rules on the map", target: "harbour", act: "zones",
+    p: ["To turn dots into a story, shapes are drawn on the map from official sources. These shapes are called geofences:",
+        "• the entry line from federal law, running from Sandy Hook to Rockaway (magenta dashes);\n• 13 official anchorages where ships may wait (magenta outlines);\n• berth zones 250 m around each container quay, taken from NOAA's nautical charts (orange).",
+        "The shapes are frozen. If they ever change, that becomes a new version, so old results are never silently altered."] },
+  { t: "Turning dots into events", target: "harbour", act: "voyage:0",
+    p: ["A rule-based program follows each ship ping by ping and tracks its state: at sea, then inside the harbour, maybe anchored, then approaching a terminal, at the berth, and departed. Each change of state becomes an event.",
+        "Pings are about a minute apart, so every event gets a time window rather than a single time, for example 'crossed the line between 19:39 and 19:40'.",
+        "A ship must stay still at a berth for an hour before it counts as arrived, so its arrival is only known an hour after it happened."],
+    eg: "Show me starts Voyage 1. Watch the panel on the right change as the ship moves." },
+  { stage: "Outcome 1: transit", t: "Measuring the trip in", target: "transit",
+    p: ["Transit time is the time from crossing the entry line to arriving at the berth.",
+        "Across 188 container-ship voyages in 2023, the middle value is 2.28 hours, and half of all voyages took between 2.04 and 2.49 hours. That is remarkably steady.",
+        "The reason: every ship follows the same 17.6-nautical-mile channel at pilot-controlled speeds of about 7.7 knots. Distance divided by speed is about 2.3 hours."] },
+  { t: "Can a computer predict it?", target: "mdlCard",
+    p: ["Five prediction methods were trained on January, March and May 2023, from simply 'guess the usual time' up to machine learning (LightGBM). They could use only facts known when a ship crosses the line: ship length, time of day and recent traffic.",
+        "All the rules were written down before the data was downloaded, and the November test week was scored only once, so the result can't be quietly tuned.",
+        "The result: nothing beat simply guessing the usual time. That method was off by about 15 minutes on average."],
+    eg: "A separate check rebuilt every input using only information available at that moment and found 0 differences, so the result isn't caused by accidentally peeking at the future." },
+  { stage: "Outcome 2: time at the berth", t: "Measuring time alongside", target: "dwell",
+    p: ["Dwell time is the time from arriving at the berth to leaving it: roughly how long the terminal works on the ship.",
+        "Dwell varies far more than transit. A typical stay is about a day, the middle half lasts between 16 and 38 hours, and some stays exceed three days.",
+        "It also depends on the terminal: in December 2023 the typical stay was about 12 hours at Howland Hook and 28 hours at Newark–Elizabeth.",
+        "The beacon cannot see the cranes, so this is 'time sitting at the quay', not 'work done'."] },
+  { t: "The cut-off problem", target: "cutCard",
+    p: ["Data always stops on some day. A ship that arrived the day before might still be at the berth, so its full stay is unknown. Statisticians call such a stay 'censored'.",
+        "Averaging only the finished stays leaves out the long ones and gives a number that is too short: by up to 6 hours in our one-week samples.",
+        "A standard method called Kaplan–Meier counts those ships as 'at least this long' instead of dropping them, and removes the bias."],
+    eg: "Drag the slider in that card to pretend the data ended earlier and watch the two answers split apart." },
+  { t: "Could time at the berth be predicted?", target: "gateCard",
+    p: ["That was the plan, with one rule set in advance: there had to be at least 80 complete stays to learn from.",
+        "Only 67 were available, so no dwell model was built. Breaking the rule would have produced a number that looks precise but can't be trusted. Trying again with longer stretches of data is left as future work."] },
+  { stage: "Outcome 3: waiting", t: "Where waiting really happens", target: "anchorage",
+    p: ["If a berth isn't free, a ship waits. Inside the harbour the anchorages are mostly used by tugs, barges and tankers. Container ships stopped there on fewer than 2 in 100 visits.",
+        "But about 5 to 9 in 100 container ships sat still for 10 to 22 hours just outside the entry line before coming in. The transit clock starts at that line, so the 2.3-hour figure never includes this wait."],
+    eg: "Key lesson: what you measure depends on where you start the clock. Voyage 2 on the chart shows exactly this." },
+  { stage: "Honesty check", t: "How sure are we?", target: "evidence",
+    p: ["Five kinds of evidence are kept separate. The event times are reconstructions from pings, each with a stated time window. Two different detection methods agree on 195 of 200 arrivals, but agreeing with each other is not the same as being right.",
+        "Proving accuracy would need port records such as berth logs or pilot records, and none were available. So this project claims no accuracy figure, no fully verified ship identities and nothing about congestion.",
+        "The project also contains a queue simulation. It is a 'what if' tool built on invented assumptions, not evidence of real improvements."] },
+  { t: "What it all adds up to", target: "evidence",
+    p: ["• Free ship pings can reconstruct how container ships move through New York, step by step.\n• The trip from the entrance to the berth is a steady 2.3 hours that no model predicts better than its average.\n• Time at the berth is the more informative measure, but it needs careful handling of cut-off stays.\n• Waiting mostly happens offshore, before the measured trip begins.",
+        "If the work continues, the next steps would be to get port records to check accuracy, and to use longer data to try predicting time at the berth."] },
+];
+const G = { i: 0, manual: 0 };
+function initGuide() {
+  const list = $("#glist");
+  GUIDE.forEach((c, i) => {
+    const art = document.createElement("article"); art.className = "ch" + (c.stage ? " part" : ""); art.id = "ch-" + (i + 1);
+    if (c.stage) { const st = document.createElement("div"); st.className = "stage"; st.textContent = c.stage; art.append(st); }
+    const n = document.createElement("div"); n.className = "cn"; n.textContent = i + 1;
+    const h = document.createElement("h3"); h.textContent = c.t;
+    const body = document.createElement("div"); body.className = "cb";
+    for (const para of c.p) { const p = document.createElement("p"); p.style.whiteSpace = "pre-line"; p.textContent = para; body.append(p); }
+    if (c.eg) { const e = document.createElement("p"); e.className = "eg"; e.textContent = c.eg; body.append(e); }
+    const go = document.createElement("button"); go.className = "go"; go.textContent = "Show me →"; go.onclick = () => goChapter(i); body.append(go);
+    art.append(n, h, body); list.append(art);
+  });
+  $("#gprev").onclick = () => goChapter(Math.max(0, G.i - 1));
+  $("#gnext").onclick = () => goChapter(Math.min(GUIDE.length - 1, G.i + 1));
+  const lay = $("#layout"), gb = $("#guideBtn");
+  gb.onclick = () => { const on = lay.classList.toggle("noguide"); gb.setAttribute("aria-pressed", !on); setTimeout(resize, 50); };
+  let raf = 0; addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; syncGuide(); }); }, { passive: true });
+  setActive(0, false);
+}
+function setActive(i, scrollList = true) {
+  G.i = i; $$("#glist .ch").forEach((c, k) => c.classList.toggle("active", k === i));
+  $("#gprog").style.width = `${((i + 1) / GUIDE.length) * 100}%`; $("#gcount").textContent = `${i + 1} / ${GUIDE.length}`;
+  $("#gprev").disabled = i === 0; $("#gnext").disabled = i === GUIDE.length - 1;
+  if (scrollList) { const list = $("#glist"), c = $("#ch-" + (i + 1)); if (list.scrollHeight > list.clientHeight) list.scrollTo({ top: c.offsetTop - 8, behavior: reduceMotion ? "auto" : "smooth" }); }
+}
+function goChapter(i) {
+  const c = GUIDE[i]; G.manual = performance.now(); setActive(i);
+  const [kind, arg] = (c.act || "").split(":");
+  if (kind === "step") selectStep(+arg);
+  if (kind === "voyage") { selectJourney(+arg); if (!reduceMotion) setPlaying(true); }
+  if (kind === "traffic" && !M.layers.traffic) $(".maptools [data-layer=traffic]").click();
+  if (kind === "zones") { if (!M.layers.zones) $(".maptools [data-layer=zones]").click(); fitView(-74.22, 40.43, -73.72, 40.72); draw(); }
+  if (kind === "view") { fitView(-74.30, 40.40, -73.70, 40.74); draw(); }
+  document.getElementById(c.target).scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+}
+function syncGuide() {
+  if (performance.now() - G.manual < 1200) return;          // the reader just clicked a step: keep it
+  const line = innerHeight * 0.35; let best = null;
+  GUIDE.forEach((c, i) => { const r = document.getElementById(c.target).getBoundingClientRect(); if (r.top <= line && r.bottom > 0) best = { i, top: r.top }; });
+  if (!best) return;
+  // several steps share one section: keep the current step if it is one of them, else take the first of that section
+  const tgt = GUIDE[best.i].target, same = GUIDE.map((c, i) => c.target === tgt ? i : -1).filter(i => i >= 0);
+  const pick = same.includes(G.i) ? G.i : (tgt === "pipeline" ? same.find(i => GUIDE[i].act === `step:${curStep}`) ?? same[0] : same[0]);
+  if (pick !== G.i) setActive(pick);
+}
+
+/* ---------------- boot ---------------- */
+function boot() {
+  initGlossary(); initMap(); initSteps(); initTransit(); initDwell(); initAnchorage(); initLadder(); initGuide();
+  const rerender = () => { buildDensity(); initTransit(); initDwell(); initAnchorage(); updateConsole(); };
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", rerender);
+  new MutationObserver(rerender).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+}
+boot();
+</script>
+</body>
+</html>

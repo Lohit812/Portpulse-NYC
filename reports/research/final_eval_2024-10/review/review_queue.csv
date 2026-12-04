@@ -1,0 +1,1 @@
+visit_id,vessel_identifier,stratum,period,terminal_id,entry_utc,terminal_arrival_utc,pre_terminal_elapsed_hours,entry_confidence,terminal_arrival_confidence,data_quality_category,exclusion_reason

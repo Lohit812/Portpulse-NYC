@@ -1,0 +1,13 @@
+experiment,method,role,period,nominal_coverage,n,empirical_coverage,mean_width_hours,median_width_hours,data_label
+destination_unknown,split_conformal_log_residuals,primary,test_all,0.9,77,0.6363636363636364,11.101768727884684,9.152908697050288,SYNTHETIC
+destination_unknown,split_conformal_log_residuals,primary,test_first_half,0.9,39,0.48717948717948717,11.450667365227444,10.213336427537065,SYNTHETIC
+destination_unknown,split_conformal_log_residuals,primary,test_second_half,0.9,38,0.7894736842105263,10.743688547453958,8.968570981366025,SYNTHETIC
+destination_unknown,split_conformal_hours_residuals,sensitivity,test_all,0.9,77,0.7402597402597403,10.0684457346632,9.871507067949093,SYNTHETIC
+destination_unknown,split_conformal_hours_residuals,sensitivity,test_first_half,0.9,39,0.6666666666666666,10.180354089614902,10.44371092178778,SYNTHETIC
+destination_unknown,split_conformal_hours_residuals,sensitivity,test_second_half,0.9,38,0.8157894736842105,9.953592423002245,9.77203894929292,SYNTHETIC
+destination_known_oracle,split_conformal_log_residuals,primary,test_all,0.9,77,0.8181818181818182,12.31604411819477,10.150522690757631,SYNTHETIC
+destination_known_oracle,split_conformal_log_residuals,primary,test_first_half,0.9,39,0.8461538461538461,13.804697999701874,10.150522690757631,SYNTHETIC
+destination_known_oracle,split_conformal_log_residuals,primary,test_second_half,0.9,38,0.7894736842105263,10.78821513454274,10.077958932280785,SYNTHETIC
+destination_known_oracle,split_conformal_hours_residuals,sensitivity,test_all,0.9,77,0.7792207792207793,11.374186580288294,11.078719470907426,SYNTHETIC
+destination_known_oracle,split_conformal_hours_residuals,sensitivity,test_first_half,0.9,39,0.7692307692307693,11.572368115608818,11.078719470907426,SYNTHETIC
+destination_known_oracle,split_conformal_hours_residuals,sensitivity,test_second_half,0.9,38,0.7894736842105263,11.170789741406713,11.042809232443783,SYNTHETIC

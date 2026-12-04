@@ -1,0 +1,99 @@
+# PortPulse NYC — REAL-DATA configuration (template).
+# Requires licensed or authorised inputs under data/raw. Geofences must be reviewed before use (see geofences/README.md).
+mode: real
+seed: 20310101
+
+paths:
+  raw_ais: data/raw/ais/clipped/*.csv   # output of `portpulse clip`
+  registry: data/raw/vessel_registry.csv
+  vessel_evidence: data/raw/vessel_evidence.csv          # evidence ledger (see portpulse.vessels.verification)
+  vessel_evidence_dir: data/raw/vessel_evidence          # saved captures referenced by the ledger
+  event_review_labels: reports/research/event_review/event_review_labels*.csv   # filled human review files (portpulse.reporting.event_review)
+  weather: data/raw/weather.parquet
+  ground_truth_dir: null   # no ground truth exists for real data
+  interim: data/interim/research
+  processed: data/processed/research
+  reports: reports/research
+  geofences: geofences/versions/v0.4.0-enc.geojson
+
+ingestion:
+  adapter: marinecadastre
+
+quality:
+  # Each threshold has a rationale in docs/methodology.md §Quality thresholds.
+  max_implied_speed_knots: 40.0     # fastest container ships ~25 kn; margin for GPS/timestamp noise
+  gap_minutes: 30.0                 # Class A reports every 2-10 s under way, <=3 min at anchor; 30 min = clearly missing coverage
+  spike_min_km: 5.0                 # point must be >= this far from both neighbours ...
+  spike_neighbour_ratio: 5.0        # ... and that far relative to the neighbour-to-neighbour distance
+  conflict_min_m: 200.0             # same MMSI+timestamp, positions further apart than a hull length
+  sog_not_available: 102.3          # ITU-R M.1371 "not available" sentinel
+  heading_not_available: 511        # ITU-R M.1371 "not available" sentinel
+
+cohort:
+  primary_statuses: [verified_container]
+  sensitivity_statuses: [probable_container]
+
+events:
+  detector_version: "0.1.0"
+  entry_definition: seaward_entry_line   # sea arrivals only; see docs/event_definitions.md
+  entry_vertex_tolerance_m: 500.0       # crossings this close to a closure corner are ambiguous
+  long_gap_minutes: 360.0                # after a longer silence the state is UNKNOWN and re-derived
+  entry_max_interval_minutes: 30.0       # wider crossing interval => entry marked uncertain
+  min_inside_minutes: 10.0               # shorter inside excursions are transient crossings, not visits
+  anchorage_max_sog_knots: 1.0
+  anchorage_min_minutes: 30.0
+  anchorage_min_points: 4
+  anchorage_max_dispersion_m: 600.0      # swing circle of a large vessel on a long scope
+  anchorage_release_sog_knots: 2.0
+  berth_max_sog_knots: 0.5
+  berth_min_minutes: 60.0                # evidence of a plausible subsequent berth stay
+  berth_min_points: 5
+  berth_max_dispersion_m: 150.0
+  berth_release_sog_knots: 1.0
+  release_consecutive_points: 2
+  confidence_minutes: {high: 10.0, medium: 30.0, low: 120.0}   # by width of the plausible interval
+  primary_max_interval_minutes: 30.0     # target eligibility: both events at least "medium"
+
+validation:
+  match_tolerance_minutes: 60.0
+  review_sample_size: 20
+
+features:
+  local_timezone: America/New_York
+  arrival_windows_hours: [3, 6, 12, 24]
+  weather_max_staleness_hours: 3.0
+
+modeling:
+  split_fractions: {train: 0.55, validation: 0.15, calibration: 0.12, test: 0.18}
+  n_cv_folds: 3
+  search_trials: 20
+  interval_alpha: 0.10
+  bootstrap_replicates: 1000
+  bootstrap_block: week
+
+simulation:
+  # Modelled SERVICE POSITIONS per terminal (one vessel served at a time per position). Either
+  #   observed_peak_concurrent_occupancy -> the most verified container vessels seen berthed at
+  #       once per terminal. Not a berth count or terminal capacity; if detection is complete it is
+  #       a lower bound on service positions, so simulated queues tend to be OVERSTATED; or
+  #   a mapping {terminal_id: n} -> must set berth_capacity_basis to
+  #       verified_inventory (cite it in data_sources.yml) or hypothetical.
+  berths_by_terminal: observed_peak_concurrent_occupancy
+  berth_capacity_basis: null
+  # Separate experiment (own random streams; frozen scenarios A-E unchanged): smoothing within
+  # each terminal and local calendar day only.
+  terminal_day_smoothing: {alphas: [0.0, 0.25, 0.5, 0.75, 1.0]}
+  smoothing_alpha_grid: [0.0, 0.25, 0.5, 0.75, 1.0]   # bounded smoothing sensitivity (not run in the frozen demo)
+  replications: 30
+  warmup_hours: 72.0
+  smoothing_alpha: 0.5
+  capacity_delta: 1
+  disruption: {start_hour: 720.0, duration_hours: 72.0, berths_removed: 1}   # applied to the terminal with most modelled berths
+  service_sigma_alternatives: [0.2, 0.6]
+  utilisation_sensitivity: [0.8, 0.9, 1.0, 1.1]
+
+pilot:
+  output_dir: pilot_r4          # earlier runs (pilot, pilot_r2) are preserved unchanged
+  # The 20 visits drawn in the first pilot are reserved for validation and re-used here.
+  review_visit_ids_from: reports/research/pilot/review/review_queue.csv
+  reserved_validation_window_utc: ["2024-06-11T00:00:00Z", "2024-06-14T00:00:00Z"]

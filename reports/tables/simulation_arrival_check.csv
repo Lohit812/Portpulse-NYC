@@ -1,0 +1,2 @@
+n_arrivals,mean_interarrival_hours,interarrival_cv,ks_exponential_p,daily_count_dispersion_index,hour_of_day_uniformity_p,homogeneous_poisson_plausible,verdict,fitted_process,simultaneous_arrival_pairs,visits_dropped_no_terminal,data_label
+492,7.304694560944784,0.9230873049341534,0.030467121991251234,0.9867408741201504,3.0597651379620214e-30,False,rejected,nonhomogeneous_poisson_hour_of_day_profile,0,0,SYNTHETIC

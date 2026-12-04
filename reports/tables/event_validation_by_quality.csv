@@ -1,0 +1,4 @@
+quality_status,true_positives,false_positives,false_negatives,precision,recall,abs_error_min_mean,abs_error_min_median,abs_error_min_p90,abs_error_min_max,truth_within_plausible_interval,data_label
+ok,2279,0,0,1.0,1.0,1.3778237948681804,0.3605964300166667,4.226043560293333,13.825671529466666,1.0,SYNTHETIC
+start_unobserved,0,1,0,0.0,,,,,,,SYNTHETIC
+uncertain_gap,77,6,0,0.927710843373494,1.0,22.44674845850346,17.921251079199997,47.583690433213334,57.43098024448333,1.0,SYNTHETIC

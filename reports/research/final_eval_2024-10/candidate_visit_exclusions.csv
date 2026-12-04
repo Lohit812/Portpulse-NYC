@@ -1,0 +1,6 @@
+classification_status,exclusion_reason,reason_if_vessel_were_verified,entry_crossing_class,has_terminal_arrival,visits
+unknown,vessel_status_unknown,arrival_censored_at_data_end,seaward,False,4
+unknown,vessel_status_unknown,entry_not_observed,no_entry_observed,False,7
+unknown,vessel_status_unknown,entry_not_observed,no_entry_observed,True,7
+unknown,vessel_status_unknown,no_terminal_arrival_detected,seaward,False,1
+unknown,vessel_status_unknown,would_be_eligible,seaward,True,16

@@ -1,0 +1,6 @@
+exclusion_reason,rows_excluded,data_label
+qf_bad_timestamp,213,SYNTHETIC
+qf_conflicting_position,398,SYNTHETIC
+qf_duplicate,1889,SYNTHETIC
+qf_invalid_coordinates,189,SYNTHETIC
+qf_position_spike,383,SYNTHETIC

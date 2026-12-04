@@ -1,0 +1,10 @@
+vessel,stop_start_utc,lon,lat,nearest_usace_container_dock,terminal,distance_m,disc_radius_m,inside_disc
+MSC BUSAN,2024-06-13 20:43,-74.145,40.6644,0Y5T,newark_elizabeth,470,480,True
+GILLILAND,2024-06-11 00:01,-74.072,40.6629,0XUD,bayonne,1372,274,False
+MARVELOUS ACE,2024-06-13 02:22,-74.1456,40.6972,0YYA,newark_elizabeth,312,250,False
+CSCL CALLAO,2024-06-12 11:29,-74.153,40.6609,0Y5S,newark_elizabeth,343,308,False
+ZIM OPAL,2024-06-12 10:15,-74.1392,40.672,0Y5T,newark_elizabeth,511,480,False
+MUKADDES KALKAVAN,2024-06-12 08:41,-74.1558,40.6619,0Y5S,newark_elizabeth,602,308,False
+GLEN CANYON,2024-06-11 00:00,-74.1409,40.6753,0Y8W,newark_elizabeth,313,250,False
+SEABOARD PRIDE,2024-06-12 02:23,-74.011,40.6854,0Y84,red_hook,122,358,True
+CCNI ANDES,2024-06-11 00:02,-74.1465,40.6622,0Y5S,newark_elizabeth,357,308,False

@@ -1,0 +1,6 @@
+quantity,value,note,data_label
+"simulated mean berth-queue wait (terminal-specific berths), hours",2.3845567513187618,"Different quantities: anchorage time is a proxy that also contains weather and other holds. This is a plausibility comparison, NOT a validation.",SYNTHETIC
+"simulated p90 berth-queue wait, hours",8.6585053071143,"Different quantities: anchorage time is a proxy that also contains weather and other holds. This is a plausibility comparison, NOT a validation.",SYNTHETIC
+"AIS-inferred mean anchorage-polygon time per eligible visit, hours",4.049297404799165,"Different quantities: anchorage time is a proxy that also contains weather and other holds. This is a plausibility comparison, NOT a validation.",SYNTHETIC
+"AIS-inferred p90 anchorage-polygon time, hours",15.560138888888888,"Different quantities: anchorage time is a proxy that also contains weather and other holds. This is a plausibility comparison, NOT a validation.",SYNTHETIC
+share of eligible visits with an inferred anchorage episode,0.4295774647887324,"Different quantities: anchorage time is a proxy that also contains weather and other holds. This is a plausibility comparison, NOT a validation.",SYNTHETIC
